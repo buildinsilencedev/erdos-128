@@ -1,6 +1,6 @@
 # Weighted ascent for sparse halves
 
-**Status:** Audited paper result with an exact arithmetic control. This is not a Lean formalization, an extension of the public density cutoff, or a solution of Erdős Problem #128.
+**Status:** Weighted ascent, exact minimax with dual attainment, and the covering-half corollary are verified end to end in Lean. See the [standalone Lean project](lean/README.md) for source, reproduction commands, and the transitive axiom audit. The note below is the paper proof. This result is not an extension of the public density cutoff or a solution of Erdős Problem #128.
 
 This standalone note restates the weighted-ascent argument from the AI-assisted Erdős #128 research run led by Louis Rodriguez. The accompanying script independently reproduces the finite control using exact rational arithmetic; it does not verify the general proof. The existing Lean releases are unchanged.
 

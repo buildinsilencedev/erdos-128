@@ -1,0 +1,40 @@
+Lean (version 4.35.0-rc2, x86_64-unknown-linux-gnu, commit 11acb17ec6b07a8f9e9173e6845197929540936b, Release)
+replay.py: OK
+clebsch/MassTransfer.lean: OK
+Current branch: HEAD
+Using cache from origin: (some leanprover-community/mathlib4)
+No files to download
+Already decompressed 3102 file(s)
+✔ [3119/3120] Built WeightedAscent (6.9s)
+Build completed successfully (3120 jobs).
+Erdos128.WeightedAscent.energy_eq_unordered.{u_1} {V : Type u_1} [Fintype V] (G : SimpleGraph V) [Fintype ↑G.edgeSet]
+  (s : Vec V) : energy G s = ∑ e ∈ G.edgeFinset, edgeProduct s e
+'Erdos128.WeightedAscent.energy_eq_unordered' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos128.WeightedAscent.ascent_of_certificate.{u_1} {V : Type u_1} [Fintype V] (G : SimpleGraph V) {w z : Vec V}
+  (hw : Probability w) (hwpos : ∀ (v : V), 0 < w v) (hz : Probability z) (hβ : 0 < beta G w)
+  (hcert : ∀ (y : Vec V), Half w y → dot z (degree G y) ≤ 4 * beta G w) :
+  ∃ ε, 0 < ε ∧ ∀ (t : ℝ), 0 < t → t < ε → Probability (perturb w z t) ∧ beta G w < beta G (perturb w z t)
+'Erdos128.WeightedAscent.ascent_of_certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos128.WeightedAscent.primal_dual.{u_1} {V : Type u_1} [Fintype V] [Nonempty V] (G : SimpleGraph V) {w : Vec V}
+  (hw : Probability w) : IsLeast (dualValue G w '' {z | Probability z}) (T G w)
+'Erdos128.WeightedAscent.primal_dual' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos128.WeightedAscent.ascent_of_optimal_dual.{u_1} {V : Type u_1} [Fintype V] [Nonempty V] (G : SimpleGraph V)
+  {w z : Vec V} (hw : Probability w) (hwpos : ∀ (v : V), 0 < w v) (hz : Probability z) (hβ : 0 < beta G w)
+  (hT : T G w ≤ 4 * beta G w) (hdual : dualValue G w z = T G w) :
+  ∃ ε, 0 < ε ∧ ∀ (t : ℝ), 0 < t → t < ε → Probability (perturb w z t) ∧ beta G w < beta G (perturb w z t)
+'Erdos128.WeightedAscent.ascent_of_optimal_dual' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos128.WeightedAscent.ascent_of_primal_bound.{u_1} {V : Type u_1} [Fintype V] [Nonempty V] (G : SimpleGraph V)
+  {w : Vec V} (hw : Probability w) (hwpos : ∀ (v : V), 0 < w v) (hβ : 0 < beta G w) (hT : T G w ≤ 4 * beta G w) :
+  (∃ z, Probability z ∧ dualValue G w z = T G w) ∧
+    ∀ (z : Vec V),
+      Probability z →
+        IsMinOn (dualValue G w) {x | Probability x} z →
+          ∃ ε, 0 < ε ∧ ∀ (t : ℝ), 0 < t → t < ε → Probability (perturb w z t) ∧ beta G w < beta G (perturb w z t)
+'Erdos128.WeightedAscent.ascent_of_primal_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos128.WeightedAscent.covering_half_of_local_max.{u_1} {V : Type u_1} [Fintype V] [Nonempty V] (G : SimpleGraph V)
+  {w : Vec V} (hw : Probability w) (hwpos : ∀ (v : V), 0 < w v) (hβ : 0 < beta G w)
+  (hmax : IsLocalMaxOn (beta G) {x | Probability x} w) : ∃ y, Half w y ∧ ∀ (v : V), 4 * beta G w < degree G y v
+'Erdos128.WeightedAscent.covering_half_of_local_max' depends on axioms: [propext, Classical.choice, Quot.sound]
+Original: 120 distinct corners; beta = 557/40000
+Perturbed: 120 distinct corners; beta = 5964757/400000000
+T = 1/40 by matching feasible and dual bounds. Exact replay passed.
