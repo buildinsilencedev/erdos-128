@@ -1,0 +1,30 @@
+Modified by the Erdős #128 project for Lean 4.35.0-rc2.
+Original copyright Cameron Freer, Apache-2.0.
+
+--- a/Graphon/CutDistance.lean
++++ b/Graphon/CutDistance.lean
+@@ -1129,8 +1129,8 @@
+   have hg₂ : Measurable g₂ := hφ₂.measurable.prodMk measurable_id
+   set G₁ : Measure (α × α) := μ.map g₁ with hG₁
+   set G₂ : Measure (α × α) := μ.map g₂ with hG₂
+-  haveI : IsProbabilityMeasure G₁ := Measure.isProbabilityMeasure_map hg₁.aemeasurable
+-  haveI : IsProbabilityMeasure G₂ := Measure.isProbabilityMeasure_map hg₂.aemeasurable
++  haveI : IsProbabilityMeasure G₁ := by infer_instance
++  haveI : IsProbabilityMeasure G₂ := by infer_instance
+   -- marginals of graph measures
+   have hfst1 : G₁.fst = μ := by
+     rw [hG₁, Measure.fst, Measure.map_map measurable_fst hg₁, hg₁def]; exact hψ₁.map_eq
+@@ -1294,11 +1294,11 @@
+     refine ⟨⟨σ0.toFun, σ0.invFun, σ0.measurable_toFun, σ0.measurable_invFun,
+       ?_, ?_, ?_, ?_⟩⟩
+     · have h : (μ A)⁻¹ • Measure.map σ0.toFun (μ.restrict A) = (μ A)⁻¹ • μ.restrict B := by
+-        rw [← Measure.map_smul]; exact σ0.map_toFun
++        rw [← Measure.map_smul _ σ0.measurable_toFun.aemeasurable]; exact σ0.map_toFun
+       have h2 := congrArg (fun ν => (μ A) • ν) h
+       simpa only [smul_smul, ENNReal.mul_inv_cancel hApos hmtop, one_smul] using h2
+     · have h : (μ A)⁻¹ • Measure.map σ0.invFun (μ.restrict B) = (μ A)⁻¹ • μ.restrict A := by
+-        rw [← Measure.map_smul]; exact σ0.map_invFun
++        rw [← Measure.map_smul _ σ0.measurable_invFun.aemeasurable]; exact σ0.map_invFun
+       have h2 := congrArg (fun ν => (μ A) • ν) h
+       simpa only [smul_smul, ENNReal.mul_inv_cancel hApos hmtop, one_smul] using h2
+     · have h := σ0.left_inv_ae

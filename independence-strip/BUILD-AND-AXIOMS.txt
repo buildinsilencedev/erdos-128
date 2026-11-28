@@ -1,0 +1,53 @@
+Fresh proof-source replay using a pinned library cache.
+Release manifest matches.
+Lean (version 4.35.0-rc2, x86_64-unknown-linux-gnu, commit 11acb17ec6b07a8f9e9173e6845197929540936b, Release)
+Pinned R2 input and generated proof match.
+Ported Graphon proof files match audited bytes.
+Exact graph and incidence replays passed.
+Build completed successfully (3365 jobs).
+Checked 10 dependency revisions and tracked worktrees.
+audited_strip_statement.{u} :
+  ∃ η,
+    0 < η ∧
+      ∀ (V : Type u) [inst : Fintype V] (G : SimpleGraph V),
+        0 < Fintype.card V →
+          G.CliqueFree 3 →
+            (2 / 5 - η) * ↑(Fintype.card V) ≤ ↑G.indepNum →
+              ∃ S, S.ncard = Fintype.card V / 2 ∧ (SimpleGraph.induce S G).edgeSet.ncard ≤ Fintype.card V ^ 2 / 50
+Erdos128StripCompactness.pentagon_stability {n : ℕ} [NeZero n] (G : SimpleGraph (Fin n)) [DecidableRel G.Adj]
+  (horder : 500 ≤ n) (ht : G.CliqueFree 3) {U : GraphonI} (hU : QuotientPairing.BalancedPentagon U)
+  (e : ↑unitInterval ≃ᵐ ↑unitInterval)
+  (he : MeasureTheory.MeasurePreserving (⇑e) Erdos128StripCompactness.μ✝ Erdos128StripCompactness.μ✝)
+  (hcut : (Graphon.pullback (Graphon.ofSimpleGraph G) (⇑e) he).cutNormDiff U ≤ 1 / 10000000) :
+  Erdos128Release.SparseFloorHalf G
+Erdos128StripCompactness.petersen_stability {n : ℕ} [NeZero n] (G : SimpleGraph (Fin n)) [DecidableRel G.Adj]
+  (ht : G.CliqueFree 3) {U : GraphonI} (hU : QuotientPairing.BalancedPetersen U) (e : ↑unitInterval ≃ᵐ ↑unitInterval)
+  (he : MeasureTheory.MeasurePreserving (⇑e) Erdos128StripCompactness.μ✝ Erdos128StripCompactness.μ✝)
+  (hcut :
+    (Graphon.pullback (Graphon.ofSimpleGraph G) (⇑e) he).cutNormDiff U ≤
+      Erdos128Research.Clebsch.PetersenHost.delta / 60) :
+  Erdos128Release.SparseFloorHalf G
+'audited_strip_statement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos128StripCompactness.existential_independence_strip_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos128StripCompactness.strip_failure_template_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos128StripCompactness.weighted_boundary_rigidity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos128StripCompactness.pentagon_stability' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos128StripCompactness.petersen_stability' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos128StripCompactness.aligned_hard_labels' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos128Research.Clebsch.AlignedEqualityTransfer.sparse_floor_of_aligned_cycle' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Erdos128Research.Clebsch.PetersenHost.petersen_edit_sparse_half' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.R_Erdos128_erdos_128_R2.hereditary_potential' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Graphon.compact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Graphon.exists_mpEquiv_cutNormDiff_lt_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+Transitive axiom allowlist passed for 12 declarations.
+'Erdos128StripCompactness.existential_independence_strip_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'independently_typed_strip' depends on axioms: [propext, Classical.choice, Quot.sound]
+uncached kernel-expression traversal: 54452 constants, 41603 theorem bodies, 10553 definition bodies, axioms=[propext,
+ Classical.choice,
+ Quot.sound], missing=[], unsafe=[]
+Frozen proof manifests and the separate density ZIP checksum matched.
+The existing density carrier attachment was byte-identical to the frozen ZIP.

@@ -1,0 +1,4 @@
+Both normalized minimum row separations = 2/5. Petersen core encoding verified.
+Exact cycle and Petersen cut-to-edit thresholds verified.
+C5 floor-half control n=500, size=250, edges=5000, budget=5000.
+C5 floor-half control n=501, size=250, edges=4900, budget=5020.

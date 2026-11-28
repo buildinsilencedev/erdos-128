@@ -1,0 +1,4 @@
+C5: 5 cells, 5 unordered edges, 5 tests
+  each mass 1/2, each unordered cost 1/50, mean per-edge product 1/10
+Petersen: 10 cells, 15 unordered edges, 30 tests
+  each mass 1/2, each unordered cost 1/50, mean per-edge product 2/15

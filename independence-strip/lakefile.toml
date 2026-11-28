@@ -1,0 +1,93 @@
+name = "strip_compactness"
+defaultTargets = ["StripAdapter"]
+
+[[require]]
+name = "LeanArchitect"
+path = ".lake/packages/LeanArchitect"
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "065356127b1dc0016f66b7283ce0ce2c4055aa55"
+
+[[lean_lib]]
+name = "Graphon"
+
+[[lean_lib]]
+name = "StripAdapter"
+roots = [
+  "Comparison",
+  "CutContinuity",
+  "EqualCellAdapter",
+  "EqualCellLift",
+  "FiniteTriangle",
+  "GraphonEnergy",
+  "HereditaryBridge",
+  "KernelSemantics",
+  "PositiveSupport",
+  "ProductLimits",
+  "R2Hereditary",
+  "RectangleNorm",
+  "SparseHalves",
+  "StepIndependence",
+  "StepKernel",
+  "StripBoundary",
+  "StripCompletion",
+  "StripEqualityGrowth",
+  "StripEqualityProfiles",
+  "StripEqualitySupport",
+  "StripExterior",
+  "StripFiniteStability",
+  "StripGreedy",
+  "StripHardLabels",
+  "StripLimit",
+  "StripMixed",
+  "StripOneFifth",
+  "StripPetersen",
+  "StripPetersenStability",
+  "StripProfilePairing",
+  "StripQuotient",
+  "StripRigidity",
+  "StripRounding",
+  "StripSemicontinuity",
+  "StripSequence",
+  "StripSmallPivot",
+  "StripUpper",
+  "StripUpperSampling",
+  "Targets",
+  "ThreeRootDensityScalars",
+  "WeakIndicators",
+  "clebsch.AdaptiveEndpointGain",
+  "clebsch.AlignedEqualityTransfer",
+  "clebsch.AsymmetricResidual",
+  "clebsch.CodegreeBarrier",
+  "clebsch.EndpointPoolCompletion",
+  "clebsch.EqualityCoreRepair",
+  "clebsch.FiniteSubsetMean",
+  "clebsch.FiveBlock",
+  "clebsch.FourCycleBarrier",
+  "clebsch.FractionalFloorScale",
+  "clebsch.FractionalTemplateAlignment",
+  "clebsch.IndependenceBarrier",
+  "clebsch.IndependentReservoirTrim",
+  "clebsch.MassTransfer",
+  "clebsch.NeighborhoodTrimming",
+  "clebsch.OffDiagonalCodegree",
+  "clebsch.OrderedGraphTransport",
+  "clebsch.PetersenCone",
+  "clebsch.PetersenHost",
+  "clebsch.PetersenResidual",
+  "clebsch.PetersenTransfer",
+  "clebsch.RepresentativeEdit",
+  "clebsch.ResidualHostVariance",
+  "clebsch.ResidualVarianceRoot",
+  "clebsch.SimpleGraphSparseBridge",
+  "clebsch.SmallOrderGreedy",
+  "clebsch.SparseHalfTransfer",
+  "clebsch.StrictMarginEditTransfer",
+  "clebsch.TemplateCoverage",
+  "clebsch.TemplateRebalance",
+  "clebsch.TrimmingCriterion",
+  "clebsch.TwoPoolCompletion",
+  "clebsch.TwoSidedCycleStability"
+]

@@ -1,0 +1,41 @@
+Modified by the Erdős #128 project for Lean 4.35.0-rc2.
+Original copyright Cameron Freer, Apache-2.0.
+
+--- a/Graphon/MeasureIso.lean
++++ b/Graphon/MeasureIso.lean
+@@ -139,7 +139,7 @@
+     Measure.map (cdf ν) ν = volume.restrict (Set.Icc (0 : ℝ) 1) := by
+   have hmeas : Measurable (cdf ν) := (cdf ν).mono.measurable
+   haveI : IsProbabilityMeasure (Measure.map (cdf ν) ν) :=
+-    Measure.isProbabilityMeasure_map hmeas.aemeasurable
++    by infer_instance
+   refine Measure.ext_of_Iic _ _ (fun y => ?_)
+   rw [Measure.map_apply hmeas measurableSet_Iic, Measure.restrict_apply measurableSet_Iic]
+   rcases lt_or_ge y 1 with hy1 | hy1
+@@ -335,7 +335,7 @@
+     rw [Measure.restrict_apply_univ]
+     simp [Real.volume_Icc]
+   haveI : IsProbabilityMeasure (Measure.map (cdfQuantile ν) (volume.restrict (Set.Icc (0 : ℝ) 1)))
+-      := Measure.isProbabilityMeasure_map hmeas.aemeasurable
++      := by infer_instance
+   refine Measure.ext_of_Iic _ _ (fun t => ?_)
+   rw [Measure.map_apply hmeas measurableSet_Iic, Measure.restrict_apply (hmeas measurableSet_Iic)]
+   have hae : (((cdfQuantile ν ⁻¹' Iic t) ∩ Icc (0 : ℝ) 1 : Set ℝ)) =ᵐ[volume]
+@@ -522,7 +522,7 @@
+     left_inv_ae := ae_of_all _ he.leftInverse_invFun
+     right_inv_ae := by
+       haveI : IsProbabilityMeasure (Measure.map (embeddingReal α) μ) :=
+-        Measure.isProbabilityMeasure_map he.measurable.aemeasurable
++        by infer_instance
+       have hrange : Measure.map (embeddingReal α) μ (range (embeddingReal α))ᶜ = 0 := by
+         have h1 : Measure.map (embeddingReal α) μ (range (embeddingReal α)) = 1 := by
+           rw [he.map_apply, preimage_range, measure_univ]
+@@ -551,7 +551,7 @@
+     rw [Set.univ_eq_empty_iff.mpr h, measure_empty] at h1
+     exact zero_ne_one h1
+   haveI : IsProbabilityMeasure (Measure.map (embeddingReal α) μ) :=
+-    Measure.isProbabilityMeasure_map (measurableEmbedding_embeddingReal α).measurable.aemeasurable
++    by infer_instance
+   haveI : NullSingletonClass (Measure.map (embeddingReal α) μ) :=
+     noAtoms_map_of_injective (measurableEmbedding_embeddingReal α)
+   exact ⟨(embeddingRealMod0MeasureIso α μ).trans

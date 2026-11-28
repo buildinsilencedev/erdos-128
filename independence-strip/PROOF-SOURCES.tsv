@@ -1,0 +1,94 @@
+path	sha256	provenance
+Comparison.lean	acce8b9629afdb7a19d339d34f48776f996ade33ff3f1d9365c3e942bf14bfe5	AI-assisted Erdős #128 project; private proof snapshot
+CutContinuity.lean	8c4f0a57ba66a2bf74bfcee7073ea48eea14a9d01f321d6ceef893297a71d031	AI-assisted Erdős #128 project; private proof snapshot
+EqualCellAdapter.lean	6994d996610097948a301562bec50cd47f480dc7418af6af20440f12058a3078	AI-assisted Erdős #128 project; private proof snapshot
+EqualCellLift.lean	30aabcf2be26aa951e14a392a3ab3af6e23f592bba4d0803c95ad01d56b6f63d	AI-assisted Erdős #128 project; private proof snapshot
+FiniteTriangle.lean	c6487250e035de32b6505f624e836f60b9164416187624b5508ff4424c17ae31	AI-assisted Erdős #128 project; private proof snapshot
+Graphon/Approximation.lean	5eaf2c5c6532321db86005b01bfe38f58fddbd7cbbd1c7fca5b05ee1d39c55fa	Cameron Freer Graphon; Apache-2.0; unchanged
+Graphon/Basic.lean	dc05fe1b9ad203a577737936cb670a29c6ebd4bfd0e28c8749306fef04eac9f3	Cameron Freer Graphon; Apache-2.0; unchanged
+Graphon/Compactness.lean	afdf4987f43f898d88c9a18a52429cabc70e099ea80db26bdea548914e75b3a6	Cameron Freer Graphon; Apache-2.0; unchanged
+Graphon/Counting.lean	7d50514e43e75c8a3200430dfb02c77c6458cb1aad0177ce3e5c12397df4c541	Cameron Freer Graphon; Apache-2.0; modified by Lean port
+Graphon/CutDistance.lean	6b781d8b1c91532c69c37da17831fc8cdce01793db01ebd75f6520971a394837	Cameron Freer Graphon; Apache-2.0; modified by Lean port
+Graphon/CutNorm.lean	b5550a569d00e66153543b1d7fa6c1c8fcebdb413b1d60aa0da9b1bb1f745326	Cameron Freer Graphon; Apache-2.0; unchanged
+Graphon/HomDensity.lean	6c312803e3201a41c30a808600c9ea87004cce2d606d3196ade750a65d298f16	Cameron Freer Graphon; Apache-2.0; modified by Lean port
+Graphon/McDiarmid.lean	667636ff42612666e5349ab2e20271091425a5674418d71649ee25aee8cc78b7	Cameron Freer Graphon; Apache-2.0; unchanged
+Graphon/MeasureIso.lean	c68d8afc69ef4761e96d70d48131ad62b7b446924064467e96abc38cef2a7f6c	Cameron Freer Graphon; Apache-2.0; modified by Lean port
+Graphon/Overlay.lean	beeafb70cb62064650cb5d5c2ba08fb01ae8bd2bd4f785f2d3f53917e639eb62	Cameron Freer Graphon; Apache-2.0; unchanged
+Graphon/Pullback.lean	b162da73b2df2e6c4125d214ce0af0bca06fefd9aa060620fa0bbc295f15fc72	Cameron Freer Graphon; Apache-2.0; modified by Lean port
+Graphon/Regularity.lean	656cac4ccd32b4cbb5a1dede5f8ff3f8e31ee243f77797bccb8080d59d8a5769	Cameron Freer Graphon; Apache-2.0; unchanged
+Graphon/Sampling.lean	095c4ad03b5672d1f14b9cc846255dbcb82e302b531e46dcfbde7216b280622e	Cameron Freer Graphon; Apache-2.0; unchanged
+Graphon/SamplingConcentration.lean	105b7f602b6baa6a04ddfeab28676aff5a69bde84de30f9cfffc36b1ac855a7e	Cameron Freer Graphon; Apache-2.0; unchanged
+Graphon/SamplingICL.lean	d4e4c56ef5f1cc9a2cee8759560a549c778d0a5e927adbfdbbc6a9a0f112a963	Cameron Freer Graphon; Apache-2.0; unchanged
+Graphon/SamplingLemma.lean	bf748b9060866081bfb06a4b69fe026d90e0c77a5d9e12e9b0641f6be8e844b0	Cameron Freer Graphon; Apache-2.0; unchanged
+Graphon/SamplingPointwise.lean	d8ff3770317ccd26b4e33199285acc8c26374ab08849229413c6a0def3e43393	Cameron Freer Graphon; Apache-2.0; unchanged
+Graphon/SamplingRounding.lean	729f9a0f5dda82f82701e98277f692fd2277f3706295d60ce39660f01a1a6cd7	Cameron Freer Graphon; Apache-2.0; modified by Lean port
+Graphon/Step.lean	74f0f5eeb36f6845c1ad20a55f5c626466b921e9fc5b5e770acda01a103950b3	Cameron Freer Graphon; Apache-2.0; unchanged
+GraphonEnergy.lean	851491c0471bf2c30c47ab378c27cebddb09172556ecdf0d6628b8bdae4de0ac	AI-assisted Erdős #128 project; private proof snapshot
+HereditaryBridge.lean	fd1e1bec88ae384a5524af61ffebccde45e473d348cfcfd35dbc56e7a0545743	AI-assisted Erdős #128 project; private proof snapshot
+KernelSemantics.lean	2c8d92e087dac75fed47beb3185594164cb7b35560e404fe0ec9f28c1b9c11cf	AI-assisted Erdős #128 project; private proof snapshot
+PositiveSupport.lean	aaa9adda80dd4376fb19038fd96595047292424cf6862162b4734b1a425da5a7	AI-assisted Erdős #128 project; private proof snapshot
+ProductLimits.lean	16f3dfa67bc7eda7cca96ae94bb88f426ec7ee8a8a5dfdce1050e24259e30927	AI-assisted Erdős #128 project; private proof snapshot
+R2Hereditary.lean	7d8a4a4df57cbfe9152aa4f0e0cede4f8a41fcdf7816908875d0573f4de006ae	Open Math Agents R2; reconstructed by extract_r2.py; upstream terms
+RectangleNorm.lean	989095fd13810a159b9348ee9fa0db21476ed62fe0f191857ece109fb6571e93	AI-assisted Erdős #128 project; private proof snapshot
+SparseHalves.lean	2fcdec9731dd3b0e0b2a769f91396029ddf3111b604ee01608c5cdf6e6f97ab2	AI-assisted Erdős #128 project; private proof snapshot
+StepIndependence.lean	3ff444a206cbfc694972f59a13dad66afe488077a5871a5d62f303f967a0d2bc	AI-assisted Erdős #128 project; private proof snapshot
+StepKernel.lean	b735175070d041b0f7b095b84abc163d813695818ab1f85aebaaff4753912854	AI-assisted Erdős #128 project; private proof snapshot
+StripBoundary.lean	01e198a4248290db768e4d29a707a57688ba34a9083fbde9ce96279dff2925c6	AI-assisted Erdős #128 project; private proof snapshot
+StripCompletion.lean	c65ec78e7617e4dfaf79012ba33f5731eeb4dfe16ec4cd1a4697949a57aaa4d9	AI-assisted Erdős #128 project; private proof snapshot
+StripEqualityGrowth.lean	10217f1ab51387709b75743f0ab22d43878830a79a741bd6581b0f731e5d9b92	AI-assisted Erdős #128 project; private proof snapshot
+StripEqualityProfiles.lean	57e320e52232b2225d169913fdf1dfb2e9331d717945416fa8f05dacda6cf6fc	AI-assisted Erdős #128 project; private proof snapshot
+StripEqualitySupport.lean	68a61006e638dc46c3ccaaf59b7e1b3e099bef5de22d2114543ac1f266d5252f	AI-assisted Erdős #128 project; private proof snapshot
+StripExterior.lean	12f9214027ebced3d2e61b72b0121b3a9baa6da46cd1302b6298e40c6eaa0b7f	AI-assisted Erdős #128 project; private proof snapshot
+StripFiniteStability.lean	9d3e1a63ab4da76515063fb60cbdc58c9fb159903a2361864d07c001298f59a0	AI-assisted Erdős #128 project; private proof snapshot
+StripGreedy.lean	32b78ffe01ac71386192323aefb84f88dddb47d3d5dd2c0909feed06c91055fb	AI-assisted Erdős #128 project; private proof snapshot
+StripHardLabels.lean	39163bdba7c628c42ee6fdf10eb7056abd076477501765a24038d1b5f4d74bec	AI-assisted Erdős #128 project; private proof snapshot
+StripLimit.lean	decd86b7f0f0acf4d4b52901f163949ee8c15e1901f34f37c2df82ddfe4446e6	AI-assisted Erdős #128 project; private proof snapshot
+StripMixed.lean	d717684da5a907fd7bf7342575c334e95dfc7c81ea58dcb6912673f554a8fd92	AI-assisted Erdős #128 project; private proof snapshot
+StripOneFifth.lean	2eaed1a094fa52c00fc2894a948c605bb54b31f529b4fcda94cd285429d1c9c5	AI-assisted Erdős #128 project; private proof snapshot
+StripPetersen.lean	4ceb8dabd7946bba7a996342a01a977f0060306cc582acb58d72b3e9e2d84721	AI-assisted Erdős #128 project; private proof snapshot
+StripPetersenStability.lean	c0508232ca1e7730012d62d5bc37b7561a1a7d2dc77dd02e7290b5409270602c	AI-assisted Erdős #128 project; private proof snapshot
+StripProfilePairing.lean	60bdab6638ac0e1119a7bc4e3c4bbc6a9decd4ea0eadaa2bcbcb247ae07bfc71	AI-assisted Erdős #128 project; private proof snapshot
+StripQuotient.lean	b84db7995e468444266e533eeca52843f215cb5165bade93595f12acda2e528d	AI-assisted Erdős #128 project; private proof snapshot
+StripRigidity.lean	a10350a76135361755c57cd46577b680ec52df5f8c4cf03c8946c70516566227	AI-assisted Erdős #128 project; private proof snapshot
+StripRounding.lean	2694584f6a7f14c120adf6ae7d14952d793e9044639c594aee3da4d0c184eeb0	AI-assisted Erdős #128 project; private proof snapshot
+StripSemicontinuity.lean	720d0e3f49db07456b1640f807cec4b92aef637ece10b4bf8c05d11612763be6	AI-assisted Erdős #128 project; private proof snapshot
+StripSequence.lean	ca4a87e577f4060940c40ccce4762c34b249ec18974d63fc1d84ea7eb3e8da7f	AI-assisted Erdős #128 project; private proof snapshot
+StripSmallPivot.lean	a0e83bf1f98973dcc0c89245cd777b9e50edab419421908086cd89ae8980e001	AI-assisted Erdős #128 project; private proof snapshot
+StripUpper.lean	d7ed3c1cf9dd4fbce6e65e54c6761d14f13a8901b931aa734f5274f47e85c1e0	AI-assisted Erdős #128 project; private proof snapshot
+StripUpperSampling.lean	00e0852335c48267df50fa663a7d3de9b1fd6f6e42929365d4bf25fef0c76f3f	AI-assisted Erdős #128 project; private proof snapshot
+Targets.lean	a34e845fd3f5954484cfb1ae21278cf791baf04e05c2d5ae44fa077e3bb60977	AI-assisted Erdős #128 project; private proof snapshot
+ThreeRootDensityScalars.lean	c07925f390197563363863dd029f886b56bdafeb990137a7f9f40b5cb81745b2	AI-assisted Erdős #128 project; private proof snapshot
+WeakIndicators.lean	b5a499525783dd360ba0abbc6bc3caf1fcf8fce46ecf5acf36a7bed009009fe8	AI-assisted Erdős #128 project; private proof snapshot
+clebsch/AdaptiveEndpointGain.lean	05972eb506e4a0d54bae231b0b563672cf7c106f70ca2631315b8a8da117056a	AI-assisted Erdős #128 project; private proof snapshot
+clebsch/AlignedEqualityTransfer.lean	4c8b53a0540b0b1affef09390af375799d091e20fc9a51aac84f06077878451e	AI-assisted Erdős #128 project; private proof snapshot
+clebsch/AsymmetricResidual.lean	864d9cd2bbda6a0d44a982a30e83a6913625452c147bb4fc75ba9ffeb71cf2b4	AI-assisted Erdős #128 project; private proof snapshot
+clebsch/CodegreeBarrier.lean	87de866cfc3a994aa238ce2a0180b9496bcf448361090346d8fe3f7b1580d6a7	AI-assisted Erdős #128 project; private proof snapshot
+clebsch/EndpointPoolCompletion.lean	e63fb46cb088e5eb09a9658ce93b646a9ad29af03ae0ee15833769bc300f45cf	AI-assisted Erdős #128 project; private proof snapshot
+clebsch/EqualityCoreRepair.lean	a1dbd37373a51bba4c4ecfd31a4a009562bfaf094a04758f7b34670b4be603fa	AI-assisted Erdős #128 project; private proof snapshot
+clebsch/FiniteSubsetMean.lean	3f1b4e85bcc9660d8b0b4a25aa6fee141177f94e092e009fa4bf5e1a045fad77	AI-assisted Erdős #128 project; private proof snapshot
+clebsch/FiveBlock.lean	8d7bb9d9b39e185acf7a64d37a18ebe41da92e4c0822d53e0bd0df89f14349b9	AI-assisted Erdős #128 project; private proof snapshot
+clebsch/FourCycleBarrier.lean	91b13f242233fc510babf7b371073c32c4e6fefc8bfaaee72464dfdf1a974db7	AI-assisted Erdős #128 project; private proof snapshot
+clebsch/FractionalFloorScale.lean	c9068b24ca6d362338e1ce94b70eb11a19dd25aea5500c710308978ff8a9fe15	AI-assisted Erdős #128 project; private proof snapshot
+clebsch/FractionalTemplateAlignment.lean	641a560058a9ff247ad4181a51579551a2e1bd1fbbcff100960d5a37f5bee640	AI-assisted Erdős #128 project; private proof snapshot
+clebsch/IndependenceBarrier.lean	52c62a58e5aaa08f2f844f8703185cf0a86a547537e3d26c6a4eb78132f6cf52	AI-assisted Erdős #128 project; private proof snapshot
+clebsch/IndependentReservoirTrim.lean	e96c3848ec073985ed84b670466a1119a01b248291a5a50e38d111f692599002	AI-assisted Erdős #128 project; private proof snapshot
+clebsch/MassTransfer.lean	b00bf3b2819e4b5d2246e2854b706b1f4e66f2732305983ee7d0ed2031a14f65	AI-assisted Erdős #128 project; private proof snapshot
+clebsch/NeighborhoodTrimming.lean	0e99204eb84ef2632f1899d92dfc9c6afd06e7a1cbfa46ce407087e3658dba77	AI-assisted Erdős #128 project; private proof snapshot
+clebsch/OffDiagonalCodegree.lean	ca70644ed45db0d48bb68bb39f460d459bdc6244dcc3b1ed8dfc97ea20552fc4	AI-assisted Erdős #128 project; private proof snapshot
+clebsch/OrderedGraphTransport.lean	b21dadc936e9ab530624ac100345dd503c088a475bd60650bc992e42eb739c47	AI-assisted Erdős #128 project; private proof snapshot
+clebsch/PetersenCone.lean	60a838b10e341a6d01e2e00f4128c5ba232acfa84c29b3715f95e1936924edc0	AI-assisted Erdős #128 project; private proof snapshot
+clebsch/PetersenHost.lean	1f630d526730ef39577691e61d73b8118abb69cef841c56be208bd8d5a9a9017	AI-assisted Erdős #128 project; private proof snapshot
+clebsch/PetersenResidual.lean	41af378efca93f5e7c0143f95673b3f1377c9512fa5883cac9bacdfc875b41d0	AI-assisted Erdős #128 project; private proof snapshot
+clebsch/PetersenTransfer.lean	c62e0a1f90c4c7bbca6ca0559035544947690a06327f386b1f002ceb62a33bc3	AI-assisted Erdős #128 project; private proof snapshot
+clebsch/RepresentativeEdit.lean	57045ea80cff61b19a16d02aaed1f2fc0ce2e041a0626560e7572bbc1a8802c3	AI-assisted Erdős #128 project; private proof snapshot
+clebsch/ResidualHostVariance.lean	c5ed96ca3e67b29cfa3e60990f1f4b26157947d96c80e908dc4b052fbce4eac7	AI-assisted Erdős #128 project; private proof snapshot
+clebsch/ResidualVarianceRoot.lean	306b481dd01e9c763b6ee95ce8ec87ba987d65676fa38f78adb8299f62585890	AI-assisted Erdős #128 project; private proof snapshot
+clebsch/SimpleGraphSparseBridge.lean	c06ce2ef66f3267bcaf632fa28bd82f141535a76a71da543d96f1a9757e83da7	AI-assisted Erdős #128 project; private proof snapshot
+clebsch/SmallOrderGreedy.lean	cdc8b0a4e0bbc417b3398a2d1804cab02d219684598c353302fc19bb816cd11a	AI-assisted Erdős #128 project; private proof snapshot
+clebsch/SparseHalfTransfer.lean	a93d5bdd095a72c6bc7e2bf9c69853860034fea71036097c20b8d9e55161b917	AI-assisted Erdős #128 project; private proof snapshot
+clebsch/StrictMarginEditTransfer.lean	0e2d7c0d8e154c9c6e530365e08a8ffb72355a7bfe2cd774ceb52181af04703b	AI-assisted Erdős #128 project; private proof snapshot
+clebsch/TemplateCoverage.lean	29f8ac3f16d0b7d3ccc56d34e381c7a15d051f49d7722fdd56ce6a0b7b9c8740	AI-assisted Erdős #128 project; private proof snapshot
+clebsch/TemplateRebalance.lean	66d875b4c59a5e8e49fadb1e749e267fc2c3141c81ec9092424b2eb89e39ffc5	AI-assisted Erdős #128 project; private proof snapshot
+clebsch/TrimmingCriterion.lean	992dfe8a67cc45f89996125988d5a14aa08d1b7d1ec4279f513b03655c2f9657	AI-assisted Erdős #128 project; private proof snapshot
+clebsch/TwoPoolCompletion.lean	3d1a0a282b70278a610e0239bead3ec6cb8be35098d9d311915228a509b23aef	AI-assisted Erdős #128 project; private proof snapshot
+clebsch/TwoSidedCycleStability.lean	abc0ad6220aadeb49fa52ed3fcdc9674b19b66a321cdb8fbc7caac1f3119cc55	AI-assisted Erdős #128 project; private proof snapshot

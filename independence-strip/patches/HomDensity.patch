@@ -1,0 +1,14 @@
+Modified by the Erdős #128 project for Lean 4.35.0-rc2.
+Original copyright Cameron Freer, Apache-2.0.
+
+--- a/Graphon/HomDensity.lean
++++ b/Graphon/HomDensity.lean
+@@ -235,7 +235,7 @@
+   filter_upwards [h_all] with x hx
+   unfold homDensityIntegrand
+   -- Product of terms in [0,1] is ≤ 1
+-  apply prod_le_one
++  apply Finset.prod_le_one₀
+   · intro e he
+     exact (hx e he).1
+   · intro e he

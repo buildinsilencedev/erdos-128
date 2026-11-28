@@ -1,0 +1,32 @@
+{
+  "Graphon/Counting.lean": {
+    "upstream_sha256": "811d0d92db497eb81c617a663567fa6bedad6d31390d4f5712d8131f131afcb2",
+    "audited_sha256": "7d50514e43e75c8a3200430dfb02c77c6458cb1aad0177ce3e5c12397df4c541",
+    "patch": "patches/Counting.patch"
+  },
+  "Graphon/CutDistance.lean": {
+    "upstream_sha256": "fe4348aa011f3fc95aaefc3bd72cf19d4b9c80aaa50f8c2fbd12fa115b322777",
+    "audited_sha256": "6b781d8b1c91532c69c37da17831fc8cdce01793db01ebd75f6520971a394837",
+    "patch": "patches/CutDistance.patch"
+  },
+  "Graphon/HomDensity.lean": {
+    "upstream_sha256": "67b695f4ae7796f6a0ed20dfa9edd169cef45daeda2e11a1ef3a145aadea4502",
+    "audited_sha256": "6c312803e3201a41c30a808600c9ea87004cce2d606d3196ade750a65d298f16",
+    "patch": "patches/HomDensity.patch"
+  },
+  "Graphon/MeasureIso.lean": {
+    "upstream_sha256": "aeebd6ca75a906d5b51c6ad3b95da279ed34dd9f7e92ad1ef524476092359ed0",
+    "audited_sha256": "c68d8afc69ef4761e96d70d48131ad62b7b446924064467e96abc38cef2a7f6c",
+    "patch": "patches/MeasureIso.patch"
+  },
+  "Graphon/Pullback.lean": {
+    "upstream_sha256": "447fcd1121ef7814fa0534ea0b34a1a1d4667311fb1c48bfa2d5da274f3dfb66",
+    "audited_sha256": "b162da73b2df2e6c4125d214ce0af0bca06fefd9aa060620fa0bbc295f15fc72",
+    "patch": "patches/Pullback.patch"
+  },
+  "Graphon/SamplingRounding.lean": {
+    "upstream_sha256": "7fc1d1ca60784f2b378c55831351f957752cc7d57d4c80497b2569e0f0554c14",
+    "audited_sha256": "729f9a0f5dda82f82701e98277f692fd2277f3706295d60ce39660f01a1a6cd7",
+    "patch": "patches/SamplingRounding.patch"
+  }
+}

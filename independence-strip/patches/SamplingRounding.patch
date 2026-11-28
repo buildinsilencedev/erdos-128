@@ -1,0 +1,14 @@
+Modified by the Erdős #128 project for Lean 4.35.0-rc2.
+Original copyright Cameron Freer, Apache-2.0.
+
+--- a/Graphon/SamplingRounding.lean
++++ b/Graphon/SamplingRounding.lean
+@@ -399,7 +399,7 @@
+         (p e * Real.exp (lam * κ e * (1 - p e)) +
+           (1 - p e) * Real.exp (-(lam * κ e * p e)))
+       ≤ ∏ e ∈ (⊤ : SimpleGraph (Fin k)).edgeFinset, Real.exp ((lam * κ e) ^ 2) := by
+-        refine Finset.prod_le_prod (fun e he ↦ ?_) (fun e he ↦ ?_)
++        refine Finset.prod_le_prod₀ (fun e he ↦ ?_) (fun e he ↦ ?_)
+         · have hpe := hp e he
+           exact add_nonneg (mul_nonneg hpe.1 (Real.exp_nonneg _))
+             (mul_nonneg (by linarith [hpe.2]) (Real.exp_nonneg _))

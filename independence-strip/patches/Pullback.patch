@@ -1,0 +1,14 @@
+Modified by the Erdős #128 project for Lean 4.35.0-rc2.
+Original copyright Cameron Freer, Apache-2.0.
+
+--- a/Graphon/Pullback.lean
++++ b/Graphon/Pullback.lean
+@@ -249,7 +249,7 @@
+ 
+ /-- `piMap φ` is measurable when `φ` is measurable. -/
+ theorem measurable_piMap {φ : α → β} (hφ : Measurable φ) : Measurable (piMap φ : (V → α) → V → β) :=
+-  measurable_pi_lambda _ (fun v => hφ.comp (measurable_pi_apply v))
++  measurable_pi_iff.mpr (fun v => hφ.comp (measurable_pi_apply v))
+ 
+ /-- `piMap φ` is measure-preserving when `φ` is. -/
+ theorem measurePreserving_piMap {φ : α → β} (hφ : MeasurePreserving φ μ ν) :

@@ -1,0 +1,56 @@
+Modified by the Erdős #128 project for Lean 4.35.0-rc2.
+Original copyright Cameron Freer, Apache-2.0.
+
+--- a/Graphon/Counting.lean
++++ b/Graphon/Counting.lean
+@@ -73,11 +73,11 @@
+     have hpf : s.prod f ∈ Set.Icc 0 1 := by
+       constructor
+       · exact Finset.prod_nonneg (fun i hi => (hfs i hi).1)
+-      · exact Finset.prod_le_one (fun i hi => (hfs i hi).1) (fun i hi => (hfs i hi).2)
++      · exact Finset.prod_le_one₀ (fun i hi => (hfs i hi).1) (fun i hi => (hfs i hi).2)
+     have hpg : s.prod g ∈ Set.Icc 0 1 := by
+       constructor
+       · exact Finset.prod_nonneg (fun i hi => (hgs i hi).1)
+-      · exact Finset.prod_le_one (fun i hi => (hgs i hi).1) (fun i hi => (hgs i hi).2)
++      · exact Finset.prod_le_one₀ (fun i hi => (hgs i hi).1) (fun i hi => (hgs i hi).2)
+     calc |f a * s.prod f - g a * s.prod g|
+         = |f a * s.prod f - g a * s.prod f + g a * s.prod f - g a * s.prod g| := by ring_nf
+       _ = |(f a - g a) * s.prod f + g a * (s.prod f - s.prod g)| := by ring_nf
+@@ -368,15 +368,15 @@
+     have hR_prod_nn : 0 ≤ ∏ e ∈ R, (f e).toAEEqFun (x (Quot.out e).1, x (Quot.out e).2) :=
+       Finset.prod_nonneg (fun e he => (hxR e he).1)
+     have hR_prod_le : ∏ e ∈ R, (f e).toAEEqFun (x (Quot.out e).1, x (Quot.out e).2) ≤ 1 :=
+-      Finset.prod_le_one (fun e he => (hxR e he).1) (fun e he => (hxR e he).2)
++      Finset.prod_le_one₀ (fun e he => (hxR e he).1) (fun e he => (hxR e he).2)
+     have hSU_prod_nn : 0 ≤ ∏ e ∈ S, U.toAEEqFun (x (Quot.out e).1, x (Quot.out e).2) :=
+       Finset.prod_nonneg (fun e he => (hxSU e he).1)
+     have hSU_prod_le : ∏ e ∈ S, U.toAEEqFun (x (Quot.out e).1, x (Quot.out e).2) ≤ 1 :=
+-      Finset.prod_le_one (fun e he => (hxSU e he).1) (fun e he => (hxSU e he).2)
++      Finset.prod_le_one₀ (fun e he => (hxSU e he).1) (fun e he => (hxSU e he).2)
+     have hSW_prod_nn : 0 ≤ ∏ e ∈ S, W.toAEEqFun (x (Quot.out e).1, x (Quot.out e).2) :=
+       Finset.prod_nonneg (fun e he => (hxSW e he).1)
+     have hSW_prod_le : ∏ e ∈ S, W.toAEEqFun (x (Quot.out e).1, x (Quot.out e).2) ≤ 1 :=
+-      Finset.prod_le_one (fun e he => (hxSW e he).1) (fun e he => (hxSW e he).2)
++      Finset.prod_le_one₀ (fun e he => (hxSW e he).1) (fun e he => (hxSW e he).2)
+     -- The difference is in [-1, 1]
+     have h_diff_lower : -1 ≤ ∏ e ∈ S, U.toAEEqFun (x (Quot.out e).1, x (Quot.out e).2) -
+         ∏ e ∈ S, W.toAEEqFun (x (Quot.out e).1, x (Quot.out e).2) := by linarith
+@@ -715,7 +715,7 @@
+               rw [h_Tu_indep e he (pair u₀s) (pair v₀s) b₀] at h_bound
+               exact h_bound
+             exact ⟨Finset.prod_nonneg (fun e he => (h_each_Tu e he).1),
+-              Finset.prod_le_one (fun e he => (h_each_Tu e he).1)
++              Finset.prod_le_one₀ (fun e he => (h_each_Tu e he).1)
+                 (fun e he => (h_each_Tu e he).2)⟩
+           -- Similarly: for a.e. pair, g_raw(pair v₀s) ∈ [0,1]
+           have h_graw_ae_pair : ∀ᵐ pair ∂π_pair, g_raw (pair v₀s) ∈ Set.Icc 0 1 := by
+@@ -730,7 +730,7 @@
+               rw [h_Tv_indep e he (pair u₀s) a₀ (pair v₀s)] at h_bound
+               exact h_bound
+             exact ⟨Finset.prod_nonneg (fun e he => (h_each_Tv e he).1),
+-              Finset.prod_le_one (fun e he => (h_each_Tv e he).1)
++              Finset.prod_le_one₀ (fun e he => (h_each_Tv e he).1)
+                 (fun e he => (h_each_Tv e he).2)⟩
+           -- Push a.e. bounds from π_pair to μ via ae_map_iff
+           have h_fraw_ae_mu : ∀ᵐ a ∂μ, f_raw a ∈ Set.Icc 0 1 := by
