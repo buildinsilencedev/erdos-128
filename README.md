@@ -1,6 +1,6 @@
-# Erdős #128 — Three Lean-verified results
+# Erdős #128 — Four Lean-verified results
 
-This repository collects three end-to-end Lean 4 results related to the [Erdős sparse-half conjecture (#128)](https://www.erdosproblems.com/128). Two prove the exact bound in specified regimes; the third is a structural lemma. **The full conjecture remains open.**
+This repository collects four end-to-end Lean 4 results related to the [Erdős sparse-half conjecture (#128)](https://www.erdosproblems.com/128). Two prove the exact bound in specified regimes; the other two are structural and variational results. **The full conjecture remains open.**
 
 The conjecture asks whether every finite triangle-free simple graph on `n` vertices has a set of exactly `⌊n/2⌋` vertices inducing at most `⌊n²/50⌋` unordered edges.
 
@@ -9,6 +9,7 @@ The conjecture asks whether every finite triangle-free simple graph on `n` verti
 | **1. Low-density theorem** | The exact sparse-half bound holds for every nonempty finite triangle-free graph with ordered density `2e(G)/n² ≤ 47/250 = 0.188`. | [Theorem](AllUniverses.lean) · [Build and axiom audit](BUILD-AND-AXIOMS.txt) |
 | **2. Positive-width independence strip** | There exists one fixed `η > 0` such that the exact bound holds whenever `α(G)/n ≥ 2/5 − η`. The proof does not give a numerical width. | [Project](independence-strip/README.md) · [Theorem](independence-strip/StripFiniteStability.lean) · [Build and axiom audit](independence-strip/BUILD-AND-AXIOMS.txt) |
 | **3. Weighted-ascent lemma** | Under the stated primal bound, a small reweighting along any optimal dual direction strictly raises the minimum fractional-half cost. Lean also proves minimax with dual attainment and a single covering half at a positive interior local maximum. This is a structural result, not another density range. | [Written proof](weighted-ascent/README.md) · [Lean project](weighted-ascent/lean/README.md) · [Build and axiom audit](weighted-ascent/lean/BUILD-AND-AXIOMS.txt) |
+| **4. Graphon first-variation theorem** | Computes the right derivative of the true minimum fractional-half cost when new vertex types are inserted along independent neighborhoods. The inner price maximum and outer minimum are attained, including with tied or changing cheapest halves. | [Lean project](graphon-variation/README.md) · [Theorem](graphon-variation/Derivative.lean) · [Axiom audit](graphon-variation/axioms.txt) |
 
 The first two results use exact floors for both vertex-set size and edge count and cover even and odd orders. The audited Lean statements use only `propext`, `Classical.choice`, and `Quot.sound`.
 
@@ -22,10 +23,11 @@ Run each command from a checkout of this repository:
 bash verify.sh                                # 1. Low-density theorem
 (cd independence-strip && bash verify.sh)    # 2. Independence strip
 (cd weighted-ascent/lean && bash verify.sh)   # 3. Weighted ascent
+(cd graphon-variation && bash verify.sh)      # 4. Graphon first variation
 ~~~
 
-For the original density checkpoint, see the [release notes at the original commit](https://github.com/buildinsilencedev/erdos-128-sparse-halves/blob/43c2a83dd769287e88c9b2cdc0efdb26d2ad9e32/README.md) and its [dependency notices](NOTICES.md). The density theorem uses the compiled pinned R2 hereditary proof, not an assumed hereditary bound.
+For the original density checkpoint, see the [release notes at the original commit](https://github.com/buildinsilencedev/erdos-128/blob/43c2a83dd769287e88c9b2cdc0efdb26d2ad9e32/README.md) and its [dependency notices](NOTICES.md). The density theorem uses the compiled pinned R2 hereditary proof, not an assumed hereditary bound.
 
 ## Provenance
 
-Louis Rodriguez / Build in Silence designed and directed the multi-agent research workflow. AI systems generated and formalized the mathematical arguments. The pinned Lean builds and transitive axiom audits are the formal verification. This repository does not claim human peer review, priority, or a solution to the full conjecture.
+Louis Rodriguez / Build in Silence designed and directed the multi-agent research workflow. GPT-6.2 Astra at Max reasoning developed mathematical arguments and guided research strategy. Codex formalized the proofs in Lean and ran the deterministic replays. The pinned Lean builds and transitive axiom audits are the formal verification. This repository does not claim human peer review, priority, or a solution to the full conjecture.

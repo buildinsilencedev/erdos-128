@@ -1,0 +1,2 @@
+8-cycle plus diameters and isolate: 280 old corner comparisons.
+Beta(t) = (1-t)(1-5t)/64 on [0,1/5]; derivative -3/32.

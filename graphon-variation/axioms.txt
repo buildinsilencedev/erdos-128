@@ -1,0 +1,1446 @@
+def Erdos128Strip.kernelEnergy.{u_1} : {Ω : Type u_1} →
+  [inst : MeasurableSpace Ω] → @MeasureTheory.Measure Ω inst → (Prod Ω Ω → Real) → (Ω → Real) → Real :=
+fun {Ω} [inst : MeasurableSpace Ω] μ W f =>
+  @HDiv.hDiv Real Real Real (@instHDiv Real (@DivInvMonoid.toDiv Real Real.instDivInvMonoid))
+    (@MeasureTheory.integral (Prod Ω Ω) Real Real.normedAddCommGroup
+      (@InnerProductSpace.toNormedSpace Real Real Real.instRCLike
+        (@NormedAddCommGroup.toSeminormedAddCommGroup Real Real.normedAddCommGroup)
+        (@RCLike.toInnerProductSpaceReal Real Real.instRCLike))
+      (@Prod.instMeasurableSpace Ω Ω inst inst) (@MeasureTheory.Measure.prod Ω Ω inst inst μ μ) fun p =>
+      @HMul.hMul Real Real Real (@instHMul Real Real.instMul)
+        (@HMul.hMul Real Real Real (@instHMul Real Real.instMul) (W p) (f (@Prod.fst Ω Ω p))) (f (@Prod.snd Ω Ω p)))
+    (@OfNat.ofNat Real (nat_lit 2)
+      (@instOfNatAtLeastTwo Real (nat_lit 2) Real.instNatCast Erdos128Strip.kernelEnergy._proof_1))
+def Erdos128Strip.kernelHalf.{u_1} : {Ω : Type u_1} →
+  [inst : MeasurableSpace Ω] → @MeasureTheory.Measure Ω inst → (Ω → Real) → Prop :=
+fun {Ω} [inst : MeasurableSpace Ω] μ f =>
+  And (@Measurable Ω Real inst Real.measurableSpace f)
+    (And
+      (∀ (z : Ω),
+        And (@LE.le Real Real.instLE (@OfNat.ofNat Real (nat_lit 0) (@Zero.toOfNat0 Real Real.instZero)) (f z))
+          (@LE.le Real Real.instLE (f z) (@OfNat.ofNat Real (nat_lit 1) (@One.toOfNat1 Real Real.instOne))))
+      (@Eq Real
+        (@MeasureTheory.integral Ω Real Real.normedAddCommGroup
+          (@InnerProductSpace.toNormedSpace Real Real Real.instRCLike
+            (@NormedAddCommGroup.toSeminormedAddCommGroup Real Real.normedAddCommGroup)
+            (@RCLike.toInnerProductSpaceReal Real Real.instRCLike))
+          inst μ fun z => f z)
+        (@HDiv.hDiv Real Real Real (@instHDiv Real (@DivInvMonoid.toDiv Real Real.instDivInvMonoid))
+          (@OfNat.ofNat Real (nat_lit 1) (@One.toOfNat1 Real Real.instOne))
+          (@OfNat.ofNat Real (nat_lit 2)
+            (@instOfNatAtLeastTwo Real (nat_lit 2) Real.instNatCast Erdos128Strip.kernelHalf._proof_1)))))
+def Erdos128Strip.halfInf.{u_1} : {Ω : Type u_1} →
+  [inst : MeasurableSpace Ω] → @MeasureTheory.Measure Ω inst → (Prod Ω Ω → Real) → Real :=
+fun {Ω} [inst : MeasurableSpace Ω] μ W =>
+  @sInf Real Real.instInfSet
+    (@Set.ofPred Real fun q =>
+      ∃ f, And (@Erdos128Strip.kernelHalf Ω inst μ f) (@Eq Real (@Erdos128Strip.kernelEnergy Ω inst μ W f) q))
+def Erdos128Variation.Profile.{u_1} : {X : Type u_1} → [MeasurableSpace X] → (X → Real) → Prop :=
+fun {X} [inst : MeasurableSpace X] f =>
+  And (@Measurable X Real inst Real.measurableSpace f)
+    (∀ (x : X),
+      And (@LE.le Real Real.instLE (@OfNat.ofNat Real (nat_lit 0) (@Zero.toOfNat0 Real Real.instZero)) (f x))
+        (@LE.le Real Real.instLE (f x) (@OfNat.ofNat Real (nat_lit 1) (@One.toOfNat1 Real Real.instOne))))
+def Erdos128Variation.degree.{u_1} : {X : Type u_1} →
+  [inst : MeasurableSpace X] → @MeasureTheory.Measure X inst → (Prod X X → Real) → (X → Real) → X → Real :=
+fun {X} [inst : MeasurableSpace X] μ W f x =>
+  @MeasureTheory.integral X Real Real.normedAddCommGroup
+    (@InnerProductSpace.toNormedSpace Real Real Real.instRCLike
+      (@NormedAddCommGroup.toSeminormedAddCommGroup Real Real.normedAddCommGroup)
+      (@RCLike.toInnerProductSpaceReal Real Real.instRCLike))
+    inst μ fun y => @HMul.hMul Real Real Real (@instHMul Real Real.instMul) (W (@Prod.mk X X x y)) (f y)
+def Erdos128Variation.LegalPrice.{u_1} : {X : Type u_1} →
+  [inst : MeasurableSpace X] → @MeasureTheory.Measure X inst → (Prod X X → Real) → (X → Real) → Real → Prop :=
+fun {X} [inst : MeasurableSpace X] μ W f price =>
+  And
+    (@Filter.Eventually X
+      (fun x =>
+        @LT.lt Real Real.instLT (@OfNat.ofNat Real (nat_lit 0) (@Zero.toOfNat0 Real Real.instZero)) (f x) →
+          @LE.le Real Real.instLE (@Erdos128Variation.degree X inst μ W f x) price)
+      (@MeasureTheory.ae X (@MeasureTheory.Measure X inst) (@MeasureTheory.Measure.instFunLike X inst) ⋯ μ))
+    (@Filter.Eventually X
+      (fun x =>
+        @LT.lt Real Real.instLT (f x) (@OfNat.ofNat Real (nat_lit 1) (@One.toOfNat1 Real Real.instOne)) →
+          @LE.le Real Real.instLE price (@Erdos128Variation.degree X inst μ W f x))
+      (@MeasureTheory.ae X (@MeasureTheory.Measure X inst) (@MeasureTheory.Measure.instFunLike X inst) ⋯ μ))
+def Erdos128Variation.sellPrice.{u_1} : {X : Type u_1} →
+  [inst : MeasurableSpace X] → @MeasureTheory.Measure X inst → (Prod X X → Real) → (X → Real) → Real :=
+fun {X} [inst : MeasurableSpace X] μ W f =>
+  @essSup X Real
+    (@ConditionallyCompleteLinearOrder.toConditionallyCompleteLattice Real Real.instConditionallyCompleteLinearOrder)
+    inst (@Erdos128Variation.degree X inst μ W f)
+    (@MeasureTheory.Measure.restrict X inst μ
+      (@Set.ofPred X fun x =>
+        @LT.lt Real Real.instLT (@OfNat.ofNat Real (nat_lit 0) (@Zero.toOfNat0 Real Real.instZero)) (f x)))
+def Erdos128Variation.buyPrice.{u_1} : {X : Type u_1} →
+  [inst : MeasurableSpace X] → @MeasureTheory.Measure X inst → (Prod X X → Real) → (X → Real) → Real :=
+fun {X} [inst : MeasurableSpace X] μ W f =>
+  @essInf X Real
+    (@ConditionallyCompleteLinearOrder.toConditionallyCompleteLattice Real Real.instConditionallyCompleteLinearOrder)
+    inst (@Erdos128Variation.degree X inst μ W f)
+    (@MeasureTheory.Measure.restrict X inst μ
+      (@Set.ofPred X fun x =>
+        @LT.lt Real Real.instLT (f x) (@OfNat.ofNat Real (nat_lit 1) (@One.toOfNat1 Real Real.instOne))))
+def Erdos128Variation.insertionMeasure.{u_1, u_2} : {X : Type u_1} →
+  {I : Type u_2} →
+    [inst : MeasurableSpace X] →
+      [inst_1 : MeasurableSpace I] →
+        [Fintype I] →
+          @MeasureTheory.Measure X inst →
+            Real → (I → Real) → @MeasureTheory.Measure (Sum X I) (@Sum.instMeasurableSpace X I inst inst_1) :=
+fun {X} {I} [inst : MeasurableSpace X] [inst_1 : MeasurableSpace I] [Fintype I] μ t pi =>
+  @HAdd.hAdd (@MeasureTheory.Measure (Sum X I) (@Sum.instMeasurableSpace X I inst inst_1))
+    (@MeasureTheory.Measure (Sum X I) (@Sum.instMeasurableSpace X I inst inst_1))
+    (@MeasureTheory.Measure (Sum X I) (@Sum.instMeasurableSpace X I inst inst_1))
+    (@instHAdd (@MeasureTheory.Measure (Sum X I) (@Sum.instMeasurableSpace X I inst inst_1))
+      (@MeasureTheory.Measure.instAdd (Sum X I) (@Sum.instMeasurableSpace X I inst inst_1)))
+    (@HSMul.hSMul ENNReal (@MeasureTheory.Measure (Sum X I) (@Sum.instMeasurableSpace X I inst inst_1))
+      (@MeasureTheory.Measure (Sum X I) (@Sum.instMeasurableSpace X I inst inst_1))
+      (@instHSMul ENNReal (@MeasureTheory.Measure (Sum X I) (@Sum.instMeasurableSpace X I inst inst_1))
+        (@MeasureTheory.Measure.instSMul (Sum X I) ENNReal (@Sum.instMeasurableSpace X I inst inst_1)
+          (@instSMulOfMul ENNReal
+            (@Distrib.toMul ENNReal
+              (@instDistribOfSemiring ENNReal (@CommSemiring.toSemiring ENNReal ENNReal.instCommSemiring))))
+          Erdos128Variation.insertionMeasure._proof_1))
+      (ENNReal.ofReal
+        (@HSub.hSub Real Real Real (@instHSub Real Real.instSub)
+          (@OfNat.ofNat Real (nat_lit 1) (@One.toOfNat1 Real Real.instOne)) t))
+      (@MeasureTheory.Measure.map X (Sum X I) inst (@Sum.instMeasurableSpace X I inst inst_1) (@Sum.inl X I) μ))
+    (∑ i,
+      @HSMul.hSMul ENNReal (@MeasureTheory.Measure (Sum X I) (@Sum.instMeasurableSpace X I inst inst_1))
+        (@MeasureTheory.Measure (Sum X I) (@Sum.instMeasurableSpace X I inst inst_1))
+        (@instHSMul ENNReal (@MeasureTheory.Measure (Sum X I) (@Sum.instMeasurableSpace X I inst inst_1))
+          (@MeasureTheory.Measure.instSMul (Sum X I) ENNReal (@Sum.instMeasurableSpace X I inst inst_1)
+            (@instSMulOfMul ENNReal
+              (@Distrib.toMul ENNReal
+                (@instDistribOfSemiring ENNReal (@CommSemiring.toSemiring ENNReal ENNReal.instCommSemiring))))
+            Erdos128Variation.insertionMeasure._proof_1))
+        (ENNReal.ofReal (@HMul.hMul Real Real Real (@instHMul Real Real.instMul) t (pi i)))
+        (@MeasureTheory.Measure.dirac (Sum X I) (@Sum.instMeasurableSpace X I inst inst_1) (@Sum.inr X I i)))
+def Erdos128Variation.insertionKernel.{u_1, u_2} : {X : Type u_1} →
+  {I : Type u_2} → (Prod X X → Real) → (I → Set X) → Prod (Sum X I) (Sum X I) → Real :=
+fun {X} {I} W N x =>
+  @Erdos128Variation.insertionKernel.match_1 X I (fun x => Real) x (fun x y => W (@Prod.mk X X x y))
+    (fun x i =>
+      @Set.indicator X Real Real.instZero (N i)
+        (@OfNat.ofNat (X → Real) (nat_lit 1)
+          (@One.toOfNat1 (X → Real) (@Pi.instOne X (fun a => Real) fun i => Real.instOne)))
+        x)
+    (fun i y =>
+      @Set.indicator X Real Real.instZero (N i)
+        (@OfNat.ofNat (X → Real) (nat_lit 1)
+          (@One.toOfNat1 (X → Real) (@Pi.instOne X (fun a => Real) fun i => Real.instOne)))
+        y)
+    fun val val_1 => @OfNat.ofNat Real (nat_lit 0) (@Zero.toOfNat0 Real Real.instZero)
+Erdos128Variation.weak_profile_cluster.{u_1, u_2} {X : Type u_1} [MeasurableSpace X]
+  (μ : @MeasureTheory.Measure X inst✝) [@MeasureTheory.IsProbabilityMeasure X inst✝ μ] {ι : Type u_2} (l₀ : Filter ι)
+  [@Filter.NeBot ι l₀] (f : ι → X → Real) (hf : ∀ (j : ι), @Erdos128Variation.Profile X inst✝ (f j)) :
+  ∃ l,
+    ∃ (_ : @Filter.NeBot ι l),
+      ∃ g,
+        And
+          (@LE.le (Filter ι)
+            (@Preorder.toLE (Filter ι) (@PartialOrder.toPreorder (Filter ι) (@Filter.instPartialOrder ι))) l l₀)
+          (And (@Erdos128Variation.Profile X inst✝ g)
+            (∀ (T : Set X),
+              @MeasurableSet X inst✝ T →
+                @Filter.Tendsto ι Real
+                  (fun j =>
+                    @MeasureTheory.integral X Real Real.normedAddCommGroup
+                      (@InnerProductSpace.toNormedSpace Real Real Real.instRCLike
+                        (@NormedAddCommGroup.toSeminormedAddCommGroup Real Real.normedAddCommGroup)
+                        (@RCLike.toInnerProductSpaceReal Real Real.instRCLike))
+                      inst✝ (@MeasureTheory.Measure.restrict X inst✝ μ T) fun x => f j x)
+                  l
+                  (@nhds Real
+                    (@UniformSpace.toTopologicalSpace Real
+                      (@PseudoMetricSpace.toUniformSpace Real Real.pseudoMetricSpace))
+                    (@MeasureTheory.integral X Real Real.normedAddCommGroup
+                      (@InnerProductSpace.toNormedSpace Real Real Real.instRCLike
+                        (@NormedAddCommGroup.toSeminormedAddCommGroup Real Real.normedAddCommGroup)
+                        (@RCLike.toInnerProductSpaceReal Real Real.instRCLike))
+                      inst✝ (@MeasureTheory.Measure.restrict X inst✝ μ T) fun x => g x))))
+'Erdos128Variation.weak_profile_cluster' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos128Variation.weighted_test_tendsto.{u_1, u_2} {X : Type u_1} [MeasurableSpace X]
+  (μ : @MeasureTheory.Measure X inst✝) [@MeasureTheory.IsProbabilityMeasure X inst✝ μ] {ι : Type u_2} {l : Filter ι}
+  (f : ι → X → Real) (g : X → Real) (hf : ∀ (j : ι), @Erdos128Variation.Profile X inst✝ (f j))
+  (hg : @Erdos128Variation.Profile X inst✝ g)
+  (ht :
+    ∀ (S : Set X),
+      @MeasurableSet X inst✝ S →
+        @Filter.Tendsto ι Real
+          (fun j =>
+            @MeasureTheory.integral X Real Real.normedAddCommGroup
+              (@InnerProductSpace.toNormedSpace Real Real Real.instRCLike
+                (@NormedAddCommGroup.toSeminormedAddCommGroup Real Real.normedAddCommGroup)
+                (@RCLike.toInnerProductSpaceReal Real Real.instRCLike))
+              inst✝ (@MeasureTheory.Measure.restrict X inst✝ μ S) fun x => f j x)
+          l
+          (@nhds Real
+            (@UniformSpace.toTopologicalSpace Real (@PseudoMetricSpace.toUniformSpace Real Real.pseudoMetricSpace))
+            (@MeasureTheory.integral X Real Real.normedAddCommGroup
+              (@InnerProductSpace.toNormedSpace Real Real Real.instRCLike
+                (@NormedAddCommGroup.toSeminormedAddCommGroup Real Real.normedAddCommGroup)
+                (@RCLike.toInnerProductSpaceReal Real Real.instRCLike))
+              inst✝ (@MeasureTheory.Measure.restrict X inst✝ μ S) fun x => g x)))
+  (K : X → Real)
+  (hK :
+    @MeasureTheory.Integrable Real
+      (@UniformSpace.toTopologicalSpace Real (@PseudoMetricSpace.toUniformSpace Real Real.pseudoMetricSpace))
+      (@SeminormedAddGroup.toContinuousENorm Real
+        (@SeminormedAddCommGroup.toSeminormedAddGroup Real
+          (@NonUnitalSeminormedRing.toSeminormedAddCommGroup Real
+            (@NonUnitalSeminormedCommRing.toNonUnitalSeminormedRing Real
+              (@SeminormedCommRing.toNonUnitalSeminormedCommRing Real
+                (@NormedCommRing.toSeminormedCommRing Real Real.normedCommRing))))))
+      X inst✝ K μ) :
+  @Filter.Tendsto ι Real
+    (fun j =>
+      @MeasureTheory.integral X Real Real.normedAddCommGroup
+        (@InnerProductSpace.toNormedSpace Real Real Real.instRCLike
+          (@NormedAddCommGroup.toSeminormedAddCommGroup Real Real.normedAddCommGroup)
+          (@RCLike.toInnerProductSpaceReal Real Real.instRCLike))
+        inst✝ μ fun x => @HMul.hMul Real Real Real (@instHMul Real Real.instMul) (K x) (f j x))
+    l
+    (@nhds Real (@UniformSpace.toTopologicalSpace Real (@PseudoMetricSpace.toUniformSpace Real Real.pseudoMetricSpace))
+      (@MeasureTheory.integral X Real Real.normedAddCommGroup
+        (@InnerProductSpace.toNormedSpace Real Real Real.instRCLike
+          (@NormedAddCommGroup.toSeminormedAddCommGroup Real Real.normedAddCommGroup)
+          (@RCLike.toInnerProductSpaceReal Real Real.instRCLike))
+        inst✝ μ fun x => @HMul.hMul Real Real Real (@instHMul Real Real.instMul) (K x) (g x)))
+'Erdos128Variation.weighted_test_tendsto' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos128Variation.kernel_energy_tendsto.{u_1, u_2} {X : Type u_1} [MeasurableSpace X]
+  (μ : @MeasureTheory.Measure X inst✝) [@MeasureTheory.IsProbabilityMeasure X inst✝ μ] {ι : Type u_2} {l : Filter ι}
+  (f : ι → X → Real) (g : X → Real) (hf : ∀ (j : ι), @Erdos128Variation.Profile X inst✝ (f j))
+  (hg : @Erdos128Variation.Profile X inst✝ g)
+  (ht :
+    ∀ (S : Set X),
+      @MeasurableSet X inst✝ S →
+        @Filter.Tendsto ι Real
+          (fun j =>
+            @MeasureTheory.integral X Real Real.normedAddCommGroup
+              (@InnerProductSpace.toNormedSpace Real Real Real.instRCLike
+                (@NormedAddCommGroup.toSeminormedAddCommGroup Real Real.normedAddCommGroup)
+                (@RCLike.toInnerProductSpaceReal Real Real.instRCLike))
+              inst✝ (@MeasureTheory.Measure.restrict X inst✝ μ S) fun x => f j x)
+          l
+          (@nhds Real
+            (@UniformSpace.toTopologicalSpace Real (@PseudoMetricSpace.toUniformSpace Real Real.pseudoMetricSpace))
+            (@MeasureTheory.integral X Real Real.normedAddCommGroup
+              (@InnerProductSpace.toNormedSpace Real Real Real.instRCLike
+                (@NormedAddCommGroup.toSeminormedAddCommGroup Real Real.normedAddCommGroup)
+                (@RCLike.toInnerProductSpaceReal Real Real.instRCLike))
+              inst✝ (@MeasureTheory.Measure.restrict X inst✝ μ S) fun x => g x)))
+  (W : Prod X X → Real) (hW : @Erdos128Variation.Profile (Prod X X) (@Prod.instMeasurableSpace X X inst✝ inst✝) W) :
+  @Filter.Tendsto ι Real (fun j => @Erdos128Strip.kernelEnergy X inst✝ μ W (f j)) l
+    (@nhds Real (@UniformSpace.toTopologicalSpace Real (@PseudoMetricSpace.toUniformSpace Real Real.pseudoMetricSpace))
+      (@Erdos128Strip.kernelEnergy X inst✝ μ W g))
+'Erdos128Variation.kernel_energy_tendsto' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos128Variation.half_value_attained.{u_1} {X : Type u_1} [MeasurableSpace X] (μ : @MeasureTheory.Measure X inst✝)
+  [@MeasureTheory.IsProbabilityMeasure X inst✝ μ] (W : Prod X X → Real)
+  (hW : @Erdos128Variation.Profile (Prod X X) (@Prod.instMeasurableSpace X X inst✝ inst✝) W) :
+  ∃ f,
+    And (@Erdos128Strip.kernelHalf X inst✝ μ f)
+      (@Eq Real (@Erdos128Strip.kernelEnergy X inst✝ μ W f) (@Erdos128Strip.halfInf X inst✝ μ W))
+'Erdos128Variation.half_value_attained' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos128Variation.indicator_limit_L1.{u_1, u_2} {X : Type u_1} [MeasurableSpace X] (μ : @MeasureTheory.Measure X inst✝)
+  [@MeasureTheory.IsProbabilityMeasure X inst✝ μ] {ι : Type u_2} {l : Filter ι} (f : ι → X → Real)
+  (hf : ∀ (j : ι), @Erdos128Variation.Profile X inst✝ (f j)) (S : Set X) (hS : @MeasurableSet X inst✝ S)
+  (ht :
+    ∀ (A : Set X),
+      @MeasurableSet X inst✝ A →
+        @Filter.Tendsto ι Real
+          (fun j =>
+            @MeasureTheory.integral X Real Real.normedAddCommGroup
+              (@InnerProductSpace.toNormedSpace Real Real Real.instRCLike
+                (@NormedAddCommGroup.toSeminormedAddCommGroup Real Real.normedAddCommGroup)
+                (@RCLike.toInnerProductSpaceReal Real Real.instRCLike))
+              inst✝ (@MeasureTheory.Measure.restrict X inst✝ μ A) fun x => f j x)
+          l
+          (@nhds Real
+            (@UniformSpace.toTopologicalSpace Real (@PseudoMetricSpace.toUniformSpace Real Real.pseudoMetricSpace))
+            (@MeasureTheory.integral X Real Real.normedAddCommGroup
+              (@InnerProductSpace.toNormedSpace Real Real Real.instRCLike
+                (@NormedAddCommGroup.toSeminormedAddCommGroup Real Real.normedAddCommGroup)
+                (@RCLike.toInnerProductSpaceReal Real Real.instRCLike))
+              inst✝ (@MeasureTheory.Measure.restrict X inst✝ μ A) fun x =>
+              @Set.indicator X Real Real.instZero S
+                (fun x => @OfNat.ofNat Real (nat_lit 1) (@One.toOfNat1 Real Real.instOne)) x))) :
+  @Filter.Tendsto ι Real
+    (fun j =>
+      @MeasureTheory.integral X Real Real.normedAddCommGroup
+        (@InnerProductSpace.toNormedSpace Real Real Real.instRCLike
+          (@NormedAddCommGroup.toSeminormedAddCommGroup Real Real.normedAddCommGroup)
+          (@RCLike.toInnerProductSpaceReal Real Real.instRCLike))
+        inst✝ μ fun x =>
+        @abs Real Real.lattice Real.instAddGroup
+          (@HSub.hSub Real Real Real (@instHSub Real Real.instSub) (f j x)
+            (@Set.indicator X Real Real.instZero S
+              (fun x => @OfNat.ofNat Real (nat_lit 1) (@One.toOfNat1 Real Real.instOne)) x)))
+    l
+    (@nhds Real (@UniformSpace.toTopologicalSpace Real (@PseudoMetricSpace.toUniformSpace Real Real.pseudoMetricSpace))
+      (@OfNat.ofNat Real (nat_lit 0) (@Zero.toOfNat0 Real Real.instZero)))
+'Erdos128Variation.indicator_limit_L1' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos128Variation.degree_L2_tendsto.{u_1, u_2} {X : Type u_1} [MeasurableSpace X] (μ : @MeasureTheory.Measure X inst✝)
+  [@MeasureTheory.IsProbabilityMeasure X inst✝ μ] {ι : Type u_2} {l : Filter ι} (f : ι → X → Real) (g : X → Real)
+  (hf : ∀ (j : ι), @Erdos128Variation.Profile X inst✝ (f j)) (hg : @Erdos128Variation.Profile X inst✝ g)
+  (ht :
+    ∀ (S : Set X),
+      @MeasurableSet X inst✝ S →
+        @Filter.Tendsto ι Real
+          (fun j =>
+            @MeasureTheory.integral X Real Real.normedAddCommGroup
+              (@InnerProductSpace.toNormedSpace Real Real Real.instRCLike
+                (@NormedAddCommGroup.toSeminormedAddCommGroup Real Real.normedAddCommGroup)
+                (@RCLike.toInnerProductSpaceReal Real Real.instRCLike))
+              inst✝ (@MeasureTheory.Measure.restrict X inst✝ μ S) fun x => f j x)
+          l
+          (@nhds Real
+            (@UniformSpace.toTopologicalSpace Real (@PseudoMetricSpace.toUniformSpace Real Real.pseudoMetricSpace))
+            (@MeasureTheory.integral X Real Real.normedAddCommGroup
+              (@InnerProductSpace.toNormedSpace Real Real Real.instRCLike
+                (@NormedAddCommGroup.toSeminormedAddCommGroup Real Real.normedAddCommGroup)
+                (@RCLike.toInnerProductSpaceReal Real Real.instRCLike))
+              inst✝ (@MeasureTheory.Measure.restrict X inst✝ μ S) fun x => g x)))
+  (W : Prod X X → Real) (hW : @Erdos128Variation.Profile (Prod X X) (@Prod.instMeasurableSpace X X inst✝ inst✝) W) :
+  @Filter.Tendsto ι Real
+    (fun j =>
+      @MeasureTheory.integral X Real Real.normedAddCommGroup
+        (@InnerProductSpace.toNormedSpace Real Real Real.instRCLike
+          (@NormedAddCommGroup.toSeminormedAddCommGroup Real Real.normedAddCommGroup)
+          (@RCLike.toInnerProductSpaceReal Real Real.instRCLike))
+        inst✝ μ fun x =>
+        @HPow.hPow Real Nat Real (@instHPow Real Nat (@NPow.toPow Real (@Monoid.toNPow Real Real.instMonoid)))
+          (@HSub.hSub Real Real Real (@instHSub Real Real.instSub) (@Erdos128Variation.degree X inst✝ μ W (f j) x)
+            (@Erdos128Variation.degree X inst✝ μ W g x))
+          (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+    l
+    (@nhds Real (@UniformSpace.toTopologicalSpace Real (@PseudoMetricSpace.toUniformSpace Real Real.pseudoMetricSpace))
+      (@OfNat.ofNat Real (nat_lit 0) (@Zero.toOfNat0 Real Real.instZero)))
+'Erdos128Variation.degree_L2_tendsto' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos128Variation.select_capacity.{u_1} {X : Type u_1} [MeasurableSpace X] (μ : @MeasureTheory.Measure X inst✝)
+  [@MeasureTheory.IsProbabilityMeasure X inst✝ μ] {f : X → Real} (hf : @Erdos128Variation.Profile X inst✝ f) {r : Real}
+  (hr : @LE.le Real Real.instLE (@OfNat.ofNat Real (nat_lit 0) (@Zero.toOfNat0 Real Real.instZero)) r)
+  (hr' :
+    @LE.le Real Real.instLE r
+      (@MeasureTheory.integral X Real Real.normedAddCommGroup
+        (@InnerProductSpace.toNormedSpace Real Real Real.instRCLike
+          (@NormedAddCommGroup.toSeminormedAddCommGroup Real Real.normedAddCommGroup)
+          (@RCLike.toInnerProductSpaceReal Real Real.instRCLike))
+        inst✝ μ fun x => f x)) :
+  ∃ g,
+    And (@Erdos128Variation.Profile X inst✝ g)
+      (And (∀ (x : X), @LE.le Real Real.instLE (g x) (f x))
+        (@Eq Real
+          (@MeasureTheory.integral X Real Real.normedAddCommGroup
+            (@InnerProductSpace.toNormedSpace Real Real Real.instRCLike
+              (@NormedAddCommGroup.toSeminormedAddCommGroup Real Real.normedAddCommGroup)
+              (@RCLike.toInnerProductSpaceReal Real Real.instRCLike))
+            inst✝ μ fun x => g x)
+          r))
+'Erdos128Variation.select_capacity' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos128Variation.select_on.{u_1} {X : Type u_1} [MeasurableSpace X] (μ : @MeasureTheory.Measure X inst✝)
+  [@MeasureTheory.IsProbabilityMeasure X inst✝ μ] {f : X → Real} (hf : @Erdos128Variation.Profile X inst✝ f) {S : Set X}
+  (hS : @MeasurableSet X inst✝ S) {r : Real}
+  (hr : @LE.le Real Real.instLE (@OfNat.ofNat Real (nat_lit 0) (@Zero.toOfNat0 Real Real.instZero)) r)
+  (hr' :
+    @LE.le Real Real.instLE r
+      (@MeasureTheory.integral X Real Real.normedAddCommGroup
+        (@InnerProductSpace.toNormedSpace Real Real Real.instRCLike
+          (@NormedAddCommGroup.toSeminormedAddCommGroup Real Real.normedAddCommGroup)
+          (@RCLike.toInnerProductSpaceReal Real Real.instRCLike))
+        inst✝ (@MeasureTheory.Measure.restrict X inst✝ μ S) fun x => f x)) :
+  ∃ g,
+    And (@Erdos128Variation.Profile X inst✝ g)
+      (And (∀ (x : X), @LE.le Real Real.instLE (g x) (f x))
+        (And (∀ x ∉ S, @Eq Real (g x) (@OfNat.ofNat Real (nat_lit 0) (@Zero.toOfNat0 Real Real.instZero)))
+          (@Eq Real
+            (@MeasureTheory.integral X Real Real.normedAddCommGroup
+              (@InnerProductSpace.toNormedSpace Real Real Real.instRCLike
+                (@NormedAddCommGroup.toSeminormedAddCommGroup Real Real.normedAddCommGroup)
+                (@RCLike.toInnerProductSpaceReal Real Real.instRCLike))
+              inst✝ μ fun x => g x)
+            r)))
+'Erdos128Variation.select_on' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos128Variation.energy_add_profile.{u_1} {X : Type u_1} [MeasurableSpace X] (μ : @MeasureTheory.Measure X inst✝)
+  [@MeasureTheory.IsProbabilityMeasure X inst✝ μ] {W : Prod X X → Real}
+  (hW : @Erdos128Variation.Profile (Prod X X) (@Prod.instMeasurableSpace X X inst✝ inst✝) W)
+  (hsym : ∀ (x y : X), @Eq Real (W (@Prod.mk X X x y)) (W (@Prod.mk X X y x))) {f g : X → Real}
+  (hf : @Erdos128Variation.Profile X inst✝ f) (hg : @Erdos128Variation.Profile X inst✝ g) :
+  @Eq Real
+    (@Erdos128Strip.kernelEnergy X inst✝ μ W fun x =>
+      @HAdd.hAdd Real Real Real (@instHAdd Real Real.instAdd) (f x) (g x))
+    (@HAdd.hAdd Real Real Real (@instHAdd Real Real.instAdd)
+      (@HAdd.hAdd Real Real Real (@instHAdd Real Real.instAdd) (@Erdos128Strip.kernelEnergy X inst✝ μ W f)
+        (@MeasureTheory.integral X Real Real.normedAddCommGroup
+          (@InnerProductSpace.toNormedSpace Real Real Real.instRCLike
+            (@NormedAddCommGroup.toSeminormedAddCommGroup Real Real.normedAddCommGroup)
+            (@RCLike.toInnerProductSpaceReal Real Real.instRCLike))
+          inst✝ μ fun x =>
+          @HMul.hMul Real Real Real (@instHMul Real Real.instMul) (g x) (@Erdos128Variation.degree X inst✝ μ W f x)))
+      (@Erdos128Strip.kernelEnergy X inst✝ μ W g))
+'Erdos128Variation.energy_add_profile' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos128Variation.energy_remove_profile.{u_1} {X : Type u_1} [MeasurableSpace X] (μ : @MeasureTheory.Measure X inst✝)
+  [@MeasureTheory.IsProbabilityMeasure X inst✝ μ] {W : Prod X X → Real}
+  (hW : @Erdos128Variation.Profile (Prod X X) (@Prod.instMeasurableSpace X X inst✝ inst✝) W)
+  (hsym : ∀ (x y : X), @Eq Real (W (@Prod.mk X X x y)) (W (@Prod.mk X X y x))) {f r : X → Real}
+  (hf : @Erdos128Variation.Profile X inst✝ f) (hr : @Erdos128Variation.Profile X inst✝ r)
+  (h : ∀ (x : X), @LE.le Real Real.instLE (r x) (f x)) :
+  @Eq Real
+    (@Erdos128Strip.kernelEnergy X inst✝ μ W fun x =>
+      @HSub.hSub Real Real Real (@instHSub Real Real.instSub) (f x) (r x))
+    (@HAdd.hAdd Real Real Real (@instHAdd Real Real.instAdd)
+      (@HSub.hSub Real Real Real (@instHSub Real Real.instSub) (@Erdos128Strip.kernelEnergy X inst✝ μ W f)
+        (@MeasureTheory.integral X Real Real.normedAddCommGroup
+          (@InnerProductSpace.toNormedSpace Real Real Real.instRCLike
+            (@NormedAddCommGroup.toSeminormedAddCommGroup Real Real.normedAddCommGroup)
+            (@RCLike.toInnerProductSpaceReal Real Real.instRCLike))
+          inst✝ μ fun x =>
+          @HMul.hMul Real Real Real (@instHMul Real Real.instMul) (r x) (@Erdos128Variation.degree X inst✝ μ W f x)))
+      (@Erdos128Strip.kernelEnergy X inst✝ μ W r))
+'Erdos128Variation.energy_remove_profile' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos128Variation.energy_move_remainder.{u_1} {X : Type u_1} [MeasurableSpace X] (μ : @MeasureTheory.Measure X inst✝)
+  [@MeasureTheory.IsProbabilityMeasure X inst✝ μ] {W : Prod X X → Real}
+  (hW : @Erdos128Variation.Profile (Prod X X) (@Prod.instMeasurableSpace X X inst✝ inst✝) W) {r : X → Real}
+  (hr : @Erdos128Variation.Profile X inst✝ r) :
+  @LE.le Real Real.instLE (@Erdos128Strip.kernelEnergy X inst✝ μ W r)
+    (@HDiv.hDiv Real Real Real (@instHDiv Real (@DivInvMonoid.toDiv Real Real.instDivInvMonoid))
+      (@HPow.hPow Real Nat Real (@instHPow Real Nat (@NPow.toPow Real (@Monoid.toNPow Real Real.instMonoid)))
+        (@MeasureTheory.integral X Real Real.normedAddCommGroup
+          (@InnerProductSpace.toNormedSpace Real Real Real.instRCLike
+            (@NormedAddCommGroup.toSeminormedAddCommGroup Real Real.normedAddCommGroup)
+            (@RCLike.toInnerProductSpaceReal Real Real.instRCLike))
+          inst✝ μ fun x => r x)
+        (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+      (@OfNat.ofNat Real (nat_lit 2) (@instOfNatAtLeastTwo Real (nat_lit 2) Real.instNatCast ⋯)))
+'Erdos128Variation.energy_move_remainder' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos128Variation.remove_to_half.{u_1} {X : Type u_1} [MeasurableSpace X] (μ : @MeasureTheory.Measure X inst✝)
+  [@MeasureTheory.IsProbabilityMeasure X inst✝ μ] {W : Prod X X → Real}
+  (hW : @Erdos128Variation.Profile (Prod X X) (@Prod.instMeasurableSpace X X inst✝ inst✝) W)
+  (hsym : ∀ (x y : X), @Eq Real (W (@Prod.mk X X x y)) (W (@Prod.mk X X y x))) {f : X → Real}
+  (hf : @Erdos128Variation.Profile X inst✝ f) {S : Set X} (hS : @MeasurableSet X inst✝ S) {r b : Real}
+  (hr : @LE.le Real Real.instLE (@OfNat.ofNat Real (nat_lit 0) (@Zero.toOfNat0 Real Real.instZero)) r)
+  (hcap :
+    @LE.le Real Real.instLE r
+      (@MeasureTheory.integral X Real Real.normedAddCommGroup
+        (@InnerProductSpace.toNormedSpace Real Real Real.instRCLike
+          (@NormedAddCommGroup.toSeminormedAddCommGroup Real Real.normedAddCommGroup)
+          (@RCLike.toInnerProductSpaceReal Real Real.instRCLike))
+        inst✝ (@MeasureTheory.Measure.restrict X inst✝ μ S) fun x => f x))
+  (hquota :
+    @Eq Real
+      (@HSub.hSub Real Real Real (@instHSub Real Real.instSub)
+        (@MeasureTheory.integral X Real Real.normedAddCommGroup
+          (@InnerProductSpace.toNormedSpace Real Real Real.instRCLike
+            (@NormedAddCommGroup.toSeminormedAddCommGroup Real Real.normedAddCommGroup)
+            (@RCLike.toInnerProductSpaceReal Real Real.instRCLike))
+          inst✝ μ fun x => f x)
+        r)
+      (@HDiv.hDiv Real Real Real (@instHDiv Real (@DivInvMonoid.toDiv Real Real.instDivInvMonoid))
+        (@OfNat.ofNat Real (nat_lit 1) (@One.toOfNat1 Real Real.instOne))
+        (@OfNat.ofNat Real (nat_lit 2) (@instOfNatAtLeastTwo Real (nat_lit 2) Real.instNatCast ⋯))))
+  (hprice :
+    @Filter.Eventually X
+      (fun x =>
+        @Membership.mem X (Set X) (@Set.instMembership X) S x →
+          @LE.le Real Real.instLE b (@Erdos128Variation.degree X inst✝ μ W f x))
+      (@MeasureTheory.ae X (@MeasureTheory.Measure X inst✝) (@MeasureTheory.Measure.instFunLike X inst✝) ⋯ μ)) :
+  @LE.le Real Real.instLE (@Erdos128Strip.halfInf X inst✝ μ W)
+    (@HAdd.hAdd Real Real Real (@instHAdd Real Real.instAdd)
+      (@HSub.hSub Real Real Real (@instHSub Real Real.instSub) (@Erdos128Strip.kernelEnergy X inst✝ μ W f)
+        (@HMul.hMul Real Real Real (@instHMul Real Real.instMul) b r))
+      (@HDiv.hDiv Real Real Real (@instHDiv Real (@DivInvMonoid.toDiv Real Real.instDivInvMonoid))
+        (@HPow.hPow Real Nat Real (@instHPow Real Nat (@NPow.toPow Real (@Monoid.toNPow Real Real.instMonoid))) r
+          (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+        (@OfNat.ofNat Real (nat_lit 2) (@instOfNatAtLeastTwo Real (nat_lit 2) Real.instNatCast ⋯))))
+'Erdos128Variation.remove_to_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos128Variation.fill_to_half.{u_1} {X : Type u_1} [MeasurableSpace X] (μ : @MeasureTheory.Measure X inst✝)
+  [@MeasureTheory.IsProbabilityMeasure X inst✝ μ] {W : Prod X X → Real}
+  (hW : @Erdos128Variation.Profile (Prod X X) (@Prod.instMeasurableSpace X X inst✝ inst✝) W)
+  (hsym : ∀ (x y : X), @Eq Real (W (@Prod.mk X X x y)) (W (@Prod.mk X X y x))) {f : X → Real}
+  (hf : @Erdos128Variation.Profile X inst✝ f) {S : Set X} (hS : @MeasurableSet X inst✝ S) {r b : Real}
+  (hr : @LE.le Real Real.instLE (@OfNat.ofNat Real (nat_lit 0) (@Zero.toOfNat0 Real Real.instZero)) r)
+  (hcap :
+    @LE.le Real Real.instLE r
+      (@MeasureTheory.integral X Real Real.normedAddCommGroup
+        (@InnerProductSpace.toNormedSpace Real Real Real.instRCLike
+          (@NormedAddCommGroup.toSeminormedAddCommGroup Real Real.normedAddCommGroup)
+          (@RCLike.toInnerProductSpaceReal Real Real.instRCLike))
+        inst✝ (@MeasureTheory.Measure.restrict X inst✝ μ S) fun x =>
+        @HSub.hSub Real Real Real (@instHSub Real Real.instSub)
+          (@OfNat.ofNat Real (nat_lit 1) (@One.toOfNat1 Real Real.instOne)) (f x)))
+  (hquota :
+    @Eq Real
+      (@HAdd.hAdd Real Real Real (@instHAdd Real Real.instAdd)
+        (@MeasureTheory.integral X Real Real.normedAddCommGroup
+          (@InnerProductSpace.toNormedSpace Real Real Real.instRCLike
+            (@NormedAddCommGroup.toSeminormedAddCommGroup Real Real.normedAddCommGroup)
+            (@RCLike.toInnerProductSpaceReal Real Real.instRCLike))
+          inst✝ μ fun x => f x)
+        r)
+      (@HDiv.hDiv Real Real Real (@instHDiv Real (@DivInvMonoid.toDiv Real Real.instDivInvMonoid))
+        (@OfNat.ofNat Real (nat_lit 1) (@One.toOfNat1 Real Real.instOne))
+        (@OfNat.ofNat Real (nat_lit 2) (@instOfNatAtLeastTwo Real (nat_lit 2) Real.instNatCast ⋯))))
+  (hprice :
+    @Filter.Eventually X
+      (fun x =>
+        @Membership.mem X (Set X) (@Set.instMembership X) S x →
+          @LE.le Real Real.instLE (@Erdos128Variation.degree X inst✝ μ W f x) b)
+      (@MeasureTheory.ae X (@MeasureTheory.Measure X inst✝) (@MeasureTheory.Measure.instFunLike X inst✝) ⋯ μ)) :
+  @LE.le Real Real.instLE (@Erdos128Strip.halfInf X inst✝ μ W)
+    (@HAdd.hAdd Real Real Real (@instHAdd Real Real.instAdd)
+      (@HAdd.hAdd Real Real Real (@instHAdd Real Real.instAdd) (@Erdos128Strip.kernelEnergy X inst✝ μ W f)
+        (@HMul.hMul Real Real Real (@instHMul Real Real.instMul) b r))
+      (@HDiv.hDiv Real Real Real (@instHDiv Real (@DivInvMonoid.toDiv Real Real.instDivInvMonoid))
+        (@HPow.hPow Real Nat Real (@instHPow Real Nat (@NPow.toPow Real (@Monoid.toNPow Real Real.instMonoid))) r
+          (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+        (@OfNat.ofNat Real (nat_lit 2) (@instOfNatAtLeastTwo Real (nat_lit 2) Real.instNatCast ⋯))))
+'Erdos128Variation.fill_to_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos128Variation.moving_indicator_lower.{u_1, u_2} {X : Type u_1} [MeasurableSpace X]
+  (μ : @MeasureTheory.Measure X inst✝) [@MeasureTheory.IsProbabilityMeasure X inst✝ μ] {ι : Type u_2} {l : Filter ι}
+  (f : ι → X → Real) (hf : ∀ (j : ι), @Erdos128Variation.Profile X inst✝ (f j)) (S : Set X)
+  (hS : @MeasurableSet X inst✝ S)
+  (hm :
+    @Eq Real
+      (@DFunLike.coe (@MeasureTheory.Measure X inst✝) (Set X) (fun x => ENNReal)
+          (@MeasureTheory.Measure.instFunLike X inst✝) μ S).toReal
+      (@HDiv.hDiv Real Real Real (@instHDiv Real (@DivInvMonoid.toDiv Real Real.instDivInvMonoid))
+        (@OfNat.ofNat Real (nat_lit 1) (@One.toOfNat1 Real Real.instOne))
+        (@OfNat.ofNat Real (nat_lit 2) (@instOfNatAtLeastTwo Real (nat_lit 2) Real.instNatCast ⋯))))
+  (ht :
+    ∀ (A : Set X),
+      @MeasurableSet X inst✝ A →
+        @Filter.Tendsto ι Real
+          (fun j =>
+            @MeasureTheory.integral X Real Real.normedAddCommGroup
+              (@InnerProductSpace.toNormedSpace Real Real Real.instRCLike
+                (@NormedAddCommGroup.toSeminormedAddCommGroup Real Real.normedAddCommGroup)
+                (@RCLike.toInnerProductSpaceReal Real Real.instRCLike))
+              inst✝ (@MeasureTheory.Measure.restrict X inst✝ μ A) fun x => f j x)
+          l
+          (@nhds Real
+            (@UniformSpace.toTopologicalSpace Real (@PseudoMetricSpace.toUniformSpace Real Real.pseudoMetricSpace))
+            (@MeasureTheory.integral X Real Real.normedAddCommGroup
+              (@InnerProductSpace.toNormedSpace Real Real Real.instRCLike
+                (@NormedAddCommGroup.toSeminormedAddCommGroup Real Real.normedAddCommGroup)
+                (@RCLike.toInnerProductSpaceReal Real Real.instRCLike))
+              inst✝ (@MeasureTheory.Measure.restrict X inst✝ μ A) fun x =>
+              @Set.indicator X Real Real.instZero S
+                (fun x => @OfNat.ofNat Real (nat_lit 1) (@One.toOfNat1 Real Real.instOne)) x)))
+  {W : Prod X X → Real} (hW : @Erdos128Variation.Profile (Prod X X) (@Prod.instMeasurableSpace X X inst✝ inst✝) W)
+  (hsym : ∀ (x y : X), @Eq Real (W (@Prod.mk X X x y)) (W (@Prod.mk X X y x))) {price : Real}
+  (hprice :
+    @Erdos128Variation.LegalPrice X inst✝ μ W
+      (@Set.indicator X Real Real.instZero S fun x => @OfNat.ofNat Real (nat_lit 1) (@One.toOfNat1 Real Real.instOne))
+      price)
+  (ε : Real) (hε : @LT.lt Real Real.instLT (@OfNat.ofNat Real (nat_lit 0) (@Zero.toOfNat0 Real Real.instZero)) ε) :
+  @Filter.Eventually ι
+    (fun j =>
+      have δ :=
+        @HSub.hSub Real Real Real (@instHSub Real Real.instSub)
+          (@MeasureTheory.integral X Real Real.normedAddCommGroup
+            (@InnerProductSpace.toNormedSpace Real Real Real.instRCLike
+              (@NormedAddCommGroup.toSeminormedAddCommGroup Real Real.normedAddCommGroup)
+              (@RCLike.toInnerProductSpaceReal Real Real.instRCLike))
+            inst✝ μ fun x => f j x)
+          (@HDiv.hDiv Real Real Real (@instHDiv Real (@DivInvMonoid.toDiv Real Real.instDivInvMonoid))
+            (@OfNat.ofNat Real (nat_lit 1) (@One.toOfNat1 Real Real.instOne))
+            (@OfNat.ofNat Real (nat_lit 2) (@instOfNatAtLeastTwo Real (nat_lit 2) Real.instNatCast ⋯)));
+      @LE.le Real Real.instLE
+        (@HAdd.hAdd Real Real Real (@instHAdd Real Real.instAdd) (@Erdos128Strip.halfInf X inst✝ μ W)
+          (@HMul.hMul Real Real Real (@instHMul Real Real.instMul) price δ))
+        (@HAdd.hAdd Real Real Real (@instHAdd Real Real.instAdd)
+          (@HAdd.hAdd Real Real Real (@instHAdd Real Real.instAdd) (@Erdos128Strip.kernelEnergy X inst✝ μ W (f j))
+            (@HMul.hMul Real Real Real (@instHMul Real Real.instMul) ε (@abs Real Real.lattice Real.instAddGroup δ)))
+          (@HDiv.hDiv Real Real Real (@instHDiv Real (@DivInvMonoid.toDiv Real Real.instDivInvMonoid))
+            (@HPow.hPow Real Nat Real (@instHPow Real Nat (@NPow.toPow Real (@Monoid.toNPow Real Real.instMonoid))) δ
+              (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+            (@OfNat.ofNat Real (nat_lit 2) (@instOfNatAtLeastTwo Real (nat_lit 2) Real.instNatCast ⋯)))))
+    l
+'Erdos128Variation.moving_indicator_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos128Variation.moving_fractional_lower.{u_1, u_2} {X : Type u_1} [MeasurableSpace X]
+  (μ : @MeasureTheory.Measure X inst✝) [@MeasureTheory.IsProbabilityMeasure X inst✝ μ] {ι : Type u_2} {l : Filter ι}
+  (f : ι → X → Real) (g : X → Real) (hf : ∀ (j : ι), @Erdos128Variation.Profile X inst✝ (f j))
+  (hg : @Erdos128Strip.kernelHalf X inst✝ μ g)
+  (ht :
+    ∀ (S : Set X),
+      @MeasurableSet X inst✝ S →
+        @Filter.Tendsto ι Real
+          (fun j =>
+            @MeasureTheory.integral X Real Real.normedAddCommGroup
+              (@InnerProductSpace.toNormedSpace Real Real Real.instRCLike
+                (@NormedAddCommGroup.toSeminormedAddCommGroup Real Real.normedAddCommGroup)
+                (@RCLike.toInnerProductSpaceReal Real Real.instRCLike))
+              inst✝ (@MeasureTheory.Measure.restrict X inst✝ μ S) fun x => f j x)
+          l
+          (@nhds Real
+            (@UniformSpace.toTopologicalSpace Real (@PseudoMetricSpace.toUniformSpace Real Real.pseudoMetricSpace))
+            (@MeasureTheory.integral X Real Real.normedAddCommGroup
+              (@InnerProductSpace.toNormedSpace Real Real Real.instRCLike
+                (@NormedAddCommGroup.toSeminormedAddCommGroup Real Real.normedAddCommGroup)
+                (@RCLike.toInnerProductSpaceReal Real Real.instRCLike))
+              inst✝ (@MeasureTheory.Measure.restrict X inst✝ μ S) fun x => g x)))
+  {W : Prod X X → Real} (hW : @Erdos128Variation.Profile (Prod X X) (@Prod.instMeasurableSpace X X inst✝ inst✝) W)
+  (hsym : ∀ (x y : X), @Eq Real (W (@Prod.mk X X x y)) (W (@Prod.mk X X y x))) (price : Real) (R : Set X)
+  (hR : @MeasurableSet X inst✝ R)
+  (hocc :
+    @LT.lt Real Real.instLT (@OfNat.ofNat Real (nat_lit 0) (@Zero.toOfNat0 Real Real.instZero))
+      (@MeasureTheory.integral X Real Real.normedAddCommGroup
+        (@InnerProductSpace.toNormedSpace Real Real Real.instRCLike
+          (@NormedAddCommGroup.toSeminormedAddCommGroup Real Real.normedAddCommGroup)
+          (@RCLike.toInnerProductSpaceReal Real Real.instRCLike))
+        inst✝ (@MeasureTheory.Measure.restrict X inst✝ μ R) fun x => g x))
+  (hav :
+    @LT.lt Real Real.instLT (@OfNat.ofNat Real (nat_lit 0) (@Zero.toOfNat0 Real Real.instZero))
+      (@MeasureTheory.integral X Real Real.normedAddCommGroup
+        (@InnerProductSpace.toNormedSpace Real Real Real.instRCLike
+          (@NormedAddCommGroup.toSeminormedAddCommGroup Real Real.normedAddCommGroup)
+          (@RCLike.toInnerProductSpaceReal Real Real.instRCLike))
+        inst✝ (@MeasureTheory.Measure.restrict X inst✝ μ R) fun x =>
+        @HSub.hSub Real Real Real (@instHSub Real Real.instSub)
+          (@OfNat.ofNat Real (nat_lit 1) (@One.toOfNat1 Real Real.instOne)) (g x)))
+  (hprice :
+    @Filter.Eventually X
+      (fun x =>
+        @Membership.mem X (Set X) (@Set.instMembership X) R x →
+          @Eq Real (@Erdos128Variation.degree X inst✝ μ W g x) price)
+      (@MeasureTheory.ae X (@MeasureTheory.Measure X inst✝) (@MeasureTheory.Measure.instFunLike X inst✝) ⋯ μ))
+  (ε : Real) (hε : @LT.lt Real Real.instLT (@OfNat.ofNat Real (nat_lit 0) (@Zero.toOfNat0 Real Real.instZero)) ε) :
+  @Filter.Eventually ι
+    (fun j =>
+      have δ :=
+        @HSub.hSub Real Real Real (@instHSub Real Real.instSub)
+          (@MeasureTheory.integral X Real Real.normedAddCommGroup
+            (@InnerProductSpace.toNormedSpace Real Real Real.instRCLike
+              (@NormedAddCommGroup.toSeminormedAddCommGroup Real Real.normedAddCommGroup)
+              (@RCLike.toInnerProductSpaceReal Real Real.instRCLike))
+            inst✝ μ fun x => f j x)
+          (@HDiv.hDiv Real Real Real (@instHDiv Real (@DivInvMonoid.toDiv Real Real.instDivInvMonoid))
+            (@OfNat.ofNat Real (nat_lit 1) (@One.toOfNat1 Real Real.instOne))
+            (@OfNat.ofNat Real (nat_lit 2) (@instOfNatAtLeastTwo Real (nat_lit 2) Real.instNatCast ⋯)));
+      @LE.le Real Real.instLE
+        (@HAdd.hAdd Real Real Real (@instHAdd Real Real.instAdd) (@Erdos128Strip.halfInf X inst✝ μ W)
+          (@HMul.hMul Real Real Real (@instHMul Real Real.instMul) price δ))
+        (@HAdd.hAdd Real Real Real (@instHAdd Real Real.instAdd)
+          (@HAdd.hAdd Real Real Real (@instHAdd Real Real.instAdd) (@Erdos128Strip.kernelEnergy X inst✝ μ W (f j))
+            (@HMul.hMul Real Real Real (@instHMul Real Real.instMul) ε (@abs Real Real.lattice Real.instAddGroup δ)))
+          (@HDiv.hDiv Real Real Real (@instHDiv Real (@DivInvMonoid.toDiv Real Real.instDivInvMonoid))
+            (@HPow.hPow Real Nat Real (@instHPow Real Nat (@NPow.toPow Real (@Monoid.toNPow Real Real.instMonoid))) δ
+              (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+            (@OfNat.ofNat Real (nat_lit 2) (@instOfNatAtLeastTwo Real (nat_lit 2) Real.instNatCast ⋯)))))
+    l
+'Erdos128Variation.moving_fractional_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos128Variation.moving_profiles_lower.{u_1, u_2} {X : Type u_1} [MeasurableSpace X]
+  (μ : @MeasureTheory.Measure X inst✝) [@MeasureTheory.IsProbabilityMeasure X inst✝ μ] {ι : Type u_2} {l : Filter ι}
+  (f : ι → X → Real) (g : X → Real) (hf : ∀ (j : ι), @Erdos128Variation.Profile X inst✝ (f j))
+  (hg : @Erdos128Strip.kernelHalf X inst✝ μ g)
+  (ht :
+    ∀ (S : Set X),
+      @MeasurableSet X inst✝ S →
+        @Filter.Tendsto ι Real
+          (fun j =>
+            @MeasureTheory.integral X Real Real.normedAddCommGroup
+              (@InnerProductSpace.toNormedSpace Real Real Real.instRCLike
+                (@NormedAddCommGroup.toSeminormedAddCommGroup Real Real.normedAddCommGroup)
+                (@RCLike.toInnerProductSpaceReal Real Real.instRCLike))
+              inst✝ (@MeasureTheory.Measure.restrict X inst✝ μ S) fun x => f j x)
+          l
+          (@nhds Real
+            (@UniformSpace.toTopologicalSpace Real (@PseudoMetricSpace.toUniformSpace Real Real.pseudoMetricSpace))
+            (@MeasureTheory.integral X Real Real.normedAddCommGroup
+              (@InnerProductSpace.toNormedSpace Real Real Real.instRCLike
+                (@NormedAddCommGroup.toSeminormedAddCommGroup Real Real.normedAddCommGroup)
+                (@RCLike.toInnerProductSpaceReal Real Real.instRCLike))
+              inst✝ (@MeasureTheory.Measure.restrict X inst✝ μ S) fun x => g x)))
+  {W : Prod X X → Real} (hW : @Erdos128Variation.Profile (Prod X X) (@Prod.instMeasurableSpace X X inst✝ inst✝) W)
+  (hsym : ∀ (x y : X), @Eq Real (W (@Prod.mk X X x y)) (W (@Prod.mk X X y x))) (price : Real)
+  (hprice : @Erdos128Variation.LegalPrice X inst✝ μ W g price) (ε : Real)
+  (hε : @LT.lt Real Real.instLT (@OfNat.ofNat Real (nat_lit 0) (@Zero.toOfNat0 Real Real.instZero)) ε) :
+  @Filter.Eventually ι
+    (fun j =>
+      have δ :=
+        @HSub.hSub Real Real Real (@instHSub Real Real.instSub)
+          (@MeasureTheory.integral X Real Real.normedAddCommGroup
+            (@InnerProductSpace.toNormedSpace Real Real Real.instRCLike
+              (@NormedAddCommGroup.toSeminormedAddCommGroup Real Real.normedAddCommGroup)
+              (@RCLike.toInnerProductSpaceReal Real Real.instRCLike))
+            inst✝ μ fun x => f j x)
+          (@HDiv.hDiv Real Real Real (@instHDiv Real (@DivInvMonoid.toDiv Real Real.instDivInvMonoid))
+            (@OfNat.ofNat Real (nat_lit 1) (@One.toOfNat1 Real Real.instOne))
+            (@OfNat.ofNat Real (nat_lit 2) (@instOfNatAtLeastTwo Real (nat_lit 2) Real.instNatCast ⋯)));
+      @LE.le Real Real.instLE
+        (@HAdd.hAdd Real Real Real (@instHAdd Real Real.instAdd) (@Erdos128Strip.halfInf X inst✝ μ W)
+          (@HMul.hMul Real Real Real (@instHMul Real Real.instMul) price δ))
+        (@HAdd.hAdd Real Real Real (@instHAdd Real Real.instAdd)
+          (@HAdd.hAdd Real Real Real (@instHAdd Real Real.instAdd) (@Erdos128Strip.kernelEnergy X inst✝ μ W (f j))
+            (@HMul.hMul Real Real Real (@instHMul Real Real.instMul) ε (@abs Real Real.lattice Real.instAddGroup δ)))
+          (@HDiv.hDiv Real Real Real (@instHDiv Real (@DivInvMonoid.toDiv Real Real.instDivInvMonoid))
+            (@HPow.hPow Real Nat Real (@instHPow Real Nat (@NPow.toPow Real (@Monoid.toNPow Real Real.instMonoid))) δ
+              (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+            (@OfNat.ofNat Real (nat_lit 2) (@instOfNatAtLeastTwo Real (nat_lit 2) Real.instNatCast ⋯)))))
+    l
+'Erdos128Variation.moving_profiles_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos128Variation.sell_band_room.{u_1} {X : Type u_1} [MeasurableSpace X] (μ : @MeasureTheory.Measure X inst✝)
+  [@MeasureTheory.IsProbabilityMeasure X inst✝ μ] {W : Prod X X → Real}
+  (hW : @Erdos128Variation.Profile (Prod X X) (@Prod.instMeasurableSpace X X inst✝ inst✝) W) {f : X → Real}
+  (hf : @Erdos128Strip.kernelHalf X inst✝ μ f) {c : Real}
+  (hc : @LT.lt Real Real.instLT c (@Erdos128Variation.sellPrice X inst✝ μ W f)) :
+  @LT.lt Real Real.instLT (@OfNat.ofNat Real (nat_lit 0) (@Zero.toOfNat0 Real Real.instZero))
+    (@MeasureTheory.integral X Real Real.normedAddCommGroup
+      (@InnerProductSpace.toNormedSpace Real Real Real.instRCLike
+        (@NormedAddCommGroup.toSeminormedAddCommGroup Real Real.normedAddCommGroup)
+        (@RCLike.toInnerProductSpaceReal Real Real.instRCLike))
+      inst✝
+      (@MeasureTheory.Measure.restrict X inst✝ μ
+        (@Set.ofPred X fun x => @LT.lt Real Real.instLT c (@Erdos128Variation.degree X inst✝ μ W f x)))
+      fun x => f x)
+'Erdos128Variation.sell_band_room' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos128Variation.buy_band_room.{u_1} {X : Type u_1} [MeasurableSpace X] (μ : @MeasureTheory.Measure X inst✝)
+  [@MeasureTheory.IsProbabilityMeasure X inst✝ μ] {W : Prod X X → Real}
+  (hW : @Erdos128Variation.Profile (Prod X X) (@Prod.instMeasurableSpace X X inst✝ inst✝) W) {f : X → Real}
+  (hf : @Erdos128Strip.kernelHalf X inst✝ μ f) {c : Real}
+  (hc : @LT.lt Real Real.instLT (@Erdos128Variation.buyPrice X inst✝ μ W f) c) :
+  @LT.lt Real Real.instLT (@OfNat.ofNat Real (nat_lit 0) (@Zero.toOfNat0 Real Real.instZero))
+    (@MeasureTheory.integral X Real Real.normedAddCommGroup
+      (@InnerProductSpace.toNormedSpace Real Real Real.instRCLike
+        (@NormedAddCommGroup.toSeminormedAddCommGroup Real Real.normedAddCommGroup)
+        (@RCLike.toInnerProductSpaceReal Real Real.instRCLike))
+      inst✝
+      (@MeasureTheory.Measure.restrict X inst✝ μ
+        (@Set.ofPred X fun x => @LT.lt Real Real.instLT (@Erdos128Variation.degree X inst✝ μ W f x) c))
+      fun x =>
+      @HSub.hSub Real Real Real (@instHSub Real Real.instSub)
+        (@OfNat.ofNat Real (nat_lit 1) (@One.toOfNat1 Real Real.instOne)) (f x))
+'Erdos128Variation.buy_band_room' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos128Variation.band_prices_legal.{u_1} {X : Type u_1} [MeasurableSpace X] (μ : @MeasureTheory.Measure X inst✝)
+  [@MeasureTheory.IsProbabilityMeasure X inst✝ μ] {W : Prod X X → Real}
+  (hW : @Erdos128Variation.Profile (Prod X X) (@Prod.instMeasurableSpace X X inst✝ inst✝) W) {f : X → Real}
+  (hf : @Erdos128Variation.Profile X inst✝ f) {p : Real}
+  (hp :
+    @Membership.mem Real (Set Real) (@Set.instMembership Real)
+      (@Set.Icc Real Real.instPreorder (@Erdos128Variation.sellPrice X inst✝ μ W f)
+        (@Erdos128Variation.buyPrice X inst✝ μ W f))
+      p) :
+  @Erdos128Variation.LegalPrice X inst✝ μ W f p
+'Erdos128Variation.band_prices_legal' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos128Variation.optimal_threshold_order.{u_1} {X : Type u_1} [MeasurableSpace X] (μ : @MeasureTheory.Measure X inst✝)
+  [@MeasureTheory.IsProbabilityMeasure X inst✝ μ] {W : Prod X X → Real}
+  (hW : @Erdos128Variation.Profile (Prod X X) (@Prod.instMeasurableSpace X X inst✝ inst✝) W)
+  (hsym : ∀ (x y : X), @Eq Real (W (@Prod.mk X X x y)) (W (@Prod.mk X X y x))) {f : X → Real}
+  (hf : @Erdos128Strip.kernelHalf X inst✝ μ f)
+  (hopt : @Eq Real (@Erdos128Strip.kernelEnergy X inst✝ μ W f) (@Erdos128Strip.halfInf X inst✝ μ W)) :
+  @LE.le Real Real.instLE (@Erdos128Variation.sellPrice X inst✝ μ W f) (@Erdos128Variation.buyPrice X inst✝ μ W f)
+'Erdos128Variation.optimal_threshold_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos128Variation.fixed_half_recovery.{u_1} {X : Type u_1} [MeasurableSpace X] (μ : @MeasureTheory.Measure X inst✝)
+  [@MeasureTheory.IsProbabilityMeasure X inst✝ μ] {W : Prod X X → Real}
+  (hW : @Erdos128Variation.Profile (Prod X X) (@Prod.instMeasurableSpace X X inst✝ inst✝) W)
+  (hsym : ∀ (x y : X), @Eq Real (W (@Prod.mk X X x y)) (W (@Prod.mk X X y x))) {f : X → Real}
+  (hf : @Erdos128Strip.kernelHalf X inst✝ μ f) (ε : Real)
+  (hε : @LT.lt Real Real.instLT (@OfNat.ofNat Real (nat_lit 0) (@Zero.toOfNat0 Real Real.instZero)) ε) :
+  ∃ r,
+    And (@GT.gt Real Real.instLT r (@OfNat.ofNat Real (nat_lit 0) (@Zero.toOfNat0 Real Real.instZero)))
+      (∀ (δ : Real),
+        @LT.lt Real Real.instLT (@abs Real Real.lattice Real.instAddGroup δ) r →
+          ∃ g,
+            And (@Erdos128Variation.Profile X inst✝ g)
+              (And
+                (@Eq Real
+                  (@MeasureTheory.integral X Real Real.normedAddCommGroup
+                    (@InnerProductSpace.toNormedSpace Real Real Real.instRCLike
+                      (@NormedAddCommGroup.toSeminormedAddCommGroup Real Real.normedAddCommGroup)
+                      (@RCLike.toInnerProductSpaceReal Real Real.instRCLike))
+                    inst✝ μ fun x => g x)
+                  (@HAdd.hAdd Real Real Real (@instHAdd Real Real.instAdd)
+                    (@HDiv.hDiv Real Real Real (@instHDiv Real (@DivInvMonoid.toDiv Real Real.instDivInvMonoid))
+                      (@OfNat.ofNat Real (nat_lit 1) (@One.toOfNat1 Real Real.instOne))
+                      (@OfNat.ofNat Real (nat_lit 2) (@instOfNatAtLeastTwo Real (nat_lit 2) Real.instNatCast ⋯)))
+                    δ))
+                (And
+                  (@Eq Real
+                    (@MeasureTheory.integral X Real Real.normedAddCommGroup
+                      (@InnerProductSpace.toNormedSpace Real Real Real.instRCLike
+                        (@NormedAddCommGroup.toSeminormedAddCommGroup Real Real.normedAddCommGroup)
+                        (@RCLike.toInnerProductSpaceReal Real Real.instRCLike))
+                      inst✝ μ fun x =>
+                      @abs Real Real.lattice Real.instAddGroup
+                        (@HSub.hSub Real Real Real (@instHSub Real Real.instSub) (g x) (f x)))
+                    (@abs Real Real.lattice Real.instAddGroup δ))
+                  (@LE.le Real Real.instLE (@Erdos128Strip.kernelEnergy X inst✝ μ W g)
+                    (@HAdd.hAdd Real Real Real (@instHAdd Real Real.instAdd)
+                      (@HAdd.hAdd Real Real Real (@instHAdd Real Real.instAdd)
+                        (@HAdd.hAdd Real Real Real (@instHAdd Real Real.instAdd)
+                          (@Erdos128Strip.kernelEnergy X inst✝ μ W f)
+                          (@max Real Real.instMax
+                            (@HMul.hMul Real Real Real (@instHMul Real Real.instMul)
+                              (@Erdos128Variation.sellPrice X inst✝ μ W f) δ)
+                            (@HMul.hMul Real Real Real (@instHMul Real Real.instMul)
+                              (@Erdos128Variation.buyPrice X inst✝ μ W f) δ)))
+                        (@HMul.hMul Real Real Real (@instHMul Real Real.instMul) ε
+                          (@abs Real Real.lattice Real.instAddGroup δ)))
+                      (@HDiv.hDiv Real Real Real (@instHDiv Real (@DivInvMonoid.toDiv Real Real.instDivInvMonoid))
+                        (@HPow.hPow Real Nat Real
+                          (@instHPow Real Nat (@NPow.toPow Real (@Monoid.toNPow Real Real.instMonoid))) δ
+                          (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+                        (@OfNat.ofNat Real (nat_lit 2) (@instOfNatAtLeastTwo Real (nat_lit 2) Real.instNatCast ⋯))))))))
+'Erdos128Variation.fixed_half_recovery' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos128Variation.insertion_probability.{u_1, u_2} {X : Type u_1} {I : Type u_2} [MeasurableSpace X] [MeasurableSpace I]
+  [@MeasurableSingletonClass I inst✝] [Fintype I] (μ : @MeasureTheory.Measure X inst✝¹)
+  [@MeasureTheory.IsProbabilityMeasure X inst✝¹ μ] (t : Real) (pi : I → Real)
+  (ht :
+    @Membership.mem Real (Set Real) (@Set.instMembership Real)
+      (@Set.Icc Real Real.instPreorder (@OfNat.ofNat Real (nat_lit 0) (@Zero.toOfNat0 Real Real.instZero))
+        (@OfNat.ofNat Real (nat_lit 1) (@One.toOfNat1 Real Real.instOne)))
+      t)
+  (hp : ∀ (i : I), @LE.le Real Real.instLE (@OfNat.ofNat Real (nat_lit 0) (@Zero.toOfNat0 Real Real.instZero)) (pi i))
+  (hs : @Eq Real (∑ i, pi i) (@OfNat.ofNat Real (nat_lit 1) (@One.toOfNat1 Real Real.instOne))) :
+  @MeasureTheory.IsProbabilityMeasure (Sum X I) (@Sum.instMeasurableSpace X I inst✝¹ inst✝)
+    (@Erdos128Variation.insertionMeasure X I inst✝¹ inst✝ inst✝² μ t pi)
+'Erdos128Variation.insertion_probability' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos128Variation.integral_insertion.{u_1, u_2} {X : Type u_1} {I : Type u_2} [MeasurableSpace X] [MeasurableSpace I]
+  [@MeasurableSingletonClass I inst✝] [Fintype I] (μ : @MeasureTheory.Measure X inst✝¹)
+  [@MeasureTheory.IsProbabilityMeasure X inst✝¹ μ] (t : Real) (pi : I → Real)
+  (ht :
+    @Membership.mem Real (Set Real) (@Set.instMembership Real)
+      (@Set.Icc Real Real.instPreorder (@OfNat.ofNat Real (nat_lit 0) (@Zero.toOfNat0 Real Real.instZero))
+        (@OfNat.ofNat Real (nat_lit 1) (@One.toOfNat1 Real Real.instOne)))
+      t)
+  (hp : ∀ (i : I), @LE.le Real Real.instLE (@OfNat.ofNat Real (nat_lit 0) (@Zero.toOfNat0 Real Real.instZero)) (pi i))
+  {f : Sum X I → Real} (hf : @Erdos128Variation.Profile (Sum X I) (@Sum.instMeasurableSpace X I inst✝¹ inst✝) f) :
+  @Eq Real
+    (@MeasureTheory.integral (Sum X I) Real Real.normedAddCommGroup
+      (@InnerProductSpace.toNormedSpace Real Real Real.instRCLike
+        (@NormedAddCommGroup.toSeminormedAddCommGroup Real Real.normedAddCommGroup)
+        (@RCLike.toInnerProductSpaceReal Real Real.instRCLike))
+      (@Sum.instMeasurableSpace X I inst✝¹ inst✝) (@Erdos128Variation.insertionMeasure X I inst✝¹ inst✝ inst✝² μ t pi)
+      fun a => f a)
+    (@HAdd.hAdd Real Real Real (@instHAdd Real Real.instAdd)
+      (@HMul.hMul Real Real Real (@instHMul Real Real.instMul)
+        (@HSub.hSub Real Real Real (@instHSub Real Real.instSub)
+          (@OfNat.ofNat Real (nat_lit 1) (@One.toOfNat1 Real Real.instOne)) t)
+        (@MeasureTheory.integral X Real Real.normedAddCommGroup
+          (@InnerProductSpace.toNormedSpace Real Real Real.instRCLike
+            (@NormedAddCommGroup.toSeminormedAddCommGroup Real Real.normedAddCommGroup)
+            (@RCLike.toInnerProductSpaceReal Real Real.instRCLike))
+          inst✝¹ μ fun x => f (@Sum.inl X I x)))
+      (∑ i,
+        @HMul.hMul Real Real Real (@instHMul Real Real.instMul)
+          (@HMul.hMul Real Real Real (@instHMul Real Real.instMul) t (pi i)) (f (@Sum.inr X I i))))
+'Erdos128Variation.integral_insertion' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos128Variation.insertion_kernel_profile.{u_1, u_2} {X : Type u_1} {I : Type u_2} [MeasurableSpace X]
+  [MeasurableSpace I] [@MeasurableSingletonClass I inst✝] [Fintype I] {W : Prod X X → Real}
+  (hW : @Erdos128Variation.Profile (Prod X X) (@Prod.instMeasurableSpace X X inst✝¹ inst✝¹) W) (N : I → Set X)
+  (hN : ∀ (i : I), @MeasurableSet X inst✝¹ (N i)) :
+  @Erdos128Variation.Profile (Prod (Sum X I) (Sum X I))
+    (@Prod.instMeasurableSpace (Sum X I) (Sum X I) (@Sum.instMeasurableSpace X I inst✝¹ inst✝)
+      (@Sum.instMeasurableSpace X I inst✝¹ inst✝))
+    (@Erdos128Variation.insertionKernel X I W N)
+'Erdos128Variation.insertion_kernel_profile' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos128Variation.insertion_kernel_symmetric.{u_1, u_2} {X : Type u_1} {I : Type u_2} [MeasurableSpace X]
+  [MeasurableSpace I] [@MeasurableSingletonClass I inst✝] [Fintype I] {W : Prod X X → Real}
+  (hW : ∀ (x y : X), @Eq Real (W (@Prod.mk X X x y)) (W (@Prod.mk X X y x))) (N : I → Set X) (x y : Sum X I) :
+  @Eq Real (@Erdos128Variation.insertionKernel X I W N (@Prod.mk (Sum X I) (Sum X I) x y))
+    (@Erdos128Variation.insertionKernel X I W N (@Prod.mk (Sum X I) (Sum X I) y x))
+'Erdos128Variation.insertion_kernel_symmetric' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos128Variation.insertion_triangle_free.{u_1, u_2} {X : Type u_1} {I : Type u_2} [MeasurableSpace X]
+  [MeasurableSpace I] [@MeasurableSingletonClass I inst✝] [Fintype I] (μ : @MeasureTheory.Measure X inst✝¹)
+  [@MeasureTheory.IsProbabilityMeasure X inst✝¹ μ] (t : Real) (pi : I → Real) {W : Prod X X → Real}
+  (hs : ∀ (x y : X), @Eq Real (W (@Prod.mk X X x y)) (W (@Prod.mk X X y x))) (N : I → Set X)
+  (hOld :
+    @Filter.Eventually X
+      (fun x =>
+        @Filter.Eventually X
+          (fun y =>
+            @Filter.Eventually X
+              (fun z =>
+                @Eq Real
+                  (@HMul.hMul Real Real Real (@instHMul Real Real.instMul)
+                    (@HMul.hMul Real Real Real (@instHMul Real Real.instMul) (W (@Prod.mk X X x y))
+                      (W (@Prod.mk X X y z)))
+                    (W (@Prod.mk X X z x)))
+                  (@OfNat.ofNat Real (nat_lit 0) (@Zero.toOfNat0 Real Real.instZero)))
+              (@MeasureTheory.ae X (@MeasureTheory.Measure X inst✝¹) (@MeasureTheory.Measure.instFunLike X inst✝¹) ⋯ μ))
+          (@MeasureTheory.ae X (@MeasureTheory.Measure X inst✝¹) (@MeasureTheory.Measure.instFunLike X inst✝¹) ⋯ μ))
+      (@MeasureTheory.ae X (@MeasureTheory.Measure X inst✝¹) (@MeasureTheory.Measure.instFunLike X inst✝¹) ⋯ μ))
+  (hIndependent :
+    ∀ (i : I),
+      @Filter.Eventually X
+        (fun x =>
+          @Filter.Eventually X
+            (fun y =>
+              @Membership.mem X (Set X) (@Set.instMembership X) (N i) x →
+                @Membership.mem X (Set X) (@Set.instMembership X) (N i) y →
+                  @Eq Real (W (@Prod.mk X X x y)) (@OfNat.ofNat Real (nat_lit 0) (@Zero.toOfNat0 Real Real.instZero)))
+            (@MeasureTheory.ae X (@MeasureTheory.Measure X inst✝¹) (@MeasureTheory.Measure.instFunLike X inst✝¹) ⋯ μ))
+        (@MeasureTheory.ae X (@MeasureTheory.Measure X inst✝¹) (@MeasureTheory.Measure.instFunLike X inst✝¹) ⋯ μ)) :
+  @Filter.Eventually (Sum X I)
+    (fun a =>
+      @Filter.Eventually (Sum X I)
+        (fun b =>
+          @Filter.Eventually (Sum X I)
+            (fun c =>
+              @Eq Real
+                (@HMul.hMul Real Real Real (@instHMul Real Real.instMul)
+                  (@HMul.hMul Real Real Real (@instHMul Real Real.instMul)
+                    (@Erdos128Variation.insertionKernel X I W N (@Prod.mk (Sum X I) (Sum X I) a b))
+                    (@Erdos128Variation.insertionKernel X I W N (@Prod.mk (Sum X I) (Sum X I) b c)))
+                  (@Erdos128Variation.insertionKernel X I W N (@Prod.mk (Sum X I) (Sum X I) c a)))
+                (@OfNat.ofNat Real (nat_lit 0) (@Zero.toOfNat0 Real Real.instZero)))
+            (@MeasureTheory.ae (Sum X I) (@MeasureTheory.Measure (Sum X I) (@Sum.instMeasurableSpace X I inst✝¹ inst✝))
+              (@MeasureTheory.Measure.instFunLike (Sum X I) (@Sum.instMeasurableSpace X I inst✝¹ inst✝)) ⋯
+              (@Erdos128Variation.insertionMeasure X I inst✝¹ inst✝ inst✝² μ t pi)))
+        (@MeasureTheory.ae (Sum X I) (@MeasureTheory.Measure (Sum X I) (@Sum.instMeasurableSpace X I inst✝¹ inst✝))
+          (@MeasureTheory.Measure.instFunLike (Sum X I) (@Sum.instMeasurableSpace X I inst✝¹ inst✝)) ⋯
+          (@Erdos128Variation.insertionMeasure X I inst✝¹ inst✝ inst✝² μ t pi)))
+    (@MeasureTheory.ae (Sum X I) (@MeasureTheory.Measure (Sum X I) (@Sum.instMeasurableSpace X I inst✝¹ inst✝))
+      (@MeasureTheory.Measure.instFunLike (Sum X I) (@Sum.instMeasurableSpace X I inst✝¹ inst✝)) ⋯
+      (@Erdos128Variation.insertionMeasure X I inst✝¹ inst✝ inst✝² μ t pi))
+'Erdos128Variation.insertion_triangle_free' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos128Variation.insertion_degree_old.{u_1, u_2} {X : Type u_1} {I : Type u_2} [MeasurableSpace X] [MeasurableSpace I]
+  [@MeasurableSingletonClass I inst✝] [Fintype I] (μ : @MeasureTheory.Measure X inst✝¹)
+  [@MeasureTheory.IsProbabilityMeasure X inst✝¹ μ] (t : Real) (pi : I → Real)
+  (ht :
+    @Membership.mem Real (Set Real) (@Set.instMembership Real)
+      (@Set.Icc Real Real.instPreorder (@OfNat.ofNat Real (nat_lit 0) (@Zero.toOfNat0 Real Real.instZero))
+        (@OfNat.ofNat Real (nat_lit 1) (@One.toOfNat1 Real Real.instOne)))
+      t)
+  (hp : ∀ (i : I), @LE.le Real Real.instLE (@OfNat.ofNat Real (nat_lit 0) (@Zero.toOfNat0 Real Real.instZero)) (pi i))
+  {W : Prod X X → Real} (hW : @Erdos128Variation.Profile (Prod X X) (@Prod.instMeasurableSpace X X inst✝¹ inst✝¹) W)
+  (N : I → Set X) (hN : ∀ (i : I), @MeasurableSet X inst✝¹ (N i)) {f : Sum X I → Real}
+  (hf : @Erdos128Variation.Profile (Sum X I) (@Sum.instMeasurableSpace X I inst✝¹ inst✝) f) (x : X) :
+  @Eq Real
+    (@Erdos128Variation.degree (Sum X I) (@Sum.instMeasurableSpace X I inst✝¹ inst✝)
+      (@Erdos128Variation.insertionMeasure X I inst✝¹ inst✝ inst✝² μ t pi) (@Erdos128Variation.insertionKernel X I W N)
+      f (@Sum.inl X I x))
+    (@HAdd.hAdd Real Real Real (@instHAdd Real Real.instAdd)
+      (@HMul.hMul Real Real Real (@instHMul Real Real.instMul)
+        (@HSub.hSub Real Real Real (@instHSub Real Real.instSub)
+          (@OfNat.ofNat Real (nat_lit 1) (@One.toOfNat1 Real Real.instOne)) t)
+        (@Erdos128Variation.degree X inst✝¹ μ W (@Function.comp X (Sum X I) Real f (@Sum.inl X I)) x))
+      (∑ i,
+        @HMul.hMul Real Real Real (@instHMul Real Real.instMul)
+          (@HMul.hMul Real Real Real (@instHMul Real Real.instMul)
+            (@HMul.hMul Real Real Real (@instHMul Real Real.instMul) t (pi i)) (f (@Sum.inr X I i)))
+          (@Set.indicator X Real Real.instZero (N i)
+            (@OfNat.ofNat (X → Real) (nat_lit 1)
+              (@One.toOfNat1 (X → Real) (@Pi.instOne X (fun a => Real) fun i => Real.instOne)))
+            x)))
+'Erdos128Variation.insertion_degree_old' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos128Variation.insertion_degree_new.{u_1, u_2} {X : Type u_1} {I : Type u_2} [MeasurableSpace X] [MeasurableSpace I]
+  [@MeasurableSingletonClass I inst✝] [Fintype I] (μ : @MeasureTheory.Measure X inst✝¹)
+  [@MeasureTheory.IsProbabilityMeasure X inst✝¹ μ] (t : Real) (pi : I → Real)
+  (ht :
+    @Membership.mem Real (Set Real) (@Set.instMembership Real)
+      (@Set.Icc Real Real.instPreorder (@OfNat.ofNat Real (nat_lit 0) (@Zero.toOfNat0 Real Real.instZero))
+        (@OfNat.ofNat Real (nat_lit 1) (@One.toOfNat1 Real Real.instOne)))
+      t)
+  (hp : ∀ (i : I), @LE.le Real Real.instLE (@OfNat.ofNat Real (nat_lit 0) (@Zero.toOfNat0 Real Real.instZero)) (pi i))
+  {W : Prod X X → Real} (hW : @Erdos128Variation.Profile (Prod X X) (@Prod.instMeasurableSpace X X inst✝¹ inst✝¹) W)
+  (N : I → Set X) (hN : ∀ (i : I), @MeasurableSet X inst✝¹ (N i)) {f : Sum X I → Real}
+  (hf : @Erdos128Variation.Profile (Sum X I) (@Sum.instMeasurableSpace X I inst✝¹ inst✝) f) (i : I) :
+  @Eq Real
+    (@Erdos128Variation.degree (Sum X I) (@Sum.instMeasurableSpace X I inst✝¹ inst✝)
+      (@Erdos128Variation.insertionMeasure X I inst✝¹ inst✝ inst✝² μ t pi) (@Erdos128Variation.insertionKernel X I W N)
+      f (@Sum.inr X I i))
+    (@HMul.hMul Real Real Real (@instHMul Real Real.instMul)
+      (@HSub.hSub Real Real Real (@instHSub Real Real.instSub)
+        (@OfNat.ofNat Real (nat_lit 1) (@One.toOfNat1 Real Real.instOne)) t)
+      (@MeasureTheory.integral X Real Real.normedAddCommGroup
+        (@InnerProductSpace.toNormedSpace Real Real Real.instRCLike
+          (@NormedAddCommGroup.toSeminormedAddCommGroup Real Real.normedAddCommGroup)
+          (@RCLike.toInnerProductSpaceReal Real Real.instRCLike))
+        inst✝¹ (@MeasureTheory.Measure.restrict X inst✝¹ μ (N i)) fun x => f (@Sum.inl X I x)))
+'Erdos128Variation.insertion_degree_new' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos128Variation.insertion_energy.{u_1, u_2} {X : Type u_1} {I : Type u_2} [MeasurableSpace X] [MeasurableSpace I]
+  [@MeasurableSingletonClass I inst✝] [Fintype I] (μ : @MeasureTheory.Measure X inst✝¹)
+  [@MeasureTheory.IsProbabilityMeasure X inst✝¹ μ] (t : Real) (pi : I → Real)
+  (ht :
+    @Membership.mem Real (Set Real) (@Set.instMembership Real)
+      (@Set.Icc Real Real.instPreorder (@OfNat.ofNat Real (nat_lit 0) (@Zero.toOfNat0 Real Real.instZero))
+        (@OfNat.ofNat Real (nat_lit 1) (@One.toOfNat1 Real Real.instOne)))
+      t)
+  (hp : ∀ (i : I), @LE.le Real Real.instLE (@OfNat.ofNat Real (nat_lit 0) (@Zero.toOfNat0 Real Real.instZero)) (pi i))
+  (hs : @Eq Real (∑ i, pi i) (@OfNat.ofNat Real (nat_lit 1) (@One.toOfNat1 Real Real.instOne))) {W : Prod X X → Real}
+  (hW : @Erdos128Variation.Profile (Prod X X) (@Prod.instMeasurableSpace X X inst✝¹ inst✝¹) W) (N : I → Set X)
+  (hN : ∀ (i : I), @MeasurableSet X inst✝¹ (N i)) {f : Sum X I → Real}
+  (hf : @Erdos128Variation.Profile (Sum X I) (@Sum.instMeasurableSpace X I inst✝¹ inst✝) f) :
+  @Eq Real
+    (@Erdos128Strip.kernelEnergy (Sum X I) (@Sum.instMeasurableSpace X I inst✝¹ inst✝)
+      (@Erdos128Variation.insertionMeasure X I inst✝¹ inst✝ inst✝² μ t pi) (@Erdos128Variation.insertionKernel X I W N)
+      f)
+    (@HAdd.hAdd Real Real Real (@instHAdd Real Real.instAdd)
+      (@HMul.hMul Real Real Real (@instHMul Real Real.instMul)
+        (@HPow.hPow Real Nat Real (@instHPow Real Nat (@NPow.toPow Real (@Monoid.toNPow Real Real.instMonoid)))
+          (@HSub.hSub Real Real Real (@instHSub Real Real.instSub)
+            (@OfNat.ofNat Real (nat_lit 1) (@One.toOfNat1 Real Real.instOne)) t)
+          (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+        (@Erdos128Strip.kernelEnergy X inst✝¹ μ W (@Function.comp X (Sum X I) Real f (@Sum.inl X I))))
+      (@HMul.hMul Real Real Real (@instHMul Real Real.instMul)
+        (@HMul.hMul Real Real Real (@instHMul Real Real.instMul) t
+          (@HSub.hSub Real Real Real (@instHSub Real Real.instSub)
+            (@OfNat.ofNat Real (nat_lit 1) (@One.toOfNat1 Real Real.instOne)) t))
+        (∑ i,
+          @HMul.hMul Real Real Real (@instHMul Real Real.instMul)
+            (@HMul.hMul Real Real Real (@instHMul Real Real.instMul) (pi i) (f (@Sum.inr X I i)))
+            (@MeasureTheory.integral X Real Real.normedAddCommGroup
+              (@InnerProductSpace.toNormedSpace Real Real Real.instRCLike
+                (@NormedAddCommGroup.toSeminormedAddCommGroup Real Real.normedAddCommGroup)
+                (@RCLike.toInnerProductSpaceReal Real Real.instRCLike))
+              inst✝¹ (@MeasureTheory.Measure.restrict X inst✝¹ μ (N i)) fun x => f (@Sum.inl X I x)))))
+'Erdos128Variation.insertion_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos128Variation.insertion_mass_balance.{u_1, u_2} {X : Type u_1} {I : Type u_2} [MeasurableSpace X]
+  [MeasurableSpace I] [@MeasurableSingletonClass I inst✝] [Fintype I] (μ : @MeasureTheory.Measure X inst✝¹)
+  [@MeasureTheory.IsProbabilityMeasure X inst✝¹ μ] (t : Real) (pi : I → Real)
+  (ht :
+    @Membership.mem Real (Set Real) (@Set.instMembership Real)
+      (@Set.Ico Real Real.instPreorder (@OfNat.ofNat Real (nat_lit 0) (@Zero.toOfNat0 Real Real.instZero))
+        (@OfNat.ofNat Real (nat_lit 1) (@One.toOfNat1 Real Real.instOne)))
+      t)
+  (hp : ∀ (i : I), @LE.le Real Real.instLE (@OfNat.ofNat Real (nat_lit 0) (@Zero.toOfNat0 Real Real.instZero)) (pi i))
+  {f : Sum X I → Real} (hf : @Erdos128Variation.Profile (Sum X I) (@Sum.instMeasurableSpace X I inst✝¹ inst✝) f)
+  (hhalf :
+    @Eq Real
+      (@MeasureTheory.integral (Sum X I) Real Real.normedAddCommGroup
+        (@InnerProductSpace.toNormedSpace Real Real Real.instRCLike
+          (@NormedAddCommGroup.toSeminormedAddCommGroup Real Real.normedAddCommGroup)
+          (@RCLike.toInnerProductSpaceReal Real Real.instRCLike))
+        (@Sum.instMeasurableSpace X I inst✝¹ inst✝) (@Erdos128Variation.insertionMeasure X I inst✝¹ inst✝ inst✝² μ t pi)
+        fun x => f x)
+      (@HDiv.hDiv Real Real Real (@instHDiv Real (@DivInvMonoid.toDiv Real Real.instDivInvMonoid))
+        (@OfNat.ofNat Real (nat_lit 1) (@One.toOfNat1 Real Real.instOne))
+        (@OfNat.ofNat Real (nat_lit 2) (@instOfNatAtLeastTwo Real (nat_lit 2) Real.instNatCast ⋯)))) :
+  @Eq Real
+    (@HSub.hSub Real Real Real (@instHSub Real Real.instSub)
+      (@MeasureTheory.integral X Real Real.normedAddCommGroup
+        (@InnerProductSpace.toNormedSpace Real Real Real.instRCLike
+          (@NormedAddCommGroup.toSeminormedAddCommGroup Real Real.normedAddCommGroup)
+          (@RCLike.toInnerProductSpaceReal Real Real.instRCLike))
+        inst✝¹ μ fun x => f (@Sum.inl X I x))
+      (@HDiv.hDiv Real Real Real (@instHDiv Real (@DivInvMonoid.toDiv Real Real.instDivInvMonoid))
+        (@OfNat.ofNat Real (nat_lit 1) (@One.toOfNat1 Real Real.instOne))
+        (@OfNat.ofNat Real (nat_lit 2) (@instOfNatAtLeastTwo Real (nat_lit 2) Real.instNatCast ⋯))))
+    (@HDiv.hDiv Real Real Real (@instHDiv Real (@DivInvMonoid.toDiv Real Real.instDivInvMonoid))
+      (@HMul.hMul Real Real Real (@instHMul Real Real.instMul) t
+        (@HSub.hSub Real Real Real (@instHSub Real Real.instSub)
+          (@HDiv.hDiv Real Real Real (@instHDiv Real (@DivInvMonoid.toDiv Real Real.instDivInvMonoid))
+            (@OfNat.ofNat Real (nat_lit 1) (@One.toOfNat1 Real Real.instOne))
+            (@OfNat.ofNat Real (nat_lit 2) (@instOfNatAtLeastTwo Real (nat_lit 2) Real.instNatCast ⋯)))
+          (∑ i, @HMul.hMul Real Real Real (@instHMul Real Real.instMul) (pi i) (f (@Sum.inr X I i)))))
+      (@HSub.hSub Real Real Real (@instHSub Real Real.instSub)
+        (@OfNat.ofNat Real (nat_lit 1) (@One.toOfNat1 Real Real.instOne)) t))
+'Erdos128Variation.insertion_mass_balance' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos128Variation.insertion_realize_half.{u_1, u_2} {X : Type u_1} {I : Type u_2} [MeasurableSpace X]
+  [MeasurableSpace I] [@MeasurableSingletonClass I inst✝] [Fintype I] (μ : @MeasureTheory.Measure X inst✝¹)
+  [@MeasureTheory.IsProbabilityMeasure X inst✝¹ μ] (t : Real) (pi u : I → Real)
+  (ht :
+    @Membership.mem Real (Set Real) (@Set.instMembership Real)
+      (@Set.Ico Real Real.instPreorder (@OfNat.ofNat Real (nat_lit 0) (@Zero.toOfNat0 Real Real.instZero))
+        (@OfNat.ofNat Real (nat_lit 1) (@One.toOfNat1 Real Real.instOne)))
+      t)
+  (hp : ∀ (i : I), @LE.le Real Real.instLE (@OfNat.ofNat Real (nat_lit 0) (@Zero.toOfNat0 Real Real.instZero)) (pi i))
+  (hu :
+    ∀ (i : I),
+      @Membership.mem Real (Set Real) (@Set.instMembership Real)
+        (@Set.Icc Real Real.instPreorder (@OfNat.ofNat Real (nat_lit 0) (@Zero.toOfNat0 Real Real.instZero)) (pi i))
+        (u i))
+  {f : X → Real} (hf : @Erdos128Variation.Profile X inst✝¹ f)
+  (hm :
+    @Eq Real
+      (@MeasureTheory.integral X Real Real.normedAddCommGroup
+        (@InnerProductSpace.toNormedSpace Real Real Real.instRCLike
+          (@NormedAddCommGroup.toSeminormedAddCommGroup Real Real.normedAddCommGroup)
+          (@RCLike.toInnerProductSpaceReal Real Real.instRCLike))
+        inst✝¹ μ fun x => f x)
+      (@HAdd.hAdd Real Real Real (@instHAdd Real Real.instAdd)
+        (@HDiv.hDiv Real Real Real (@instHDiv Real (@DivInvMonoid.toDiv Real Real.instDivInvMonoid))
+          (@OfNat.ofNat Real (nat_lit 1) (@One.toOfNat1 Real Real.instOne))
+          (@OfNat.ofNat Real (nat_lit 2) (@instOfNatAtLeastTwo Real (nat_lit 2) Real.instNatCast ⋯)))
+        (@HDiv.hDiv Real Real Real (@instHDiv Real (@DivInvMonoid.toDiv Real Real.instDivInvMonoid))
+          (@HMul.hMul Real Real Real (@instHMul Real Real.instMul) t
+            (@HSub.hSub Real Real Real (@instHSub Real Real.instSub)
+              (@HDiv.hDiv Real Real Real (@instHDiv Real (@DivInvMonoid.toDiv Real Real.instDivInvMonoid))
+                (@OfNat.ofNat Real (nat_lit 1) (@One.toOfNat1 Real Real.instOne))
+                (@OfNat.ofNat Real (nat_lit 2) (@instOfNatAtLeastTwo Real (nat_lit 2) Real.instNatCast ⋯)))
+              (∑ i, u i)))
+          (@HSub.hSub Real Real Real (@instHSub Real Real.instSub)
+            (@OfNat.ofNat Real (nat_lit 1) (@One.toOfNat1 Real Real.instOne)) t)))) :
+  ∃ g,
+    And (@Erdos128Variation.Profile (Sum X I) (@Sum.instMeasurableSpace X I inst✝¹ inst✝) g)
+      (And
+        (@Eq Real
+          (@MeasureTheory.integral (Sum X I) Real Real.normedAddCommGroup
+            (@InnerProductSpace.toNormedSpace Real Real Real.instRCLike
+              (@NormedAddCommGroup.toSeminormedAddCommGroup Real Real.normedAddCommGroup)
+              (@RCLike.toInnerProductSpaceReal Real Real.instRCLike))
+            (@Sum.instMeasurableSpace X I inst✝¹ inst✝)
+            (@Erdos128Variation.insertionMeasure X I inst✝¹ inst✝ inst✝² μ t pi) fun x => g x)
+          (@HDiv.hDiv Real Real Real (@instHDiv Real (@DivInvMonoid.toDiv Real Real.instDivInvMonoid))
+            (@OfNat.ofNat Real (nat_lit 1) (@One.toOfNat1 Real Real.instOne))
+            (@OfNat.ofNat Real (nat_lit 2) (@instOfNatAtLeastTwo Real (nat_lit 2) Real.instNatCast ⋯))))
+        (And (∀ (x : X), @Eq Real (g (@Sum.inl X I x)) (f x))
+          (∀ (i : I),
+            @Eq Real (@HMul.hMul Real Real Real (@instHMul Real Real.instMul) (pi i) (g (@Sum.inr X I i))) (u i))))
+'Erdos128Variation.insertion_realize_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Erdos128Variation.priceScore.{u_1} : {I : Type u_1} → [Fintype I] → (I → Real) → (I → Real) → Real → Real :=
+fun {I} [Fintype I] pi z p =>
+  @HSub.hSub Real Real Real (@instHSub Real Real.instSub)
+    (@HDiv.hDiv Real Real Real (@instHDiv Real (@DivInvMonoid.toDiv Real Real.instDivInvMonoid)) p
+      (@OfNat.ofNat Real (nat_lit 2)
+        (@instOfNatAtLeastTwo Real (nat_lit 2) Real.instNatCast Erdos128Variation.priceScore._proof_1)))
+    (∑ i,
+      @HMul.hMul Real Real Real (@instHMul Real Real.instMul) (pi i)
+        (@max Real Real.instMax (@HSub.hSub Real Real Real (@instHSub Real Real.instSub) p (z i))
+          (@OfNat.ofNat Real (nat_lit 0) (@Zero.toOfNat0 Real Real.instZero))))
+def Erdos128Variation.affineScore.{u_1} : {I : Type u_1} → [Fintype I] → (I → Real) → (I → Real) → Real → Real :=
+fun {I} [Fintype I] z u p =>
+  @HAdd.hAdd Real Real Real (@instHAdd Real Real.instAdd)
+    (@HMul.hMul Real Real Real (@instHMul Real Real.instMul) p
+      (@HSub.hSub Real Real Real (@instHSub Real Real.instSub)
+        (@HDiv.hDiv Real Real Real (@instHDiv Real (@DivInvMonoid.toDiv Real Real.instDivInvMonoid))
+          (@OfNat.ofNat Real (nat_lit 1) (@One.toOfNat1 Real Real.instOne))
+          (@OfNat.ofNat Real (nat_lit 2)
+            (@instOfNatAtLeastTwo Real (nat_lit 2) Real.instNatCast Erdos128Variation.priceScore._proof_1)))
+        (∑ i, u i)))
+    (∑ i, @HMul.hMul Real Real Real (@instHMul Real Real.instMul) (u i) (z i))
+def Erdos128Variation.oldQuota.{u_2} : {I : Type u_2} → [Fintype I] → (I → Real) → Real :=
+fun {I} [Fintype I] u =>
+  @HSub.hSub Real Real Real (@instHSub Real Real.instSub)
+    (@HDiv.hDiv Real Real Real (@instHDiv Real (@DivInvMonoid.toDiv Real Real.instDivInvMonoid))
+      (@OfNat.ofNat Real (nat_lit 1) (@One.toOfNat1 Real Real.instOne))
+      (@OfNat.ofNat Real (nat_lit 2)
+        (@instOfNatAtLeastTwo Real (nat_lit 2) Real.instNatCast Erdos128Variation.oldQuota._proof_1)))
+    (∑ i, u i)
+def Erdos128Variation.neighborhoodMass.{u_1, u_2} : {X : Type u_1} →
+  {I : Type u_2} → [inst : MeasurableSpace X] → @MeasureTheory.Measure X inst → (I → Set X) → (X → Real) → I → Real :=
+fun {X} {I} [inst : MeasurableSpace X] μ N f i =>
+  @MeasureTheory.integral X Real Real.normedAddCommGroup
+    (@InnerProductSpace.toNormedSpace Real Real Real.instRCLike
+      (@NormedAddCommGroup.toSeminormedAddCommGroup Real Real.normedAddCommGroup)
+      (@RCLike.toInnerProductSpaceReal Real Real.instRCLike))
+    inst (@MeasureTheory.Measure.restrict X inst μ (N i)) fun x => f x
+def Erdos128Variation.insertionSlope.{u_1, u_2} : {X : Type u_1} →
+  {I : Type u_2} →
+    [inst : MeasurableSpace X] →
+      [MeasurableSpace I] →
+        [Fintype I] → @MeasureTheory.Measure X inst → (Prod X X → Real) → (I → Set X) → (I → Real) → Real → Real :=
+fun {X} {I} [inst : MeasurableSpace X] [inst_1 : MeasurableSpace I] [inst_2 : Fintype I] μ W N pi t =>
+  @HDiv.hDiv Real Real Real (@instHDiv Real (@DivInvMonoid.toDiv Real Real.instDivInvMonoid))
+    (@HSub.hSub Real Real Real (@instHSub Real Real.instSub)
+      (@Erdos128Strip.halfInf (Sum X I) (@Sum.instMeasurableSpace X I inst inst_1)
+        (@Erdos128Variation.insertionMeasure X I inst inst_1 inst_2 μ t pi)
+        (@Erdos128Variation.insertionKernel X I W N))
+      (@Erdos128Strip.halfInf X inst μ W))
+    t
+def Erdos128Variation.halfPrice.{u_1, u_2} : {X : Type u_1} →
+  {I : Type u_2} →
+    [inst : MeasurableSpace X] →
+      [Fintype I] → @MeasureTheory.Measure X inst → (Prod X X → Real) → (I → Set X) → (I → Real) → (X → Real) → Real :=
+fun {X} {I} [inst : MeasurableSpace X] [inst_1 : Fintype I] μ W N pi f =>
+  @sSup Real Real.instSupSet
+    (@Set.image Real Real
+      (@Erdos128Variation.priceScore I inst_1 pi (@Erdos128Variation.neighborhoodMass X I inst μ N f))
+      (@Set.Icc Real Real.instPreorder (@Erdos128Variation.sellPrice X inst μ W f)
+        (@Erdos128Variation.buyPrice X inst μ W f)))
+Erdos128Variation.priceScore_le_affine.{u_1} {I : Type u_1} [Fintype I] (pi z u : I → Real) (p : Real)
+  (hu :
+    ∀ (i : I),
+      @Membership.mem Real (Set Real) (@Set.instMembership Real)
+        (@Set.Icc Real Real.instPreorder (@OfNat.ofNat Real (nat_lit 0) (@Zero.toOfNat0 Real Real.instZero)) (pi i))
+        (u i)) :
+  @LE.le Real Real.instLE (@Erdos128Variation.priceScore I inst✝ pi z p) (@Erdos128Variation.affineScore I inst✝ z u p)
+'Erdos128Variation.priceScore_le_affine' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos128Variation.attained_price_box.{u_1} {I : Type u_1} [Fintype I] (pi z : I → Real)
+  (hpi : ∀ (i : I), @LE.le Real Real.instLE (@OfNat.ofNat Real (nat_lit 0) (@Zero.toOfNat0 Real Real.instZero)) (pi i))
+  {a b : Real} (hab : @LE.le Real Real.instLE a b) :
+  ∃ p,
+    And (@Membership.mem Real (Set Real) (@Set.instMembership Real) (@Set.Icc Real Real.instPreorder a b) p)
+      (∃ u,
+        And
+          (∀ (i : I),
+            @Membership.mem Real (Set Real) (@Set.instMembership Real)
+              (@Set.Icc Real Real.instPreorder (@OfNat.ofNat Real (nat_lit 0) (@Zero.toOfNat0 Real Real.instZero))
+                (pi i))
+              (u i))
+          (And (@Eq Real (@Erdos128Variation.affineScore I inst✝ z u p) (@Erdos128Variation.priceScore I inst✝ pi z p))
+            (And
+              (∀ (r : Real),
+                @Membership.mem Real (Set Real) (@Set.instMembership Real) (@Set.Icc Real Real.instPreorder a b) r →
+                  @LE.le Real Real.instLE (@Erdos128Variation.affineScore I inst✝ z u r)
+                    (@Erdos128Variation.priceScore I inst✝ pi z p))
+              (∀ (r : Real),
+                @Membership.mem Real (Set Real) (@Set.instMembership Real) (@Set.Icc Real Real.instPreorder a b) r →
+                  @LE.le Real Real.instLE (@Erdos128Variation.priceScore I inst✝ pi z r)
+                    (@Erdos128Variation.priceScore I inst✝ pi z p)))))
+'Erdos128Variation.attained_price_box' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos128Variation.legal_price_iff.{u_1} {X : Type u_1} [MeasurableSpace X] (μ : @MeasureTheory.Measure X inst✝)
+  [@MeasureTheory.IsProbabilityMeasure X inst✝ μ] {W : Prod X X → Real}
+  (hW : @Erdos128Variation.Profile (Prod X X) (@Prod.instMeasurableSpace X X inst✝ inst✝) W) {f : X → Real}
+  (hf : @Erdos128Strip.kernelHalf X inst✝ μ f) (p : Real) :
+  Iff (@Erdos128Variation.LegalPrice X inst✝ μ W f p)
+    (@Membership.mem Real (Set Real) (@Set.instMembership Real)
+      (@Set.Icc Real Real.instPreorder (@Erdos128Variation.sellPrice X inst✝ μ W f)
+        (@Erdos128Variation.buyPrice X inst✝ μ W f))
+      p)
+'Erdos128Variation.legal_price_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos128Variation.half_price_attained.{u_1, u_2} {X : Type u_1} {I : Type u_2} [MeasurableSpace X] [MeasurableSpace I]
+  [@MeasurableSingletonClass I inst✝] [Fintype I] (μ : @MeasureTheory.Measure X inst✝¹)
+  [@MeasureTheory.IsProbabilityMeasure X inst✝¹ μ] {W : Prod X X → Real}
+  (hW : @Erdos128Variation.Profile (Prod X X) (@Prod.instMeasurableSpace X X inst✝¹ inst✝¹) W)
+  (hsym : ∀ (x y : X), @Eq Real (W (@Prod.mk X X x y)) (W (@Prod.mk X X y x))) (N : I → Set X) (pi : I → Real)
+  (hpi : ∀ (i : I), @LE.le Real Real.instLE (@OfNat.ofNat Real (nat_lit 0) (@Zero.toOfNat0 Real Real.instZero)) (pi i))
+  {f : X → Real} (hf : @Erdos128Strip.kernelHalf X inst✝¹ μ f)
+  (hopt : @Eq Real (@Erdos128Strip.kernelEnergy X inst✝¹ μ W f) (@Erdos128Strip.halfInf X inst✝¹ μ W)) :
+  ∃ p,
+    And
+      (@Membership.mem Real (Set Real) (@Set.instMembership Real)
+        (@Set.Icc Real Real.instPreorder (@Erdos128Variation.sellPrice X inst✝¹ μ W f)
+          (@Erdos128Variation.buyPrice X inst✝¹ μ W f))
+        p)
+      (And
+        (@Eq Real (@Erdos128Variation.halfPrice X I inst✝¹ inst✝² μ W N pi f)
+          (@Erdos128Variation.priceScore I inst✝² pi (@Erdos128Variation.neighborhoodMass X I inst✝¹ μ N f) p))
+        (∀ (r : Real),
+          @Membership.mem Real (Set Real) (@Set.instMembership Real)
+              (@Set.Icc Real Real.instPreorder (@Erdos128Variation.sellPrice X inst✝¹ μ W f)
+                (@Erdos128Variation.buyPrice X inst✝¹ μ W f))
+              r →
+            @LE.le Real Real.instLE
+              (@Erdos128Variation.priceScore I inst✝² pi (@Erdos128Variation.neighborhoodMass X I inst✝¹ μ N f) r)
+              (@Erdos128Variation.priceScore I inst✝² pi (@Erdos128Variation.neighborhoodMass X I inst✝¹ μ N f) p)))
+'Erdos128Variation.half_price_attained' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos128Variation.graphon_right_first_variation.{u_1, u_2} {X : Type u_1} {I : Type u_2} [MeasurableSpace X]
+  [MeasurableSpace I] [@MeasurableSingletonClass I inst✝] [Fintype I] (μ : @MeasureTheory.Measure X inst✝¹)
+  [@MeasureTheory.IsProbabilityMeasure X inst✝¹ μ] {W : Prod X X → Real}
+  (hW : @Erdos128Variation.Profile (Prod X X) (@Prod.instMeasurableSpace X X inst✝¹ inst✝¹) W)
+  (hsym : ∀ (x y : X), @Eq Real (W (@Prod.mk X X x y)) (W (@Prod.mk X X y x))) (N : I → Set X)
+  (hN : ∀ (i : I), @MeasurableSet X inst✝¹ (N i)) (pi : I → Real)
+  (hpi : ∀ (i : I), @LE.le Real Real.instLE (@OfNat.ofNat Real (nat_lit 0) (@Zero.toOfNat0 Real Real.instZero)) (pi i))
+  (hs : @Eq Real (∑ i, pi i) (@OfNat.ofNat Real (nat_lit 1) (@One.toOfNat1 Real Real.instOne))) :
+  ∃ g,
+    And (@Erdos128Strip.kernelHalf X inst✝¹ μ g)
+      (And (@Eq Real (@Erdos128Strip.kernelEnergy X inst✝¹ μ W g) (@Erdos128Strip.halfInf X inst✝¹ μ W))
+        (And
+          (∀ (f : X → Real),
+            @Erdos128Strip.kernelHalf X inst✝¹ μ f →
+              @Eq Real (@Erdos128Strip.kernelEnergy X inst✝¹ μ W f) (@Erdos128Strip.halfInf X inst✝¹ μ W) →
+                @LE.le Real Real.instLE (@Erdos128Variation.halfPrice X I inst✝¹ inst✝² μ W N pi g)
+                  (@Erdos128Variation.halfPrice X I inst✝¹ inst✝² μ W N pi f))
+          (@Filter.Tendsto Real Real (@Erdos128Variation.insertionSlope X I inst✝¹ inst✝ inst✝² μ W N pi)
+            (@nhdsWithin Real
+              (@UniformSpace.toTopologicalSpace Real (@PseudoMetricSpace.toUniformSpace Real Real.pseudoMetricSpace))
+              (@OfNat.ofNat Real (nat_lit 0) (@Zero.toOfNat0 Real Real.instZero))
+              (@Set.Ioi Real Real.instPreorder (@OfNat.ofNat Real (nat_lit 0) (@Zero.toOfNat0 Real Real.instZero))))
+            (@nhds Real
+              (@UniformSpace.toTopologicalSpace Real (@PseudoMetricSpace.toUniformSpace Real Real.pseudoMetricSpace))
+              (@HSub.hSub Real Real Real (@instHSub Real Real.instSub)
+                (@Erdos128Variation.halfPrice X I inst✝¹ inst✝² μ W N pi g)
+                (@HMul.hMul Real Real Real (@instHMul Real Real.instMul)
+                  (@OfNat.ofNat Real (nat_lit 2) (@instOfNatAtLeastTwo Real (nat_lit 2) Real.instNatCast ⋯))
+                  (@Erdos128Strip.halfInf X inst✝¹ μ W)))))))
+'Erdos128Variation.graphon_right_first_variation' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos128Variation.insertion_value_zero.{u_1, u_2} {X : Type u_1} {I : Type u_2} [MeasurableSpace X] [MeasurableSpace I]
+  [@MeasurableSingletonClass I inst✝] [Fintype I] (μ : @MeasureTheory.Measure X inst✝¹)
+  [@MeasureTheory.IsProbabilityMeasure X inst✝¹ μ] {W : Prod X X → Real}
+  (hW : @Erdos128Variation.Profile (Prod X X) (@Prod.instMeasurableSpace X X inst✝¹ inst✝¹) W) (N : I → Set X)
+  (hN : ∀ (i : I), @MeasurableSet X inst✝¹ (N i)) (pi : I → Real)
+  (hpi : ∀ (i : I), @LE.le Real Real.instLE (@OfNat.ofNat Real (nat_lit 0) (@Zero.toOfNat0 Real Real.instZero)) (pi i))
+  (hs : @Eq Real (∑ i, pi i) (@OfNat.ofNat Real (nat_lit 1) (@One.toOfNat1 Real Real.instOne))) :
+  @Eq Real
+    (@Erdos128Strip.halfInf (Sum X I) (@Sum.instMeasurableSpace X I inst✝¹ inst✝)
+      (@Erdos128Variation.insertionMeasure X I inst✝¹ inst✝ inst✝² μ
+        (@OfNat.ofNat Real (nat_lit 0) (@Zero.toOfNat0 Real Real.instZero)) pi)
+      (@Erdos128Variation.insertionKernel X I W N))
+    (@Erdos128Strip.halfInf X inst✝¹ μ W)
+'Erdos128Variation.insertion_value_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos128Variation.graphon_has_right_derivative.{u_1, u_2} {X : Type u_1} {I : Type u_2} [MeasurableSpace X]
+  [MeasurableSpace I] [@MeasurableSingletonClass I inst✝] [Fintype I] (μ : @MeasureTheory.Measure X inst✝¹)
+  [@MeasureTheory.IsProbabilityMeasure X inst✝¹ μ] {W : Prod X X → Real}
+  (hW : @Erdos128Variation.Profile (Prod X X) (@Prod.instMeasurableSpace X X inst✝¹ inst✝¹) W)
+  (hsym : ∀ (x y : X), @Eq Real (W (@Prod.mk X X x y)) (W (@Prod.mk X X y x))) (N : I → Set X)
+  (hN : ∀ (i : I), @MeasurableSet X inst✝¹ (N i)) (pi : I → Real)
+  (hpi : ∀ (i : I), @LE.le Real Real.instLE (@OfNat.ofNat Real (nat_lit 0) (@Zero.toOfNat0 Real Real.instZero)) (pi i))
+  (hs : @Eq Real (∑ i, pi i) (@OfNat.ofNat Real (nat_lit 1) (@One.toOfNat1 Real Real.instOne))) :
+  ∃ g,
+    And (@Erdos128Strip.kernelHalf X inst✝¹ μ g)
+      (And (@Eq Real (@Erdos128Strip.kernelEnergy X inst✝¹ μ W g) (@Erdos128Strip.halfInf X inst✝¹ μ W))
+        (And
+          (∀ (f : X → Real),
+            @Erdos128Strip.kernelHalf X inst✝¹ μ f →
+              @Eq Real (@Erdos128Strip.kernelEnergy X inst✝¹ μ W f) (@Erdos128Strip.halfInf X inst✝¹ μ W) →
+                @LE.le Real Real.instLE (@Erdos128Variation.halfPrice X I inst✝¹ inst✝² μ W N pi g)
+                  (@Erdos128Variation.halfPrice X I inst✝¹ inst✝² μ W N pi f))
+          (@HasDerivWithinAt Real (@DenselyNormedField.toNontriviallyNormedField Real Real.denselyNormedField) Real
+            Real.instAddCommGroup
+            (@Semiring.toModule Real
+              (@CommSemiring.toSemiring Real
+                (@Semifield.toCommSemiring Real
+                  (@Field.toSemifield Real
+                    (@NormedField.toField Real
+                      (@NontriviallyNormedField.toNormedField Real
+                        (@DenselyNormedField.toNontriviallyNormedField Real Real.denselyNormedField)))))))
+            (@UniformSpace.toTopologicalSpace Real (@PseudoMetricSpace.toUniformSpace Real Real.pseudoMetricSpace)) ⋯
+            (fun t =>
+              @Erdos128Strip.halfInf (Sum X I) (@Sum.instMeasurableSpace X I inst✝¹ inst✝)
+                (@Erdos128Variation.insertionMeasure X I inst✝¹ inst✝ inst✝² μ t pi)
+                (@Erdos128Variation.insertionKernel X I W N))
+            (@HSub.hSub Real Real Real (@instHSub Real Real.instSub)
+              (@Erdos128Variation.halfPrice X I inst✝¹ inst✝² μ W N pi g)
+              (@HMul.hMul Real Real Real (@instHMul Real Real.instMul)
+                (@OfNat.ofNat Real (nat_lit 2) (@instOfNatAtLeastTwo Real (nat_lit 2) Real.instNatCast ⋯))
+                (@Erdos128Strip.halfInf X inst✝¹ μ W)))
+            (@Set.Ioi Real Real.instPreorder (@OfNat.ofNat Real (nat_lit 0) (@Zero.toOfNat0 Real Real.instZero)))
+            (@OfNat.ofNat Real (nat_lit 0) (@Zero.toOfNat0 Real Real.instZero)))))
+'Erdos128Variation.graphon_has_right_derivative' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos128Variation.triangle_free_insertion_right_derivative.{u_1, u_2} {X : Type u_1} {I : Type u_2} [MeasurableSpace X]
+  [MeasurableSpace I] [@MeasurableSingletonClass I inst✝] [Fintype I] (μ : @MeasureTheory.Measure X inst✝¹)
+  [@MeasureTheory.IsProbabilityMeasure X inst✝¹ μ] {W : Prod X X → Real}
+  (hW : @Erdos128Variation.Profile (Prod X X) (@Prod.instMeasurableSpace X X inst✝¹ inst✝¹) W)
+  (hsym : ∀ (x y : X), @Eq Real (W (@Prod.mk X X x y)) (W (@Prod.mk X X y x))) (N : I → Set X)
+  (hN : ∀ (i : I), @MeasurableSet X inst✝¹ (N i))
+  (hOld :
+    @Filter.Eventually X
+      (fun x =>
+        @Filter.Eventually X
+          (fun y =>
+            @Filter.Eventually X
+              (fun z =>
+                @Eq Real
+                  (@HMul.hMul Real Real Real (@instHMul Real Real.instMul)
+                    (@HMul.hMul Real Real Real (@instHMul Real Real.instMul) (W (@Prod.mk X X x y))
+                      (W (@Prod.mk X X y z)))
+                    (W (@Prod.mk X X z x)))
+                  (@OfNat.ofNat Real (nat_lit 0) (@Zero.toOfNat0 Real Real.instZero)))
+              (@MeasureTheory.ae X (@MeasureTheory.Measure X inst✝¹) (@MeasureTheory.Measure.instFunLike X inst✝¹) ⋯ μ))
+          (@MeasureTheory.ae X (@MeasureTheory.Measure X inst✝¹) (@MeasureTheory.Measure.instFunLike X inst✝¹) ⋯ μ))
+      (@MeasureTheory.ae X (@MeasureTheory.Measure X inst✝¹) (@MeasureTheory.Measure.instFunLike X inst✝¹) ⋯ μ))
+  (hIndependent :
+    ∀ (i : I),
+      @Filter.Eventually X
+        (fun x =>
+          @Filter.Eventually X
+            (fun y =>
+              @Membership.mem X (Set X) (@Set.instMembership X) (N i) x →
+                @Membership.mem X (Set X) (@Set.instMembership X) (N i) y →
+                  @Eq Real (W (@Prod.mk X X x y)) (@OfNat.ofNat Real (nat_lit 0) (@Zero.toOfNat0 Real Real.instZero)))
+            (@MeasureTheory.ae X (@MeasureTheory.Measure X inst✝¹) (@MeasureTheory.Measure.instFunLike X inst✝¹) ⋯ μ))
+        (@MeasureTheory.ae X (@MeasureTheory.Measure X inst✝¹) (@MeasureTheory.Measure.instFunLike X inst✝¹) ⋯ μ))
+  (pi : I → Real)
+  (hpi : ∀ (i : I), @LE.le Real Real.instLE (@OfNat.ofNat Real (nat_lit 0) (@Zero.toOfNat0 Real Real.instZero)) (pi i))
+  (hs : @Eq Real (∑ i, pi i) (@OfNat.ofNat Real (nat_lit 1) (@One.toOfNat1 Real Real.instOne))) :
+  And
+    (∀ (t : Real),
+      @Membership.mem Real (Set Real) (@Set.instMembership Real)
+          (@Set.Icc Real Real.instPreorder (@OfNat.ofNat Real (nat_lit 0) (@Zero.toOfNat0 Real Real.instZero))
+            (@OfNat.ofNat Real (nat_lit 1) (@One.toOfNat1 Real Real.instOne)))
+          t →
+        And
+          (@MeasureTheory.IsProbabilityMeasure (Sum X I) (@Sum.instMeasurableSpace X I inst✝¹ inst✝)
+            (@Erdos128Variation.insertionMeasure X I inst✝¹ inst✝ inst✝² μ t pi))
+          (And
+            (@Erdos128Variation.Profile (Prod (Sum X I) (Sum X I))
+              (@Prod.instMeasurableSpace (Sum X I) (Sum X I) (@Sum.instMeasurableSpace X I inst✝¹ inst✝)
+                (@Sum.instMeasurableSpace X I inst✝¹ inst✝))
+              (@Erdos128Variation.insertionKernel X I W N))
+            (And
+              (∀ (a b : Sum X I),
+                @Eq Real (@Erdos128Variation.insertionKernel X I W N (@Prod.mk (Sum X I) (Sum X I) a b))
+                  (@Erdos128Variation.insertionKernel X I W N (@Prod.mk (Sum X I) (Sum X I) b a)))
+              (@Filter.Eventually (Sum X I)
+                (fun a =>
+                  @Filter.Eventually (Sum X I)
+                    (fun b =>
+                      @Filter.Eventually (Sum X I)
+                        (fun c =>
+                          @Eq Real
+                            (@HMul.hMul Real Real Real (@instHMul Real Real.instMul)
+                              (@HMul.hMul Real Real Real (@instHMul Real Real.instMul)
+                                (@Erdos128Variation.insertionKernel X I W N (@Prod.mk (Sum X I) (Sum X I) a b))
+                                (@Erdos128Variation.insertionKernel X I W N (@Prod.mk (Sum X I) (Sum X I) b c)))
+                              (@Erdos128Variation.insertionKernel X I W N (@Prod.mk (Sum X I) (Sum X I) c a)))
+                            (@OfNat.ofNat Real (nat_lit 0) (@Zero.toOfNat0 Real Real.instZero)))
+                        (@MeasureTheory.ae (Sum X I)
+                          (@MeasureTheory.Measure (Sum X I) (@Sum.instMeasurableSpace X I inst✝¹ inst✝))
+                          (@MeasureTheory.Measure.instFunLike (Sum X I) (@Sum.instMeasurableSpace X I inst✝¹ inst✝)) ⋯
+                          (@Erdos128Variation.insertionMeasure X I inst✝¹ inst✝ inst✝² μ t pi)))
+                    (@MeasureTheory.ae (Sum X I)
+                      (@MeasureTheory.Measure (Sum X I) (@Sum.instMeasurableSpace X I inst✝¹ inst✝))
+                      (@MeasureTheory.Measure.instFunLike (Sum X I) (@Sum.instMeasurableSpace X I inst✝¹ inst✝)) ⋯
+                      (@Erdos128Variation.insertionMeasure X I inst✝¹ inst✝ inst✝² μ t pi)))
+                (@MeasureTheory.ae (Sum X I)
+                  (@MeasureTheory.Measure (Sum X I) (@Sum.instMeasurableSpace X I inst✝¹ inst✝))
+                  (@MeasureTheory.Measure.instFunLike (Sum X I) (@Sum.instMeasurableSpace X I inst✝¹ inst✝)) ⋯
+                  (@Erdos128Variation.insertionMeasure X I inst✝¹ inst✝ inst✝² μ t pi))))))
+    (∃ g,
+      And (@Erdos128Strip.kernelHalf X inst✝¹ μ g)
+        (And (@Eq Real (@Erdos128Strip.kernelEnergy X inst✝¹ μ W g) (@Erdos128Strip.halfInf X inst✝¹ μ W))
+          (And
+            (∀ (f : X → Real),
+              @Erdos128Strip.kernelHalf X inst✝¹ μ f →
+                @Eq Real (@Erdos128Strip.kernelEnergy X inst✝¹ μ W f) (@Erdos128Strip.halfInf X inst✝¹ μ W) →
+                  @LE.le Real Real.instLE (@Erdos128Variation.halfPrice X I inst✝¹ inst✝² μ W N pi g)
+                    (@Erdos128Variation.halfPrice X I inst✝¹ inst✝² μ W N pi f))
+            (@HasDerivWithinAt Real (@DenselyNormedField.toNontriviallyNormedField Real Real.denselyNormedField) Real
+              Real.instAddCommGroup
+              (@Semiring.toModule Real
+                (@CommSemiring.toSemiring Real
+                  (@Semifield.toCommSemiring Real
+                    (@Field.toSemifield Real
+                      (@NormedField.toField Real
+                        (@NontriviallyNormedField.toNormedField Real
+                          (@DenselyNormedField.toNontriviallyNormedField Real Real.denselyNormedField)))))))
+              (@UniformSpace.toTopologicalSpace Real (@PseudoMetricSpace.toUniformSpace Real Real.pseudoMetricSpace)) ⋯
+              (fun t =>
+                @Erdos128Strip.halfInf (Sum X I) (@Sum.instMeasurableSpace X I inst✝¹ inst✝)
+                  (@Erdos128Variation.insertionMeasure X I inst✝¹ inst✝ inst✝² μ t pi)
+                  (@Erdos128Variation.insertionKernel X I W N))
+              (@HSub.hSub Real Real Real (@instHSub Real Real.instSub)
+                (@Erdos128Variation.halfPrice X I inst✝¹ inst✝² μ W N pi g)
+                (@HMul.hMul Real Real Real (@instHMul Real Real.instMul)
+                  (@OfNat.ofNat Real (nat_lit 2) (@instOfNatAtLeastTwo Real (nat_lit 2) Real.instNatCast ⋯))
+                  (@Erdos128Strip.halfInf X inst✝¹ μ W)))
+              (@Set.Ioi Real Real.instPreorder (@OfNat.ofNat Real (nat_lit 0) (@Zero.toOfNat0 Real Real.instZero)))
+              (@OfNat.ofNat Real (nat_lit 0) (@Zero.toOfNat0 Real Real.instZero))))))
+'Erdos128Variation.triangle_free_insertion_right_derivative' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos128Variation.graphon_has_right_derivative.{u_1, u_2} {X : Type u_1} {I : Type u_2} [MeasurableSpace X]
+  [MeasurableSpace I] [MeasurableSingletonClass I] [Fintype I] (μ : MeasureTheory.Measure X)
+  [MeasureTheory.IsProbabilityMeasure μ] {W : X × X → ℝ} (hW : Erdos128Variation.Profile W)
+  (hsym : ∀ (x y : X), W (x, y) = W (y, x)) (N : I → Set X) (hN : ∀ (i : I), MeasurableSet (N i)) (pi : I → ℝ)
+  (hpi : ∀ (i : I), 0 ≤ pi i) (hs : ∑ i, pi i = 1) :
+  ∃ g,
+    Erdos128Strip.kernelHalf μ g ∧
+      Erdos128Strip.kernelEnergy μ W g = Erdos128Strip.halfInf μ W ∧
+        (∀ (f : X → ℝ),
+            Erdos128Strip.kernelHalf μ f →
+              Erdos128Strip.kernelEnergy μ W f = Erdos128Strip.halfInf μ W →
+                Erdos128Variation.halfPrice μ W N pi g ≤ Erdos128Variation.halfPrice μ W N pi f) ∧
+          HasDerivWithinAt
+            (fun t =>
+              Erdos128Strip.halfInf (Erdos128Variation.insertionMeasure μ t pi) (Erdos128Variation.insertionKernel W N))
+            (Erdos128Variation.halfPrice μ W N pi g - 2 * Erdos128Strip.halfInf μ W) (Set.Ioi 0) 0
+Erdos128Variation.triangle_free_insertion_right_derivative.{u_1, u_2} {X : Type u_1} {I : Type u_2} [MeasurableSpace X]
+  [MeasurableSpace I] [MeasurableSingletonClass I] [Fintype I] (μ : MeasureTheory.Measure X)
+  [MeasureTheory.IsProbabilityMeasure μ] {W : X × X → ℝ} (hW : Erdos128Variation.Profile W)
+  (hsym : ∀ (x y : X), W (x, y) = W (y, x)) (N : I → Set X) (hN : ∀ (i : I), MeasurableSet (N i))
+  (hOld : ∀ᵐ (x : X) (y : X) (z : X) ∂μ, W (x, y) * W (y, z) * W (z, x) = 0)
+  (hIndependent : ∀ (i : I), ∀ᵐ (x : X) (y : X) ∂μ, x ∈ N i → y ∈ N i → W (x, y) = 0) (pi : I → ℝ)
+  (hpi : ∀ (i : I), 0 ≤ pi i) (hs : ∑ i, pi i = 1) :
+  (∀ t ∈ Set.Icc 0 1,
+      MeasureTheory.IsProbabilityMeasure (Erdos128Variation.insertionMeasure μ t pi) ∧
+        Erdos128Variation.Profile (Erdos128Variation.insertionKernel W N) ∧
+          (∀ (a b : X ⊕ I),
+              Erdos128Variation.insertionKernel W N (a, b) = Erdos128Variation.insertionKernel W N (b, a)) ∧
+            ∀ᵐ (a : X ⊕ I) (b : X ⊕ I) (c : X ⊕ I) ∂Erdos128Variation.insertionMeasure μ t pi,
+              Erdos128Variation.insertionKernel W N (a, b) * Erdos128Variation.insertionKernel W N (b, c) *
+                  Erdos128Variation.insertionKernel W N (c, a) =
+                0) ∧
+    ∃ g,
+      Erdos128Strip.kernelHalf μ g ∧
+        Erdos128Strip.kernelEnergy μ W g = Erdos128Strip.halfInf μ W ∧
+          (∀ (f : X → ℝ),
+              Erdos128Strip.kernelHalf μ f →
+                Erdos128Strip.kernelEnergy μ W f = Erdos128Strip.halfInf μ W →
+                  Erdos128Variation.halfPrice μ W N pi g ≤ Erdos128Variation.halfPrice μ W N pi f) ∧
+            HasDerivWithinAt
+              (fun t =>
+                Erdos128Strip.halfInf (Erdos128Variation.insertionMeasure μ t pi)
+                  (Erdos128Variation.insertionKernel W N))
+              (Erdos128Variation.halfPrice μ W N pi g - 2 * Erdos128Strip.halfInf μ W) (Set.Ioi 0) 0

@@ -1,0 +1,10 @@
+mathlib	https://github.com/leanprover-community/mathlib4.git	065356127b1dc0016f66b7283ce0ce2c4055aa55
+plausible	https://github.com/leanprover-community/plausible	e50948299c4dc4a4c21b1c34b6a6a4fddc19f912
+LeanSearchClient	https://github.com/leanprover-community/LeanSearchClient	95e037bfdc31d3916ac615446847fb01960e2719
+importGraph	https://github.com/leanprover-community/import-graph	10930f8138f0462dbd744a91fc03a16fae0e046f
+proofwidgets	https://github.com/leanprover-community/ProofWidgets4	4c70ac059693669e5756e32a7a94b57ee1e99dc5
+aesop	https://github.com/leanprover-community/aesop	75d936c7af167cc93fac0d31237682fc2204591d
+Qq	https://github.com/leanprover-community/quote4	786b7acdca7eb4e9c76c5d1d5bd810e7e5c56334
+batteries	https://github.com/leanprover-community/batteries	ed9b316aabe389fec1ef43c3326ab48c7e59be42
+Cli	https://github.com/leanprover/lean4-cli	2842b9871b04862f944c032e34052cb9448ccb71
+LeanArchitect	https://github.com/hanwenzhu/LeanArchitect.git	d9013cc08bd2b5483e837368dfa4cc7ead92a5c2

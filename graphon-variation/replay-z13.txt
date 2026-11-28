@@ -1,0 +1,4 @@
+Z13: 26 independent types, 324324 exact corner comparisons, 52 base optimal corners.
+Scaled Bernstein minimum: 0 exact polynomial attainers: 52
+Beta(t) = (12+4t-28t²)/676 on [0,1/1000].
+Derivative 1/169; beta(1/1000) = 3000993/169000000
