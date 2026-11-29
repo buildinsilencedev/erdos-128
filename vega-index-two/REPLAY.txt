@@ -1,0 +1,85 @@
+=== terminal.py ===
+Singly deleted isomorphisms (0, 4, 9, 10, 5, 7, 8, 2, 1, 11, 3, 6) (0, 4, 2, 9, 10, 11, 6, 8, 3, 5, 1, 7)
+[(0, 1, 2)] vertices 12 zeros [] dimension 8
+[(1, 2, 3)] vertices 8 zeros [11] dimension 7
+[(0, 1, 4)] vertices 11 zeros [] dimension 8
+[(0, 3, 4)] vertices 12 zeros [] dimension 8
+[(2, 3, 4)] vertices 8 zeros [11] dimension 7
+[(2, 3, 11)] vertices 8 zeros [11] dimension 7
+[(0, 2, 3, 11)] vertices 9 zeros [] dimension 7
+=== grotzsch.py ===
+Fiber bases: 31 orbits 5 feasibility slacks 1/18 and 0
+Orbit (5, 6, 7, 8, 9, 10) sign cells 357 tested 3691 Bernstein leaves 1974 local leaves 50 remaining 0
+Orbit (0, 5, 6, 7, 8, 9) sign cells 357 tested 6631 Bernstein leaves 3413 local leaves 81 remaining 0
+Orbit (0, 6, 7, 8, 9, 10) sign cells 34 tested 890 Bernstein leaves 462 local leaves 0 remaining 0
+Orbit (0, 5, 7, 8, 9, 10) sign cells 75 tested 587 Bernstein leaves 331 local leaves 0 remaining 0
+Orbit (0, 5, 6, 8, 9, 10) sign cells 31 tested 657 Bernstein leaves 344 local leaves 0 remaining 0
+=== first_face_walls.py ===
+Base hardened vertices 17
+Chart L both 1 vertices 9
+  coefficients 165 equalities 2
+Chart L both -1 vertices 14
+  coefficients 560 equalities 2
+Chart L p1 0 vertices 12
+  coefficients 364 equalities 0
+Chart L p4 0 vertices 12
+  coefficients 364 equalities 0
+Chart R both 1 vertices 11
+  coefficients 286 equalities 2
+Chart R both -1 vertices 13
+  coefficients 455 equalities 1
+Chart R p1 0 vertices 11
+  coefficients 286 equalities 0
+Chart R p4 0 vertices 7
+  coefficients 84 equalities 0
+Chart D both 0 vertices 7
+  coefficients 84 equalities 0
+Chart D p1 0 vertices 5
+  coefficients 35 equalities 0
+Chart D p4 0 vertices 4
+  coefficients 20 equalities 0
+Total coefficients 2703 equalities 7 smallest positive gap 1/129600
+=== first_face.py ===
+add-r vertices 9 pairs 45 maximum 57/80 normalized 19/960
+equal-trims vertices 9 pairs 45 maximum 7/10 normalized 7/360
+paired-negative vertices 6 pairs 21 maximum 7/10 normalized 7/360
+Unreduced add-r chart:
+add-r vertices 11 pairs 66 maximum 57/80 normalized 19/960
+Normalized maximum for the last two sign cases: 19/960
+=== second_face.py ===
+++++ vertices 15 coefficients 120 maximum 5/7 ties 0
+-+++ y>=w vertices 11 coefficients 286 maximum 18/25 ties 3
+-+++ y<=w vertices 14 coefficients 560 maximum 18/25 ties 1
+--++ delta0>=0 vertices 10 coefficients 55 maximum 5/7 ties 0
+--++ delta0<=0 vertices 9 coefficients 45 maximum 23/32 ties 0
+Total coefficients 1066 ties 4 smallest positive gap 1/64800
+=== third_face.py ===
+++++ 0 15 120 18/25 2
+--++ 0 9 45 32/45 0
+-++- 0 12 78 23/32 0
+++-- 1 12 78 5/7 0
+++-- -1 15 120 18/25 5
+-+++ 1 10 55 11/16 0
++++- 1 15 120 5/7 0
+=== third_face_minus.py ===
+Mask masses and signed derivative identity verified on the affine basis and region vertices.
+T>=1+x vertices 17 coefficients 153 maximum 7/10 ties 0
+1<=T<=1+x vertices 21 coefficients 231 maximum 18/25 ties 2
+T<=1,Y>=0 vertices 17 coefficients 153 maximum 18/25 ties 1
+T<=1,Y<=0,D>=0 vertices 44 coefficients 990 maximum 18/25 ties 1
+T<=1,Y<=0,D<=0 vertices 41 coefficients 861 maximum 18/25 ties 1
+Total coefficients 2388 ties 5 smallest positive slack 1/25800
+=== third_face_plus.py ===
+T>=1+x vertices 23 largest coefficient 3/4
+Maximum 11/16 nonsingleton stationary candidates 93 PD supports 447
+1<=T<=1+x vertices 25 largest coefficient 43/56
+Maximum 156/217 nonsingleton stationary candidates 142 PD supports 1398
+66-vertex control: cost 85, cutoff 87.
+T<=1,U>=1 vertices 16 largest coefficient 16/21
+Maximum 156/217 nonsingleton stationary candidates 50 PD supports 123
+T<=1,U<=1 vertices 11 largest coefficient 31/40
+Maximum 18/25 nonsingleton stationary candidates 14 PD supports 103
+Last law tight at the specified anchor.
+=== rounding.py ===
+15 vertices: rounded quota 7, induced edges 3, cutoff 4
+66 vertices: rounded quota 33, induced edges 62, cutoff 87
