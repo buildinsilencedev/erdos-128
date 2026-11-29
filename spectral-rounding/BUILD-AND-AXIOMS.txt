@@ -1,0 +1,158 @@
+Erdos128Spectral.WalkKernel.stationary.{u_1} {X : Type u_1} [MeasurableSpace X] {π : MeasureTheory.Measure X}
+  [MeasureTheory.IsProbabilityMeasure π] (K : Erdos128Spectral.WalkKernel π) (f : X → ℝ)
+  (hf : MeasureTheory.Integrable f π) : ∫ (x : X), K.run f x ∂π = ∫ (x : X), f x ∂π
+'Erdos128Spectral.WalkKernel.stationary' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos128Spectral.WalkKernel.operator_ae.{u_1} {X : Type u_1} [MeasurableSpace X] {π : MeasureTheory.Measure X}
+  [MeasureTheory.IsProbabilityMeasure π] (K : Erdos128Spectral.WalkKernel π) (f : ↥(Erdos128Spectral.WalkKernel.L2 π)) :
+  ↑↑(K.operator f) =ᵐ[π] K.run ↑↑f
+'Erdos128Spectral.WalkKernel.operator_ae' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos128Spectral.WalkKernel.operator_contraction.{u_1} {X : Type u_1} [MeasurableSpace X] {π : MeasureTheory.Measure X}
+  [MeasureTheory.IsProbabilityMeasure π] (K : Erdos128Spectral.WalkKernel π) (f : ↥(Erdos128Spectral.WalkKernel.L2 π)) :
+  ‖K.operator f‖ ≤ ‖f‖
+'Erdos128Spectral.WalkKernel.operator_contraction' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos128Spectral.WalkKernel.operator_selfAdjoint.{u_1} {X : Type u_1} [MeasurableSpace X] {π : MeasureTheory.Measure X}
+  [MeasureTheory.IsProbabilityMeasure π] (K : Erdos128Spectral.WalkKernel π) : IsSelfAdjoint K.operator
+'Erdos128Spectral.WalkKernel.operator_selfAdjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos128Spectral.WalkKernel.operator_one.{u_1} {X : Type u_1} [MeasurableSpace X] {π : MeasureTheory.Measure X}
+  [MeasureTheory.IsProbabilityMeasure π] (K : Erdos128Spectral.WalkKernel π) :
+  K.operator (Erdos128Spectral.WalkKernel.oneVector π) = Erdos128Spectral.WalkKernel.oneVector π
+'Erdos128Spectral.WalkKernel.operator_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos128Spectral.PositiveGraphon.density_eq_ordered.{u_1} {X : Type u_1} [MeasurableSpace X]
+  {μ : MeasureTheory.Measure X} [MeasureTheory.IsProbabilityMeasure μ] (G : Erdos128Spectral.PositiveGraphon μ) :
+  G.density = ∫ (p : X × X), G.weight p ∂μ.prod μ
+'Erdos128Spectral.PositiveGraphon.density_eq_ordered' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos128Spectral.PositiveGraphon.stationary_probability.{u_1} {X : Type u_1} [MeasurableSpace X]
+  {μ : MeasureTheory.Measure X} [MeasureTheory.IsProbabilityMeasure μ] (G : Erdos128Spectral.PositiveGraphon μ) :
+  MeasureTheory.IsProbabilityMeasure G.stationaryMeasure
+'Erdos128Spectral.PositiveGraphon.stationary_probability' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos128Spectral.PositiveGraphon.run_original.{u_1} {X : Type u_1} [MeasurableSpace X] {μ : MeasureTheory.Measure X}
+  [MeasureTheory.IsProbabilityMeasure μ] (G : Erdos128Spectral.PositiveGraphon μ) (f : X → ℝ) (x : X) :
+  G.walk.run f x = (∫ (y : X), G.weight (x, y) * f y ∂μ) / G.d x
+'Erdos128Spectral.PositiveGraphon.run_original' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos128Spectral.PositiveGraphon.edge_integral.{u_1} {X : Type u_1} [MeasurableSpace X] {μ : MeasureTheory.Measure X}
+  [MeasureTheory.IsProbabilityMeasure μ] (G : Erdos128Spectral.PositiveGraphon μ) (f : X × X → ℝ) :
+  ∫ (p : X × X), G.normalized p * f p ∂G.stationaryMeasure.prod G.stationaryMeasure =
+    (∫ (p : X × X), G.weight p * f p ∂μ.prod μ) / G.density
+'Erdos128Spectral.PositiveGraphon.edge_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos128Spectral.HilbertKernel.norm_ofKernel_le.{u_1} {X : Type u_1} [MeasurableSpace X] (π : MeasureTheory.Measure X)
+  [MeasureTheory.IsProbabilityMeasure π] (k : ↥(Erdos128Spectral.HilbertKernel.L2 (π.prod π))) :
+  ‖Erdos128Spectral.HilbertKernel.ofKernel π k‖ ≤ ‖k‖
+'Erdos128Spectral.HilbertKernel.norm_ofKernel_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos128Spectral.HilbertKernel.compact_ofKernel.{u_1} {X : Type u_1} [MeasurableSpace X] (π : MeasureTheory.Measure X)
+  [MeasureTheory.IsProbabilityMeasure π] (k : ↥(Erdos128Spectral.HilbertKernel.L2 (π.prod π))) :
+  IsCompactOperator ⇑(Erdos128Spectral.HilbertKernel.ofKernel π k)
+'Erdos128Spectral.HilbertKernel.compact_ofKernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos128Spectral.HilbertKernel.compact_walk.{u_1} {X : Type u_1} [MeasurableSpace X] (π : MeasureTheory.Measure X)
+  [MeasureTheory.IsProbabilityMeasure π] (K : Erdos128Spectral.WalkKernel π) : IsCompactOperator ⇑K.operator
+'Erdos128Spectral.HilbertKernel.compact_walk' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos128Spectral.bottom_spectral.{u_1} {H : Type u_1} [NormedAddCommGroup H] [InnerProductSpace ℝ H] [CompleteSpace H]
+  (P : H →L[ℝ] H) (hP : IsSelfAdjoint P) (hc : ∀ (f : H), ‖P f‖ ≤ ‖f‖) {e : H} (he : e ≠ 0) (hPe : P e = e) :
+  IsLeast (spectrum ℝ P) (Erdos128Spectral.bottom P) ∧
+    -1 ≤ Erdos128Spectral.bottom P ∧ ∀ (f : H), Erdos128Spectral.bottom P * ‖f‖ ^ 2 ≤ inner ℝ f (P f)
+'Erdos128Spectral.bottom_spectral' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos128Spectral.bottom_attained.{u_1} {H : Type u_1} [NormedAddCommGroup H] [InnerProductSpace ℝ H] [CompleteSpace H]
+  (P : H →L[ℝ] H) (hP : IsSelfAdjoint P) (hc : ∀ (f : H), ‖P f‖ ≤ ‖f‖) {e : H} (he : e ≠ 0) (hPe : P e = e)
+  (hcompact : IsCompactOperator ⇑P) (hb : Erdos128Spectral.bottom P < 0) :
+  ∃ f, ‖f‖ = 1 ∧ P f = Erdos128Spectral.bottom P • f
+'Erdos128Spectral.bottom_attained' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos128Spectral.centered_bound.{u_1} {H : Type u_1} [NormedAddCommGroup H] [InnerProductSpace ℝ H] (P : H →L[ℝ] H)
+  (hc : ∀ (f : H), ‖P f‖ ≤ ‖f‖) (e v : H) (hv : inner ℝ e v = 0) :
+  inner ℝ v (P v) ≤ (1 - Erdos128Spectral.clippedGap P e) * inner ℝ v v
+'Erdos128Spectral.centered_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos128Spectral.WalkKernel.absolute_dirichlet_le.{u_1} {X : Type u_1} [MeasurableSpace X] {π : MeasureTheory.Measure X}
+  [MeasureTheory.IsProbabilityMeasure π] (K : Erdos128Spectral.WalkKernel π) (f : ↥(Erdos128Spectral.WalkKernel.L2 π)) :
+  ‖Erdos128Spectral.WalkKernel.absolute f‖ ^ 2 -
+      inner ℝ (Erdos128Spectral.WalkKernel.absolute f) (K.operator (Erdos128Spectral.WalkKernel.absolute f)) ≤
+    ‖f‖ ^ 2 + inner ℝ f (K.operator f)
+'Erdos128Spectral.WalkKernel.absolute_dirichlet_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos128Spectral.WalkKernel.sign_forms.{u_1} {X : Type u_1} [MeasurableSpace X] {π : MeasureTheory.Measure X}
+  [MeasureTheory.IsProbabilityMeasure π] (K : Erdos128Spectral.WalkKernel π) (A : Set X) (hA : MeasurableSet A) :
+  2 * K.sameFlow A hA =
+      1 +
+        inner ℝ (Erdos128Spectral.WalkKernel.signVector A hA)
+          (K.operator (Erdos128Spectral.WalkKernel.signVector A hA)) ∧
+    K.sameFlow A hA ≤ 1 ∧
+      |inner ℝ (Erdos128Spectral.WalkKernel.oneVector π) (Erdos128Spectral.WalkKernel.signVector A hA)| ≤
+          K.sameFlow A hA ∧
+        2 * K.sideFlow A hA =
+          K.sameFlow A hA +
+            inner ℝ (Erdos128Spectral.WalkKernel.oneVector π) (Erdos128Spectral.WalkKernel.signVector A hA)
+'Erdos128Spectral.WalkKernel.sign_forms' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos128Spectral.WalkKernel.rounded_sameFlow.{u_1} {X : Type u_1} [MeasurableSpace X] {π : MeasureTheory.Measure X}
+  [MeasureTheory.IsProbabilityMeasure π] (K : Erdos128Spectral.WalkKernel π) (A : Set X) (hA : MeasurableSet A)
+  (f : ↥(Erdos128Spectral.WalkKernel.L2 π)) (σ : ℝ) (hσ : σ ^ 2 = 1)
+  (halign : ∀ (x : X), (↑↑f x * if x ∈ A then 1 else -1) = σ * |↑↑f x|) (t : ℝ) (ht₀ : 0 ≤ t) (ht₁ : t ≤ 1 / 4)
+  (hγ : 0 < Erdos128Spectral.clippedGap K.operator (Erdos128Spectral.WalkKernel.oneVector π)) (hf : ‖f‖ = 1)
+  (hPf :
+    K.operator f = (Erdos128Spectral.clippedGap K.operator (Erdos128Spectral.WalkKernel.oneVector π) * t - 1) • f) :
+  K.sameFlow A hA ≤ t
+'Erdos128Spectral.WalkKernel.rounded_sameFlow' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos128Spectral.PositiveGraphon.bottom_eigenvector.{u_1} {X : Type u_1} [MeasurableSpace X]
+  {μ : MeasureTheory.Measure X} [MeasureTheory.IsProbabilityMeasure μ] (G : Erdos128Spectral.PositiveGraphon μ)
+  (hγ : 0 < G.gamma) (ht : G.parameter ≤ 1 / 4) :
+  0 ≤ G.parameter ∧ ∃ f, ‖f‖ = 1 ∧ G.walk.operator f = (G.gamma * G.parameter - 1) • f
+'Erdos128Spectral.PositiveGraphon.bottom_eigenvector' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos128Spectral.PositiveGraphon.spectral_half_witness.{u_1} {X : Type u_1} [MeasurableSpace X]
+  {μ : MeasureTheory.Measure X} [MeasureTheory.IsProbabilityMeasure μ] (G : Erdos128Spectral.PositiveGraphon μ)
+  (hγ : 0 < G.gamma) (ht : G.parameter ≤ 1 / 4) :
+  ∃ g, Erdos128Strip.kernelHalf μ g ∧ Erdos128Strip.kernelEnergy μ G.weight g ≤ G.roundingBound
+'Erdos128Spectral.PositiveGraphon.spectral_half_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos128Spectral.PositiveGraphon.spectral_half.{u_1} {X : Type u_1} [MeasurableSpace X] {μ : MeasureTheory.Measure X}
+  [MeasureTheory.IsProbabilityMeasure μ] (G : Erdos128Spectral.PositiveGraphon μ) (hγ : 0 < G.gamma)
+  (ht : G.parameter ≤ 1 / 4) :
+  Erdos128Strip.halfInf μ G.weight ≤ G.density * G.parameter / (2 * (1 + max 0 (G.parameter - 2 * G.variation)) ^ 2)
+'Erdos128Spectral.PositiveGraphon.spectral_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos128Spectral.exists_positive_representative.{u_1} {X : Type u_1} [MeasurableSpace X] {μ : MeasureTheory.Measure X}
+  [MeasureTheory.IsProbabilityMeasure μ] {W : X × X → ℝ} (hW : Measurable W)
+  (hr : ∀ᵐ (p : X × X) ∂μ.prod μ, W p ∈ Set.Icc 0 1) (hs : ∀ᵐ (p : X × X) ∂μ.prod μ, W p = W p.swap) {a : ℝ}
+  (ha : 0 < a) (hf : ∀ᵐ (x : X) ∂μ, a ≤ Erdos128Spectral.degree μ W x) : ∃ G, G.weight =ᵐ[μ.prod μ] W
+'Erdos128Spectral.exists_positive_representative' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos128Spectral.positiveRepresentative_ae.{u_1} {X : Type u_1} [MeasurableSpace X] {μ : MeasureTheory.Measure X}
+  [MeasureTheory.IsProbabilityMeasure μ] {W : X × X → ℝ} (hW : Measurable W)
+  (hr : ∀ᵐ (p : X × X) ∂μ.prod μ, W p ∈ Set.Icc 0 1) (hs : ∀ᵐ (p : X × X) ∂μ.prod μ, W p = W p.swap) {a : ℝ}
+  (ha : 0 < a) (hf : ∀ᵐ (x : X) ∂μ, a ≤ Erdos128Spectral.degree μ W x) :
+  (Erdos128Spectral.positiveRepresentative hW hr hs ha hf).weight =ᵐ[μ.prod μ] W
+'Erdos128Spectral.positiveRepresentative_ae' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos128Spectral.spectral_half_ae.{u_1} {X : Type u_1} [MeasurableSpace X] {μ : MeasureTheory.Measure X}
+  [MeasureTheory.IsProbabilityMeasure μ] {W : X × X → ℝ} (hW : Measurable W)
+  (hr : ∀ᵐ (p : X × X) ∂μ.prod μ, W p ∈ Set.Icc 0 1) (hs : ∀ᵐ (p : X × X) ∂μ.prod μ, W p = W p.swap) {a : ℝ}
+  (ha : 0 < a) (hf : ∀ᵐ (x : X) ∂μ, a ≤ Erdos128Spectral.degree μ W x)
+  (hγ : 0 < (Erdos128Spectral.positiveRepresentative hW hr hs ha hf).gamma)
+  (ht : (Erdos128Spectral.positiveRepresentative hW hr hs ha hf).parameter ≤ 1 / 4) :
+  Erdos128Strip.halfInf μ W ≤ (Erdos128Spectral.positiveRepresentative hW hr hs ha hf).roundingBound
+'Erdos128Spectral.spectral_half_ae' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos128Spectral.finite_spectral_halfInf {n : ℕ} [NeZero n] (F : SimpleGraph (Fin n)) [DecidableRel F.Adj]
+  (hneighbors : ∀ (i : Fin n), ∃ j, F.Adj i j) (hγ : 0 < (Erdos128Spectral.finitePositiveGraphon F hneighbors).gamma)
+  (ht : (Erdos128Spectral.finitePositiveGraphon F hneighbors).parameter ≤ 1 / 4) :
+  Erdos128Audit.uniformHalfInf F ≤ (Erdos128Spectral.finitePositiveGraphon F hneighbors).roundingBound
+'Erdos128Spectral.finite_spectral_halfInf' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos128Spectral.finite_spectral_floorHalf {n : ℕ} [NeZero n] (F : SimpleGraph (Fin n)) [DecidableRel F.Adj]
+  (hneighbors : ∀ (i : Fin n), ∃ j, F.Adj i j) (hγ : 0 < (Erdos128Spectral.finitePositiveGraphon F hneighbors).gamma)
+  (ht : (Erdos128Spectral.finitePositiveGraphon F hneighbors).parameter ≤ 1 / 4) :
+  ∃ S,
+    S.ncard = n / 2 ∧
+      ↑(SimpleGraph.induce S F).edgeSet.ncard ≤
+        (2 * ↑(n / 2)) ^ 2 * (Erdos128Spectral.finitePositiveGraphon F hneighbors).roundingBound
+'Erdos128Spectral.finite_spectral_floorHalf' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos128Spectral.finite_spectral_sparseFloorHalf {n : ℕ} [NeZero n] (F : SimpleGraph (Fin n)) [DecidableRel F.Adj]
+  (hneighbors : ∀ (i : Fin n), ∃ j, F.Adj i j) (hγ : 0 < (Erdos128Spectral.finitePositiveGraphon F hneighbors).gamma)
+  (ht : (Erdos128Spectral.finitePositiveGraphon F hneighbors).parameter ≤ 1 / 4)
+  (hbudget :
+    (2 * ↑(n / 2)) ^ 2 * (Erdos128Spectral.finitePositiveGraphon F hneighbors).roundingBound < ↑(n ^ 2 / 50 + 1)) :
+  Erdos128Release.SparseFloorHalf F
+'Erdos128Spectral.finite_spectral_sparseFloorHalf' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos128Spectral.walk_data_congr.{u_1} {X : Type u_1} [MeasurableSpace X] {μ : MeasureTheory.Measure X}
+  [MeasureTheory.IsProbabilityMeasure μ] {W : X × X → ℝ} (G : Erdos128Spectral.PositiveGraphon μ)
+  (h : G.weight =ᵐ[μ.prod μ] W) :
+  G.density = ∫ (x : X), Erdos128Spectral.degree μ W x ∂μ ∧
+    (G.stationaryMeasure =
+        μ.withDensity fun x =>
+          ENNReal.ofReal (Erdos128Spectral.degree μ W x / ∫ (z : X), Erdos128Spectral.degree μ W z ∂μ)) ∧
+      G.normalized =ᵐ[G.stationaryMeasure.prod G.stationaryMeasure] fun p =>
+        (∫ (z : X), Erdos128Spectral.degree μ W z ∂μ) * W p /
+          (Erdos128Spectral.degree μ W p.1 * Erdos128Spectral.degree μ W p.2)
+'Erdos128Spectral.walk_data_congr' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos128Spectral.rescaled_half_bound_squared {ρ t v b m q : ℝ} (hρ : 0 ≤ ρ) (ht₀ : 0 ≤ t) (ht₁ : t ≤ 1 / 4) (hb : 0 ≤ b)
+  (hq : q ≤ t) (hmq : m ≤ q) (htv : m ≤ b + 2 * v) :
+  ρ * (q + m) / (4 * (1 + b) ^ 2) ≤ ρ * t / (2 * (1 + max 0 (t - 2 * v)) ^ 2)
+'Erdos128Spectral.rescaled_half_bound_squared' depends on axioms: [propext, Classical.choice, Quot.sound]

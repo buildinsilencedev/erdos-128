@@ -1,0 +1,6 @@
+Variation polynomial: 144 simple terms, coefficient L1=256, max edges=10, counting-lemma coefficient=2048.
+Independent 16-class A: rho=2599/5120, gamma=1, t=458/9269, TV=99/2260, beta=1/256, bound=25877/2063360
+Independent 16-class B: rho=17/32, gamma=1, t=1/9, TV=1/34, beta=0, bound=44217/1658944
+Balanced C5: rho=2/5, V=0, beta=1/50
+Balanced Petersen: rho=3/10, V=0, beta=1/50
+Independently biased Clebsch: rho=25/81, V=40/531441, beta=1/108

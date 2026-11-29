@@ -1,6 +1,6 @@
-# Erdős #128 — Four Lean-verified results
+# Erdős #128 — Five Lean-verified results
 
-This repository collects four end-to-end Lean 4 results related to the [Erdős sparse-half conjecture (#128)](https://www.erdosproblems.com/128). Two prove the exact bound in specified regimes; the other two are structural and variational results. **The full conjecture remains open.**
+This repository collects five end-to-end Lean 4 results related to the [Erdős sparse-half conjecture (#128)](https://www.erdosproblems.com/128). Two prove the exact bound in specified regimes; the other three are structural, variational, and spectral results. **The full conjecture remains open.**
 
 The conjecture asks whether every finite triangle-free simple graph on `n` vertices has a set of exactly `⌊n/2⌋` vertices inducing at most `⌊n²/50⌋` unordered edges.
 
@@ -10,6 +10,7 @@ The conjecture asks whether every finite triangle-free simple graph on `n` verti
 | **2. Positive-width independence strip** | There exists one fixed `η > 0` such that the exact bound holds whenever `α(G)/n ≥ 2/5 − η`. The proof does not give a numerical width. | [Project](independence-strip/README.md) · [Theorem](independence-strip/StripFiniteStability.lean) · [Build and axiom audit](independence-strip/BUILD-AND-AXIOMS.txt) |
 | **3. Weighted-ascent lemma** | Under the stated primal bound, a small reweighting along any optimal dual direction strictly raises the minimum fractional-half cost. Lean also proves minimax with dual attainment and a single covering half at a positive interior local maximum. This is a structural result, not another density range. | [Written proof](weighted-ascent/README.md) · [Lean project](weighted-ascent/lean/README.md) · [Build and axiom audit](weighted-ascent/lean/BUILD-AND-AXIOMS.txt) |
 | **4. Graphon first-variation theorem** | Computes the right derivative of the true minimum fractional-half cost when new vertex types are inserted along independent neighborhoods. The inner price maximum and outer minimum are attained, including with tied or changing cheapest halves. | [Lean project](graphon-variation/README.md) · [Theorem](graphon-variation/Derivative.lean) · [Axiom audit](graphon-variation/axioms.txt) |
+| **5. Spectral sparse-half bound** | A bound from the actual stationary graphon walk when the positive-side gap is positive and the spectral ratio is at most 1/4. Lean checks the graphon witness and the exact finite floor-half transfer under its stated hypotheses. | [Lean project](spectral-rounding/README.md) · [Graphon theorem](spectral-rounding/SpectralRounding.lean) · [Finite theorem](spectral-rounding/FiniteSpectral.lean) · [Axiom audit](spectral-rounding/BUILD-AND-AXIOMS.txt) |
 
 The first two results use exact floors for both vertex-set size and edge count and cover even and odd orders. The audited Lean statements use only `propext`, `Classical.choice`, and `Quot.sound`.
 
@@ -23,7 +24,8 @@ Run each command from a checkout of this repository:
 bash verify.sh                                # 1. Low-density theorem
 (cd independence-strip && bash verify.sh)    # 2. Independence strip
 (cd weighted-ascent/lean && bash verify.sh)   # 3. Weighted ascent
-(cd graphon-variation && bash verify.sh)      # 4. Graphon first variation
+(cd graphon-variation && bash verify.sh "$(mktemp -d)") # 4. Graphon first variation
+(cd spectral-rounding && bash verify.sh)     # 5. Spectral sparse-half bound
 ~~~
 
 For the original density checkpoint, see the [release notes at the original commit](https://github.com/buildinsilencedev/erdos-128/blob/43c2a83dd769287e88c9b2cdc0efdb26d2ad9e32/README.md) and its [dependency notices](NOTICES.md). The density theorem uses the compiled pinned R2 hereditary proof, not an assumed hereditary bound.
