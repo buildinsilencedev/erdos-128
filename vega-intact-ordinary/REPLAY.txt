@@ -1,0 +1,13 @@
+=== index_two.py ===
+Graph: 28 edges, triangle-free, det(3A-J)=-531441
+27 378 74 1644 58 3551/177552 gap 1/4438800
+=== asymmetric_control.py ===
+Control: 2858 degree 953 R/G/U 242 241 234 cutoff 163363
+Exterior top-ups 167690 168576 red–green density 17255/58322 actual witness 128504 blue covariance 276
+Exact polynomial checks: exterior bound and small-s endpoints.
+=== higher_indices.py ===
+d 0 n 3696 min degree 1233 budget 273208 exterior 234884 246836 lambda 260/653 covariance 1 four-direction mean 7141862555/25467
+d 300 n 5496 min degree 1833 budget 604120 exterior 623384 635336 lambda 260/653 covariance 1 four-direction mean 11359197755/25467
+Coefficient equalization algebra and scalar endpoints verified; normalized margin 7779/1750000
+Parity control: 3696 vertices, quota 1848 cost 234884 cutoff 273208
+Parity control: 3697 vertices, quota 1848 cost 234499 cutoff 273356

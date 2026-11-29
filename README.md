@@ -14,9 +14,11 @@ The conjecture asks whether every finite triangle-free simple graph on `n` verti
 
 The first two results use exact floors for both vertex-set size and edge count and cover even and odd orders. The audited Lean statements use only `propext`, `Classical.choice`, and `Quot.sound`.
 
-## Paper proof with exact rational replay
+## Paper proofs with exact rational replay
 
 The [two singly deleted ordinary index-two Vega templates](vega-index-two/README.md) satisfy the exact sparse-half bound under the stated template degree inequalities. This paper proof and deterministic rational replay are separate from the five Lean-verified results above. To reproduce the certificate, run `(cd vega-index-two && python3 -B verify.py)`.
+
+The [intact ordinary Vega family](vega-intact-ordinary/README.md) satisfies the same exact sparse-half bound for every index i ≥ 2 if each weighted degree is at least one-third of the total mass. This is an independent paper proof with exact replay, not a Lean formalization or a priority claim. Run `(cd vega-intact-ordinary && python3 -B verify.py)`.
 
 ## Reproduce
 
