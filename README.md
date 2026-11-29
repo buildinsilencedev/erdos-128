@@ -36,6 +36,10 @@ bash verify.sh                                # 1. Low-density theorem
 
 For the original density checkpoint, see the [release notes at the original commit](https://github.com/buildinsilencedev/erdos-128/blob/43c2a83dd769287e88c9b2cdc0efdb26d2ad9e32/README.md) and its [dependency notices](NOTICES.md). The density theorem uses the compiled pinned R2 hereditary proof, not an assumed hereditary bound.
 
+## Related conjecture: three-color deletion
+
+A [separate repository](https://github.com/buildinsilencedev/triangle-free-three-color) documents a Higman–Sims counterexample to Conjecture 2.1 of Balogh, Clemen and Lidický as stated in [arXiv v1](https://arxiv.org/html/2203.15764#S2.SS1). This is a written proof with exact replay, not a Lean result or a solution to Erdős #128. No priority claim is made.
+
 ## Provenance
 
 Louis Rodriguez / Build in Silence designed and directed the multi-agent research workflow. GPT-6.2 Astra at Max reasoning developed mathematical arguments and guided research strategy. Codex formalized the proofs in Lean and ran the deterministic replays. The pinned Lean builds and transitive axiom audits are the formal verification. This repository does not claim human peer review, priority, or a solution to the full conjecture.
