@@ -1,4 +1,8 @@
-# Erdős #128 — Five Lean-verified results
+# Erdős #128 | Lean-verified research
+
+**Project tally: seven end-to-end Lean 4 results across two problems.** Six concern Erdős #128: five are hosted below and one is not included in this public release. The seventh is a refutation of the separate Balogh–Clemen–Lidický three-color deletion conjecture; its [public repository](https://github.com/buildinsilencedev/triangle-free-three-color) has the written proof and exact replay, while its Lean formalization is not posted there.
+
+[Start with the independence-strip reader’s guide](READERS-GUIDE.md).
 
 This repository collects five end-to-end Lean 4 results related to the [Erdős sparse-half conjecture (#128)](https://www.erdosproblems.com/128). Two prove the exact bound in specified regimes; the other three are structural, variational, and spectral results. **The full conjecture remains open.**
 
