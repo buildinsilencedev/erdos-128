@@ -1,0 +1,440 @@
+ℹ [1016/1134] Replayed B.Flow
+info: B/Flow.lean:168:0: 'Astra.transport' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: B/Flow.lean:169:0: @transport : ∀ {V : Type u_2} [inst : Fintype V] [inst_1 : DecidableEq V] (r c : V → ℝ) (L U : V → V → ℝ),
+  ∑ i, r i = ∑ i, c i →
+    (∀ (i j : V), L i j ≤ U i j) →
+      (∀ (X Y : Finset V), ∑ i ∈ X, r i + ∑ j ∈ Y, c j - ∑ i, r i ≤ rect U X Y - rect L Xᶜ Yᶜ) →
+        ∃ P, (∀ (i j : V), L i j ≤ P i j ∧ P i j ≤ U i j) ∧ (∀ (i : V), ∑ j, P i j = r i) ∧ ∀ (j : V), ∑ i, P i j = c j
+ℹ [1018/1134] Replayed A.Reserve
+info: A/Reserve.lean:156:0: 'AstraA.existsMaxI' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: A/Reserve.lean:157:0: 'AstraA.quota4' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: A/Reserve.lean:158:0: 'AstraA.mantel' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: A/Reserve.lean:159:0: 'AstraA.quota' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: A/Reserve.lean:160:0: 'AstraA.large' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: A/Reserve.lean:161:0: 'AstraA.razborov' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: A/Reserve.lean:162:0: 'AstraA.bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: A/Reserve.lean:163:0: 'AstraA.expansion' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: A/Reserve.lean:164:0: 'AstraA.symmetricReserve' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [1020/1134] Replayed B.Common
+info: B/Common.lean:86:0: def Astra.budget.{u_1} : {V : Type u_1} → [Fintype V] → [DecidableEq V] → ℝ → (V → ℝ) → Finset V → Finset V → ℝ :=
+fun {V} [Fintype V] [DecidableEq V] θ w X Y =>
+  -(mass w (X ∪ Y)ᶜ - mass w (X ∩ Y)) / 2 +
+    θ *
+        min (mass w (X \ Y) + mass w (Y \ X))
+          (2 * min (mass w (X \ Y)) (mass w (Y \ X)) + mass w (X ∩ Y) + mass w (X ∪ Y)ᶜ) /
+      8
+info: B/Common.lean:87:0: def Astra.cuts.{u_1} : {V : Type u_1} → [Fintype V] → [DecidableEq V] → ℝ → (V → ℝ) → (V → V → ℝ) → Prop :=
+fun {V} [Fintype V] [DecidableEq V] θ w M =>
+  ∀ (X Y : Finset V), budget θ w X Y + (1 - θ) * rect M Xᶜ Yᶜ / 8 ≤ 50 * rect M X Y
+info: B/Common.lean:88:0: @profileTransport : ∀ {V : Type u_2} [inst : Fintype V] [inst_1 : DecidableEq V] (θ : ℝ) (w f : V → ℝ) (M : V → V → ℝ),
+  0 ≤ θ →
+    ∑ i, w i = 1 →
+      ∑ i, f i = 1 / 2 →
+        (∀ (i : V), |f i - w i / 2| ≤ θ * w i / 8) →
+          (∀ (i j : V), 0 ≤ M i j) →
+            cuts θ w M →
+              ∃ P,
+                (∀ (i j : V), (1 - θ) * M i j / 8 ≤ P i j ∧ P i j ≤ 50 * M i j) ∧
+                  (∀ (i : V), ∑ j, P i j = f i) ∧ ∀ (j : V), ∑ i, P i j = w j - f j
+info: B/Common.lean:89:0: 'Astra.profileTransport' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [1039/1134] Replayed B.Scalar
+info: B/Scalar.lean:200:0: inductive Astra.Price : ℝ → ℝ → ℝ → ℝ → Prop
+number of parameters: 2
+constructors:
+Astra.Price.half : ∀ {m a : ℝ}, Price m a 0 (m ^ 2 / 50)
+Astra.Price.full : ∀ {m a : ℝ}, Price m a (m / 2) (m ^ 2 / 4)
+Astra.Price.deg : ∀ {m a : ℝ} (v : ℝ), 0 ≤ v → v ≤ m / 2 → Price m a v ((m - 2 * v) ^ 2 / 50 + a * v)
+Astra.Price.mantel : ∀ {m a : ℝ} (v : ℝ), 0 ≤ v → v ≤ m / 2 → Price m a v ((m - 2 * v) ^ 2 / 50 + m * v / 2)
+Astra.Price.large : ∀ {m a : ℝ} (v : ℝ), m / 10 ≤ v → v ≤ m / 2 → Price m a v (m * v / 2)
+Astra.Price.thin : ∀ {m a : ℝ} (v : ℝ), 0 ≤ v → v ≤ m / 10 → Price m a v (5 * (m + 2 * v) ^ 2 / 144)
+info: B/Scalar.lean:201:0: @fiveCases : ∀ {x y p q T D e a b : ℝ},
+  0 ≤ x →
+    x ≤ y →
+      0 ≤ p →
+        0 < q →
+          T = x + y + 2 * q + 2 * p →
+            4 * D ≤ x + p - 3 * q →
+              0 ≤ D →
+                8 * D ≤ x + y - 8 * q →
+                  0 ≤ e →
+                    T ^ 2 < 50 * e ∨ 3 * T * (b + p - 2 * T / 5) ≤ 20 * e →
+                      (∀ (v w E F : ℝ), v + w = q → Price x a v E → Price y b w F → T ^ 2 < 50 * (E + F + e)) →
+                        T * D < 50 * e
+info: B/Scalar.lean:202:0: 'Astra.fiveCases' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: B/Scalar.lean:203:0: @scalarCut : ∀ {x y p c e ec a b θ : ℝ},
+  0 ≤ x →
+    x ≤ y →
+      0 ≤ p →
+        0 ≤ c →
+          x + y + p + c = 1 →
+            0 ≤ e →
+              ec ≤ 2 * (x + c) / 5 →
+                (y < 1 → 1 < x ^ 2 + y ^ 2 + 20 * max 0 ((c - p) / 2) + 50 * e) →
+                  1 < 50 * e ∨ 3 * (b + p - 2 / 5) ≤ 20 * e →
+                    (y < 1 →
+                        ∀ (v w E F : ℝ), v + w = (c - p) / 2 → Price x a v E → Price y b w F → 1 < 50 * (E + F + e)) →
+                      0 ≤ θ →
+                        θ ≤ 1 →
+                          -(c - p) / 2 + θ * min (x + y) (2 * x + p + c) / 8 + (1 - θ) * ec / 8 ≤ 50 * e ∧
+                            (0 < -(c - p) / 2 + min (x + y) (2 * x + p + c) / 8 ∨
+                                p < c ∧ 0 ≤ -(c - p) / 2 + min (x + y) (2 * x + p + c) / 8 →
+                              -(c - p) / 2 + min (x + y) (2 * x + p + c) / 8 < 50 * e)
+info: B/Scalar.lean:204:0: 'Astra.scalarCut' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [1040/1134] Replayed B.Restore
+info: B/Restore.lean:153:0: @restore : ∀ {V : Type u_2} [inst : Fintype V] [inst_1 : DecidableEq V] {M : V → V → ℝ},
+  (∀ (i j : V), 0 ≤ M i j) →
+    (∀ (i j : V), M i j = M j i) →
+      ∀ (X Y : Finset V) {s : V → ℝ}, box univ s → cost M s ≤ cost (deleted M X Y) s + rect M X Y
+info: B/Restore.lean:154:0: 'Astra.restore' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: B/Restore.lean:155:0: @combine : ∀ {V : Type u_2} [inst : Fintype V] [inst_1 : DecidableEq V] {w : V → ℝ} {M : V → V → ℝ},
+  (∀ (i j : V), 0 ≤ M i j) →
+    (∀ (i j : V), M i j = M j i) →
+      (∀ (i : V), ∑ j, M i j ≤ 2 * w i / 5) →
+        noHalf w M →
+          ∀ {X Y : Finset V} {u v : V → ℝ},
+            box (X \ Y) u →
+              box (Y \ X) v →
+                ∀ {p c : ℝ},
+                  0 ≤ p →
+                    p ≤ mass w (X ∩ Y) →
+                      0 ≤ c →
+                        c ≤ mass w (X ∪ Y)ᶜ →
+                          wt w u + wt w v + p + c = 1 / 2 → 1 / 50 < cost M u + cost M v + rect M X Y + 2 * c / 5
+info: B/Restore.lean:156:0: 'Astra.combine' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [1041/1134] Replayed B.Graph
+info: B/Graph.lean:191:0: def Astra.edge.{u_1} : {V : Type u_1} → Graph V → (V → ℝ) → V → V → ℝ :=
+fun {V} G w i j => if G.adj i j then w i * w j else 0
+info: B/Graph.lean:192:0: def Astra.del.{u_1} : {V : Type u_1} → [DecidableEq V] → Graph V → Finset V → Finset V → Graph V :=
+fun {V} [DecidableEq V] G X Y =>
+  { adj := fun i j => G.adj i j ∧ ¬(i ∈ X ∧ j ∈ Y ∨ i ∈ Y ∧ j ∈ X), symm := ⋯, free := ⋯ }
+info: B/Graph.lean:193:0: 'Astra.priceWitness' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: B/Graph.lean:194:0: 'Astra.deletion_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [1060/1134] Replayed B.Rectangle
+info: B/Rectangle.lean:110:0: structure AstraA.Graph.{u_2} (V : Type u_2) : Type u_2
+number of parameters: 1
+fields:
+  AstraA.Graph.adj : V → V → Prop
+  AstraA.Graph.symm : ∀ {i j : V}, self.adj i j → self.adj j i
+  AstraA.Graph.free : ∀ {i j k : V}, self.adj i j → self.adj i k → self.adj j k → False
+constructor:
+  AstraA.Graph.mk.{u_2} {V : Type u_2} (adj : V → V → Prop) (symm : ∀ {i j : V}, adj i j → adj j i)
+    (free : ∀ {i j k : V}, adj i j → adj i k → adj j k → False) : Graph V
+info: B/Rectangle.lean:111:0: def AstraA.M.{u_1} : {V : Type u_1} → [Fintype V] → (V → ℝ) → ℝ :=
+fun {V} [Fintype V] x => ∑ i, x i
+info: B/Rectangle.lean:112:0: def AstraA.Has.{u_1} : {V : Type u_1} → [Fintype V] → Graph V → (V → ℝ) → ℝ → ℝ → Prop :=
+fun {V} [Fintype V] G w h b => ∃ x, 0 ≤ x ∧ x ≤ w ∧ M x = h ∧ Q G x ≤ b
+info: B/Rectangle.lean:113:0: def AstraA.Hered.{u_1} : {V : Type u_1} → [Fintype V] → Graph V → (V → ℝ) → Prop :=
+fun {V} [Fintype V] G w => ∀ (x : V → ℝ), 0 ≤ x → x ≤ w → (∃ i, x i = 0 ∧ 0 < w i) → Has G x (M x / 2) (M x ^ 2 / 50)
+info: B/Rectangle.lean:114:0: def AstraA.Fail.{u_1} : {V : Type u_1} → [Fintype V] → Graph V → (V → ℝ) → Prop :=
+fun {V} [Fintype V] G w => ¬Has G w (1 / 2) (1 / 50)
+info: B/Rectangle.lean:115:0: def AstraA.Q.{u_1} : {V : Type u_1} → [Fintype V] → Graph V → (V → ℝ) → ℝ :=
+fun {V} [Fintype V] G x => E G x x / 2
+info: B/Rectangle.lean:116:0: def AstraA.E.{u_1} : {V : Type u_1} → [Fintype V] → Graph V → (V → ℝ) → (V → ℝ) → ℝ :=
+fun {V} [Fintype V] G x y => ∑ i, x i * D G y i
+info: B/Rectangle.lean:117:0: def AstraA.D.{u_1} : {V : Type u_1} → [Fintype V] → Graph V → (V → ℝ) → V → ℝ :=
+fun {V} [Fintype V] G x i => M (cut (G.adj i) x)
+info: B/Rectangle.lean:118:0: def AstraA.cut.{u_1} : {V : Type u_1} → (V → Prop) → (V → ℝ) → V → ℝ :=
+fun {V} p x i => if p i then x i else 0
+info: B/Rectangle.lean:119:0: def Astra.rect.{u_1} : {V : Type u_1} → (V → V → ℝ) → Finset V → Finset V → ℝ :=
+fun {V} U X Y => ∑ i ∈ X, ∑ j ∈ Y, U i j
+info: B/Rectangle.lean:120:0: def Astra.edge.{u_1} : {V : Type u_1} → Graph V → (V → ℝ) → V → V → ℝ :=
+fun {V} G w i j => if G.adj i j then w i * w j else 0
+info: B/Rectangle.lean:121:0: def Astra.mass.{u_1} : {V : Type u_1} → (V → ℝ) → Finset V → ℝ :=
+fun {V} w X => ∑ i ∈ X, w i
+info: B/Rectangle.lean:122:0: def Astra.budget.{u_1} : {V : Type u_1} → [Fintype V] → [DecidableEq V] → ℝ → (V → ℝ) → Finset V → Finset V → ℝ :=
+fun {V} [Fintype V] [DecidableEq V] θ w X Y =>
+  -(mass w (X ∪ Y)ᶜ - mass w (X ∩ Y)) / 2 +
+    θ *
+        min (mass w (X \ Y) + mass w (Y \ X))
+          (2 * min (mass w (X \ Y)) (mass w (Y \ X)) + mass w (X ∩ Y) + mass w (X ∪ Y)ᶜ) /
+      8
+info: B/Rectangle.lean:123:0: @rectangle : ∀ {V : Type u_2} [inst : Fintype V] [inst_1 : DecidableEq V] {G : Graph V} {w : V → ℝ} {θ : ℝ},
+  (∀ (i : V), 0 < w i) →
+    M w = 1 →
+      Hered G w →
+        Fail G w →
+          0 ≤ θ →
+            θ ≤ 1 →
+              ∀ (X Y : Finset V),
+                budget θ w X Y + (1 - θ) * rect (edge G w) Xᶜ Yᶜ / 8 ≤ 50 * rect (edge G w) X Y ∧
+                  (0 < budget 1 w X Y ∨ mass w (X ∩ Y) < mass w (X ∪ Y)ᶜ ∧ 0 ≤ budget 1 w X Y →
+                    budget 1 w X Y < 50 * rect (edge G w) X Y)
+info: B/Rectangle.lean:124:0: 'Astra.rectangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: B/Rectangle.lean:125:0: @boundedTransport : ∀ {V : Type u_2} [inst : Fintype V] [DecidableEq V] {G : Graph V} {w : V → ℝ} {θ : ℝ},
+  (∀ (i : V), 0 < w i) →
+    M w = 1 →
+      Hered G w →
+        Fail G w →
+          0 ≤ θ →
+            θ ≤ 1 →
+              ∀ (f : V → ℝ),
+                (∀ (i : V), |f i - w i / 2| ≤ θ * w i / 8) →
+                  ∑ i, f i = 1 / 2 →
+                    ∃ P,
+                      (∀ (i j : V), (1 - θ) * edge G w i j / 8 ≤ P i j ∧ P i j ≤ 50 * edge G w i j) ∧
+                        (∀ (i : V), ∑ j, P i j = f i) ∧ ∀ (j : V), ∑ i, P i j = w j - f j
+info: B/Rectangle.lean:126:0: 'Astra.boundedTransport' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [1747/1780] Replayed ExcessPieces
+info: ExcessPieces.lean:419:0: @residualHallE : ∀ {V : Type u_2} [inst : Fintype V] {G : Graph V} {w : V → ℝ} {g α : ℝ},
+  MaxI G w α →
+    M w = 1 →
+      (∀ (i : V), 0 < w i) →
+        0 < g →
+          Lower G w g →
+            Pieces G w g →
+              ∀ (z : V → ℝ),
+                0 ≤ z →
+                  ∀ (l u : ℝ),
+                    0 ≤ l →
+                      u ≤ 3 / (5 * α) * l →
+                        (∀ (i : V), l * w i ≤ z i ∧ z i ≤ u * w i) →
+                          ∀ (X Y : Finset V), (∀ i ∈ X, ∀ j ∈ Y, ¬G.adj i j) → ∑ i ∈ X, z i + ∑ j ∈ Y, z j ≤ ∑ i, z i
+info: ExcessPieces.lean:420:0: 'Excess.residualHallE' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ExcessPieces.lean:421:0: @symmetricReserveE : ∀ {V : Type u_2} [inst : Fintype V] {G : Graph V} {w : V → ℝ} {g α δ : ℝ},
+  MaxI G w α →
+    M w = 1 →
+      (∀ (i : V), 0 < w i) →
+        0 < g →
+          Lower G w g →
+            Pieces G w g →
+              (∀ (i : V), δ ≤ D G w i) →
+                ∃ P,
+                  (∀ (i j : V), P i j = P j i) ∧
+                    (∀ (i j : V), floorEntry G w (reserve α δ) i j ≤ P i j) ∧
+                      (∀ (i j : V), ¬G.adj i j → P i j = 0) ∧ ∀ (i : V), ∑ j, P i j = w i
+info: ExcessPieces.lean:422:0: 'Excess.symmetricReserveE' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ExcessPieces.lean:423:0: @fromH : ∀ {V : Type u_2} [inst : Fintype V] {G : Graph V} {w : V → ℝ} {g δ : ℝ},
+  0 ≤ δ →
+    δ < g →
+      (∀ (x : V → ℝ), 0 ≤ x → x ≤ w → 0 < M x → M x < 1 → Has G x (M x / 2) (M x ^ 2 * (1 / 50 + g + δ * (1 - M x)))) →
+        Pieces G w g
+info: ExcessPieces.lean:424:0: 'Excess.fromH' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ExcessPieces.lean:604:0: def Excess.Lower.{u_1} : {V : Type u_1} → [Fintype V] → Graph V → (V → ℝ) → ℝ → Prop :=
+fun {V} [Fintype V] G w g => ∀ (s : V → ℝ), 0 ≤ s → s ≤ w → M s = 1 / 2 → 1 / 50 + g ≤ Q G s
+info: ExcessPieces.lean:605:0: def Excess.Pieces.{u_1} : {V : Type u_1} → [Fintype V] → Graph V → (V → ℝ) → ℝ → Prop :=
+fun {V} [Fintype V] G w g =>
+  ∀ (x : V → ℝ),
+    0 ≤ x →
+      x ≤ w →
+        (∀ (i : V), 0 < x i → x i = w i) →
+          0 < M x → M x < 1 → ∃ s, 0 ≤ s ∧ s ≤ x ∧ M s = M x / 2 ∧ Q G s < M x ^ 2 / 50 + g * M x
+info: ExcessPieces.lean:606:0: @failure : ∀ {V : Type u_2} [inst : Fintype V] {G : Graph V} {w : V → ℝ} {g : ℝ}, 0 < g → Lower G w g → Fail G w
+info: ExcessPieces.lean:607:0: 'Excess.failure' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ExcessPieces.lean:608:0: @errorPiece : ∀ {V : Type u_2} [inst : Fintype V] {G : Graph V} {w x : V → ℝ} {g : ℝ},
+  0 < g →
+    Pieces G w g →
+      0 ≤ x →
+        x ≤ w →
+          (∀ (i : V), 0 < x i → x i = w i) →
+            M x < 1 → ∃ ε, 0 ≤ ε ∧ (ε < g * M x ∨ ε = 0 ∧ M x = 0) ∧ Has G x (M x / 2) (M x ^ 2 / 50 + ε)
+info: ExcessPieces.lean:609:0: 'Excess.errorPiece' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ExcessPieces.lean:610:0: @sumError : ∀ {g x y u v : ℝ}, 0 < g → x + y ≤ 1 → u < g * x ∨ u = 0 ∧ x = 0 → v < g * y ∨ v = 0 ∧ y = 0 → u + v < g
+info: ExcessPieces.lean:611:0: 'Excess.sumError' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ExcessPieces.lean:612:0: @quotaE : ∀ {V : Type u_2} [inst : Fintype V] {G : Graph V} {w : V → ℝ} {a ε : ℝ},
+  0 ≤ ε →
+    ∀ {v : ℝ},
+      0 ≤ w →
+        Has G w (M w / 2) (M w ^ 2 / 50 + ε) →
+          E G w w ≤ M w * a → 0 ≤ v → v ≤ M w / 2 → Has G w (M w / 2 + v) ((M w - 2 * v) ^ 2 / 50 + v * a + ε)
+info: ExcessPieces.lean:613:0: 'Excess.quotaE' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ExcessPieces.lean:614:0: @smallE : ∀ {V : Type u_2} [inst : Fintype V] {G : Graph V} {w : V → ℝ} {a ε : ℝ},
+  0 ≤ ε →
+    MaxI G w a →
+      0 ≤ w →
+        0 < M w → a ≤ 2 * M w / 5 → Has G w (M w / 2) (M w ^ 2 / 50 + ε) → Has G w (3 * M w / 5) (M w ^ 2 / 20 + ε)
+info: ExcessPieces.lean:615:0: 'Excess.smallE' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ExcessPieces.lean:616:0: @quota5E : ∀ {V : Type u_2} [inst : Fintype V] {G : Graph V} {w : V → ℝ} {h ε : ℝ},
+  0 ≤ ε →
+    0 ≤ w → Has G w (M w / 2) (M w ^ 2 / 50 + ε) → 3 * M w / 5 ≤ h → h ≤ M w → Has G w h (M w * (h - M w / 2) / 2 + ε)
+info: ExcessPieces.lean:617:0: 'Excess.quota5E' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ExcessPieces.lean:618:0: @priceE : ∀ {V : Type u_2} [inst : Fintype V] {G : Graph V} {w : V → ℝ} {ε : ℝ},
+  0 ≤ ε →
+    ∀ {a v B : ℝ},
+      0 ≤ w → MaxI G w a → Has G w (M w / 2) (M w ^ 2 / 50 + ε) → Price (M w) a v B → Has G w (M w / 2 + v) (B + ε)
+info: ExcessPieces.lean:619:0: 'Excess.priceE' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ExcessPieces.lean:620:0: @expansionE : ∀ {V : Type u_2} [inst : Fintype V] {G : Graph V} {w x : V → ℝ} {g α : ℝ},
+  MaxI G w α →
+    M w = 1 →
+      0 ≤ w →
+        0 < g →
+          Lower G w g →
+            Pieces G w g →
+              0 ≤ x →
+                x ≤ w → Ind G x → 0 < M x → (∀ (i : V), 0 < x i → x i = w i) → 3 / (5 * α) * M x < M (cut (Near G x) w)
+info: ExcessPieces.lean:621:0: 'Excess.expansionE' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ExcessPieces.lean:622:0: @combineE : ∀ {V : Type u_2} [inst : Fintype V] [inst_1 : DecidableEq V] {β : ℝ} {w : V → ℝ} {M : V → V → ℝ},
+  (∀ (i j : V), 0 ≤ M i j) →
+    (∀ (i j : V), M i j = M j i) →
+      (∀ (i : V), ∑ j, M i j ≤ 2 * w i / 5) →
+        (∀ (s : V → ℝ), box univ s → wt w s = 1 / 2 → β ≤ cost M s) →
+          ∀ {X Y : Finset V} {u v : V → ℝ},
+            box (X \ Y) u →
+              box (Y \ X) v →
+                ∀ {p c : ℝ},
+                  0 ≤ p →
+                    p ≤ mass w (X ∩ Y) →
+                      0 ≤ c →
+                        c ≤ mass w (X ∪ Y)ᶜ →
+                          wt w u + wt w v + p + c = 1 / 2 → β ≤ cost M u + cost M v + rect M X Y + 2 * c / 5
+info: ExcessPieces.lean:623:0: 'Excess.combineE' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ExcessPieces.lean:624:0: @pieceE : ∀ {V : Type u_2} [inst : Fintype V] {G : Graph V} {w : V → ℝ} {g : ℝ},
+  0 ≤ w →
+    0 < g →
+      Pieces G w g →
+        ∀ {S : Finset V},
+          mass w S < 1 →
+            ∃ ε,
+              0 ≤ ε ∧
+                (ε < g * mass w S ∨ ε = 0 ∧ mass w S = 0) ∧ Has G (piece w S) (mass w S / 2) (mass w S ^ 2 / 50 + ε)
+info: ExcessPieces.lean:625:0: 'Excess.pieceE' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ExcessPieces.lean:626:0: @witnessE : ∀ {V : Type u_2} [inst : Fintype V] {G : Graph V} {w : V → ℝ} {a ε : ℝ} {S : Finset V} {v B : ℝ},
+  (∀ (i : V), 0 < w i) →
+    0 ≤ ε →
+      Has G (piece w S) (mass w S / 2) (mass w S ^ 2 / 50 + ε) →
+        MaxI G (piece w S) a →
+          Price (mass w S) a v B → ∃ u, box S u ∧ wt w u = mass w S / 2 + v ∧ cost (edge G w) u ≤ B + ε
+info: ExcessPieces.lean:627:0: 'Excess.witnessE' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ExcessPieces.lean:628:0: @rectangleE : ∀ {V : Type u_2} [inst : Fintype V] {G : Graph V} {w : V → ℝ} {g : ℝ} [inst_1 : DecidableEq V] {θ : ℝ},
+  (∀ (i : V), 0 < w i) →
+    M w = 1 →
+      0 < g →
+        Lower G w g →
+          Pieces G w g →
+            0 ≤ θ →
+              θ ≤ 1 →
+                ∀ (X Y : Finset V),
+                  budget θ w X Y + (1 - θ) * rect (edge G w) Xᶜ Yᶜ / 8 ≤ 50 * rect (edge G w) X Y ∧
+                    (0 < budget 1 w X Y ∨ mass w (X ∩ Y) < mass w (X ∪ Y)ᶜ ∧ 0 ≤ budget 1 w X Y →
+                      budget 1 w X Y < 50 * rect (edge G w) X Y)
+info: ExcessPieces.lean:629:0: 'Excess.rectangleE' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ExcessPieces.lean:630:0: @boundedTransportE : ∀ {V : Type u_2} [inst : Fintype V] {G : Graph V} {w : V → ℝ} {g : ℝ} [DecidableEq V] {θ : ℝ},
+  (∀ (i : V), 0 < w i) →
+    M w = 1 →
+      0 < g →
+        Lower G w g →
+          Pieces G w g →
+            0 ≤ θ →
+              θ ≤ 1 →
+                ∀ (f : V → ℝ),
+                  (∀ (i : V), |f i - w i / 2| ≤ θ * w i / 8) →
+                    ∑ i, f i = 1 / 2 →
+                      ∃ P,
+                        (∀ (i j : V), (1 - θ) * edge G w i j / 8 ≤ P i j ∧ P i j ≤ 50 * edge G w i j) ∧
+                          (∀ (i : V), ∑ j, P i j = f i) ∧ ∀ (j : V), ∑ i, P i j = w j - f j
+info: ExcessPieces.lean:631:0: 'Excess.boundedTransportE' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [1748/1780] Replayed InsertionMini
+info: InsertionMini.lean:87:0: 'Insertion.minimax' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [1749/1780] Replayed InsertionPattern
+info: InsertionPattern.lean:150:0: 'Insertion.active' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [1750/1780] Replayed InsertionPrice
+info: InsertionPrice.lean:146:0: 'Insertion.common' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [1751/1780] Replayed InsertionLaw
+info: InsertionLaw.lean:152:0: def Insertion.Optimal.{u_1} : {V : Type u_1} → [Fintype V] → Graph V → (V → ℝ) → Finset V → ℝ → ℝ → Prop :=
+fun {V} [Fintype V] G w N β δ =>
+  ∀ (u : V → ℝ), 0 ≤ u → M u = 1 → (∀ i ∉ N, w i = 0 → u i = 0) → Has G u (1 / 2) (β + δ * ∑ i ∈ N, (u i - w i))
+info: InsertionLaw.lean:153:0: def Insertion.Corner.{u_1} : {V : Type u_1} → [Fintype V] → Graph V → (V → ℝ) → ℝ → Type (max 0 u_1) :=
+fun {V} [Fintype V] G w β => { s // Exchange.Half w s ∧ #(Exchange.free w s) ≤ 1 ∧ Q G s = β }
+info: InsertionLaw.lean:154:0: def Insertion.Assigned.{u_1} : {V : Type u_1} → Graph V → (V → ℝ) → Finset V → Prop :=
+fun {V} G w N => ∀ (I : Finset V), Indep G I → (∀ i ∈ I, 0 < w i) → ∃ j ∈ N, ∀ i ∈ I, i ∉ N → G.adj j i
+info: InsertionLaw.lean:155:0: def Insertion.valid.{u_1} : {V : Type u_1} → [Fintype V] → Graph V → (V → ℝ) → (V → ℝ) → ℝ → Prop :=
+fun {V} [Fintype V] G w s l => (∀ (i : V), 0 < s i → D G s i ≤ l) ∧ ∀ (i : V), s i < w i → l ≤ D G s i
+info: InsertionLaw.lean:156:0: def Insertion.price.{u_1} : {V : Type u_1} → [Fintype V] → Graph V → (V → ℝ) → ℝ → V → ℝ :=
+fun {V} [Fintype V] G s l i => max (l - D G s i) 0
+info: InsertionLaw.lean:157:0: def Insertion.κ.{u_1} : {V : Type u_1} →
+  [inst : Fintype V] → {w : V → ℝ} → {G : Graph V} → {β : ℝ} → (Corner G w β → ℝ) → (Corner G w β → ℝ) → ℝ :=
+fun {V} [Fintype V] {w} {G} {β} p L => ∑ s, p s * (L s / 2 - 2 * β)
+info: InsertionLaw.lean:158:0: def Insertion.avg.{u_1} : {V : Type u_1} →
+  [inst : Fintype V] → {w : V → ℝ} → {G : Graph V} → {β : ℝ} → (Corner G w β → ℝ) → V → ℝ :=
+fun {V} [Fintype V] {w} {G} {β} p i => ∑ s, p s * ↑s i
+info: InsertionLaw.lean:159:0: @strict_subweight : ∀ {V : Type u_2} [inst : Fintype V] {w x : V → ℝ} {G : Graph V} {N : Finset V} {β δ : ℝ},
+  Optimal G w N β δ →
+    0 ≤ δ →
+      1 / 50 + δ < β →
+        0 ≤ x →
+          x ≤ w → 0 < M x → M x < 1 → ∃ s, 0 ≤ s ∧ s ≤ x ∧ M s = M x / 2 ∧ Q G s < M x ^ 2 / 50 + (β - 1 / 50) * M x
+info: InsertionLaw.lean:160:0: @insertion : ∀ {V : Type u_2} [inst : Fintype V] {w : V → ℝ} {G : Graph V} {N : Finset V} {β δ : ℝ},
+  0 ≤ w →
+    M w = 1 →
+      Optimal G w N β δ →
+        (∀ (s : Exchange.Vec V), Exchange.Half w s → β ≤ Q G s) →
+          Assigned G w N →
+            ∀ (L : Corner G w β → ℝ),
+              (∀ (s : Corner G w β), valid G w (↑s) (L s)) →
+                ∃ p,
+                  (∀ (s : Corner G w β), 0 ≤ p s) ∧
+                    ∑ s, p s = 1 ∧
+                      (∀ (i : V),
+                          0 < w i →
+                            ∑ s, p s * price G (↑s) (L s) i = κ p L + δ * (∑ j ∈ N, w j - if i ∈ N then 1 else 0)) ∧
+                        (∀ i ∈ N, κ p L - δ * (1 - ∑ j ∈ N, w j) ≤ ∑ s, p s * price G (↑s) (L s) i) ∧
+                          ∀ (I : Finset V),
+                            Indep G I →
+                              (∀ i ∈ I, 0 < w i) →
+                                κ p L - δ * (1 - ∑ j ∈ N, w j) - ∑ i ∈ I ∩ N, avg p i ≤
+                                  ∑ s, p s * max (L s - ∑ i ∈ I, ↑s i) 0
+info: InsertionLaw.lean:161:0: 'Insertion.strict_subweight' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: InsertionLaw.lean:162:0: 'Insertion.insertion' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [1756/1780] Replayed ExcessMiddle
+info: ExcessMiddle.lean:110:0: @quotaRate : ∀ {V : Type u_2} [inst : Fintype V] {G : Graph V} {w : V → ℝ} {a c v : ℝ},
+  0 ≤ w →
+    Has G w (M w / 2) (M w ^ 2 * c) →
+      E G w w ≤ M w * a → 0 ≤ v → v ≤ M w / 2 → Has G w (M w / 2 + v) ((M w - 2 * v) ^ 2 * c + v * a)
+info: ExcessMiddle.lean:111:0: 'Excess.quotaRate' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ExcessMiddle.lean:112:0: @strongerMiddle : ∀ {V : Type u_2} [inst : Fintype V] {G : Graph V} {w x : V → ℝ} {g δ α b : ℝ},
+  MaxI G w α →
+    M w = 1 →
+      0 ≤ w →
+        Lower G w g →
+          (∀ (y : V → ℝ),
+              0 ≤ y → y ≤ w → 0 < M y → M y < 1 → Has G y (M y / 2) (M y ^ 2 * (1 / 50 + g + δ * (1 - M y)))) →
+            0 ≤ x →
+              x ≤ w →
+                Ind G x →
+                  0 < M x →
+                    M (cut (Near G x) w) = b →
+                      M x < b →
+                        b ≤ 1 / 2 →
+                          8 * (1 / 50 + g) * b * (1 - b) - 2 * δ * (M x + b) * (1 - 2 * b) ^ 2 ≤ (b - M x) * (α - M x)
+info: ExcessMiddle.lean:113:0: 'Excess.strongerMiddle' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [1757/1780] Replayed InsertionOverlap
+info: InsertionOverlap.lean:77:0: @overlap : ∀ {V : Type u_2} [inst : Fintype V] {w : V → ℝ} {G : Graph V} {N : Finset V} {β δ : ℝ}
+  (L p : Corner G w β → ℝ),
+  (∀ (s : Corner G w β), 0 ≤ p s) →
+    (∀ (i : V), 0 < w i → ∑ s, p s * price G (↑s) (L s) i = κ p L + δ * (∑ j ∈ N, w j - if i ∈ N then 1 else 0)) →
+      (∀ (I : Finset V),
+          Indep G I →
+            (∀ i ∈ I, 0 < w i) →
+              κ p L - δ * (1 - ∑ j ∈ N, w j) - ∑ i ∈ I ∩ N, avg p i ≤ ∑ s, p s * max (L s - ∑ i ∈ I, ↑s i) 0) →
+        ∀ (i : V),
+          0 < w i →
+            ∀ (J : Finset V),
+              Indep G J →
+                (∀ j ∈ J, 0 < w j) →
+                  (∀ j ∈ J, ¬G.adj i j) →
+                    ∑ s, p s * min (price G (↑s) (L s) i) (∑ j ∈ J, ↑s j) ≤
+                      ∑ j ∈ meet G w i J, avg p j + δ * (1 - if i ∈ N then 1 else 0) +
+                        ∑ j ∈ enlarged G w i J ∩ N, avg p j
+info: InsertionOverlap.lean:78:0: 'Insertion.overlap' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [1758/1780] Replayed InsertionSecond
+info: InsertionSecond.lean:246:0: def Insertion.compatible.{u_1} : {V : Type u_1} → Graph V → (V → ℝ) → Prop :=
+fun {V} G h => ∀ (i j : V), G.adj i j → 0 ≤ h i * h j
+info: InsertionSecond.lean:247:0: def Insertion.full.{u_1} : {V : Type u_1} → (V → ℝ) → (V → ℝ) → (V → ℝ) → V → ℝ :=
+fun {V} w s h => cut (fun i => s i = w i) h
+info: InsertionSecond.lean:248:0: @separation : ∀ {β δ : ℝ} {U : Type u_3} [inst : Fintype U] {H : Graph (Host U)} {v g : Host U → ℝ},
+  Best δ (v, β) →
+    Slots.Assigned H v →
+      Domain H (v, β) →
+        (∀ (i : Host U), v i = 0 → g i = 0) →
+          M g = 0 →
+            compatible H g →
+              ∀ (L : Corner H v β → ℝ),
+                (∀ (s : Corner H v β), valid H v (↑s) (L s)) →
+                  (∀ (s : Corner H v β), ∑ i, g i * adjP H (↑s) (L s) δ (newSlots U) i = 0) →
+                    (∀ (s : Corner H v β),
+                        M (full v (↑s) g) = 0 ∨ ∃ a, 0 < a ∧ valid H v (↑s) (L s - a) ∧ valid H v (↑s) (L s + a)) →
+                      g = 0
+info: InsertionSecond.lean:249:0: 'Insertion.separation' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [1779/1780] Built Fields (2.6s)
+Build completed successfully (1780 jobs).
+Clean transitive audits: 456 public declarations in 50 files
+Supplement and joint controls passed.

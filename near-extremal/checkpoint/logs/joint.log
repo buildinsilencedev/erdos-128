@@ -1,0 +1,4 @@
+C5 30 10 constant edge joint 1/10 R2 = 2 beta = 1/25
+Petersen 252 60 constant edge joint 2/15 R2 = 2 beta = 1/25
+Clebsch 12870 10 constant edge joint 1/10 R2 = 2 beta = 1/32
+Clebsch, two disjoint gain-12 legal exchanges at each of 10 minima

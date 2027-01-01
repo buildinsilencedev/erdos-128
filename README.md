@@ -1,10 +1,10 @@
 # Erdős #128 | Lean-verified research
 
-**Project tally: nine end-to-end Lean 4 results across two problems.** Eight concern Erdős #128: seven are hosted below and one is not included in this public release. The ninth is a refutation of the separate Balogh–Clemen–Lidický three-color deletion conjecture; its [public repository](https://github.com/buildinsilencedev/triangle-free-three-color) has the written proof and exact replay, while its Lean formalization is not posted there.
+**Project tally: twelve Lean 4 research results across two problems.** Eleven concern Erdős #128: ten are hosted below and one is not included in this public release. The twelfth is a refutation of the separate Balogh–Clemen–Lidický three-color deletion conjecture; its [public repository](https://github.com/buildinsilencedev/triangle-free-three-color) has the written proof and exact replay, while its Lean formalization is not posted there. The count refers to project-level results, not individual Lean declarations.
 
 [Start with the independence-strip reader’s guide](READERS-GUIDE.md).
 
-This repository collects seven end-to-end Lean 4 results related to the [Erdős sparse-half conjecture (#128)](https://www.erdosproblems.com/128). Two prove the exact bound in specified regimes; the other five are structural, variational, and spectral results. **The full conjecture remains open.**
+This repository collects ten Lean 4 research results related to the [Erdős sparse-half conjecture (#128)](https://www.erdosproblems.com/128). Two prove the exact bound in specified regimes; the other eight are structural, variational, and spectral results. **The full conjecture remains open.**
 
 The conjecture asks whether every finite triangle-free simple graph on `n` vertices has a set of exactly `⌊n/2⌋` vertices inducing at most `⌊n²/50⌋` unordered edges.
 
@@ -18,13 +18,19 @@ The conjecture asks whether every finite triangle-free simple graph on `n` verti
 | **6. Quantitative independent-set expansion** | A hypothetical strict weighted counterexample with proper-support heredity has `4/25 < α < 2/5` and every nonempty independent set has neighborhood mass strictly greater than `3w(I)/(5α)`; a symmetric edge-supported fractional transport reserve is also proved. | [Checkpoint](expansion-transport/README.md) · [Expansion](expansion-transport/A/Expansion.lean) · [Reserve](expansion-transport/A/Reserve.lean) |
 | **7. Bounded movable-marginal transport** | Under the same counterexample hypotheses, every profile within the stated moving-marginal radius admits real flow on actual graph edges with simultaneous lower and upper bounds. The rectangle cuts, quota bounds, exact independent-exchange identity, finite-column reduction and packing certificate soundness also compile. Existence of a sufficient packing universally is **open**. | [Rectangle theorem](expansion-transport/B/Rectangle.lean) · [Flow](expansion-transport/B/Flow.lean) · [Conditional bridge](expansion-transport/Bridge.lean) · [Axiom audit](expansion-transport/logs/axioms.log) |
 
-**December 31, 2026 checkpoint:** the new standalone project has 14 proof modules and 181 audited public declarations (179 use only the three standard axioms, two use none). Exact rational primal/dual checks passed 109 control minima plus 947 sweep/stress minima; counts may overlap. These are structural implications, not an unrestricted sparse-half proof.
+| **8. Global near-extremal reduction** | A strict failure yields finite saturated near-extremizers with quantitative expansion, bounded transport, and a common independent insertion law. A uniform vanishing-error packing bound would imply the full finite conjecture with exact floors. The required universal bound remains open. | [Reduction](near-extremal/lean/Reduction.lean) · [Exact obstruction](near-extremal/lean/Alternative.lean) |
+| **9. Pooled scalar price-schedule theorem** | Legal exchanges tagged by their own minimizing corners may pool resources by price threshold. Lean checks the uniform soundness bound, exact common monotone dual, and conditional implication to the conjecture. Universal schedule exclusion is open. | [Soundness](near-extremal/lean/Grid.lean) · [Dual](near-extremal/lean/MixLP.lean) · [Conditional theorem](near-extremal/lean/Close.lean) |
+| **10. Conflict-tolerant insertion law** | One finite law on exact, possibly near-minimizing halves satisfies simultaneous fractional-profile insertion pressure with explicit conflict error and bounded mean excess, as well as capacitated cut inequalities. Flow extraction and generation of target-scale legal exchange gain are not formalized. | [Common law and capacitated cut](near-extremal/lean/Cuts.lean) · [Audit report](near-extremal/checkpoint/README.md) |
+
+**Latest cumulative checkpoint (December 31, 2026):** [source, audit and replay](near-extremal/README.md). The project compiles 50 proof modules with 456 audited public declarations (including definitions), 275 more than the preceding 181-declaration checkpoint. Only the standard axioms occur; the archived exact replays passed. These results are structural/conditional; no proof of the unrestricted sparse-half conjecture is claimed. The latest joint-occupancy research is not included in this release.
+
+**Earlier December 31, 2026 expansion/transport checkpoint:** the new standalone project has 14 proof modules and 181 audited public declarations (179 use only the three standard axioms, two use none). Exact rational primal/dual checks passed 109 control minima plus 947 sweep/stress minima; counts may overlap. These are structural implications, not an unrestricted sparse-half proof.
 
 The first two results use exact floors for both vertex-set size and edge count and cover even and odd orders. The audited Lean statements use only `propext`, `Classical.choice`, and `Quot.sound`.
 
 ## Paper proofs with exact rational replay
 
-The [two singly deleted ordinary index-two Vega templates](vega-index-two/README.md) satisfy the exact sparse-half bound under the stated template degree inequalities. This paper proof and deterministic rational replay are separate from the seven Lean-verified results above. To reproduce the certificate, run `(cd vega-index-two && python3 -B verify.py)`.
+The [two singly deleted ordinary index-two Vega templates](vega-index-two/README.md) satisfy the exact sparse-half bound under the stated template degree inequalities. This paper proof and deterministic rational replay are separate from the ten Lean-verified results above. To reproduce the certificate, run `(cd vega-index-two && python3 -B verify.py)`.
 
 The [intact ordinary Vega family](vega-intact-ordinary/README.md) satisfies the same exact sparse-half bound for every index i ≥ 2 if each weighted degree is at least one-third of the total mass. This is an independent paper proof with exact replay, not a Lean formalization or a priority claim. Run `(cd vega-intact-ordinary && python3 -B verify.py)`.
 
@@ -41,6 +47,8 @@ bash verify.sh                                # 1. Low-density theorem
 (cd graphon-variation && bash verify.sh "$(mktemp -d)") # 4. Graphon first variation
 (cd spectral-rounding && bash verify.sh)     # 5. Spectral sparse-half bound
 (cd expansion-transport && bash verify.sh) # 6–7. Expansion and transport; exchange certificate
+(cd near-extremal && bash verify.sh)       # 8–10. Full cumulative Lean checkpoint
+(cd near-extremal && bash replay-only.sh)  # Exact arithmetic and archived audit (no new Lean build)
 ~~~
 
 For the original density checkpoint, see the [release notes at the original commit](https://github.com/buildinsilencedev/erdos-128/blob/43c2a83dd769287e88c9b2cdc0efdb26d2ad9e32/README.md) and its [dependency notices](NOTICES.md). The density theorem uses the compiled pinned R2 hereditary proof, not an assumed hereditary bound.
@@ -51,4 +59,4 @@ A [separate repository](https://github.com/buildinsilencedev/triangle-free-three
 
 ## Provenance
 
-Louis Rodriguez / Build in Silence designed and directed the multi-agent research workflow. GPT-6.2 Astra at Max reasoning developed mathematical arguments and guided research strategy for the earlier checkpoints. GPT-6.3 Astra Pro developed the new expansion and transport arguments, independently formalized and audited by Codex (GPT-6.3 Astra Medium). Codex formalized the proofs in Lean and ran the deterministic replays. The pinned Lean builds and transitive axiom audits are the formal verification. This repository does not claim human peer review, priority, or a solution to the full conjecture.
+Louis Rodriguez / Build in Silence designed and directed the multi-agent research workflow. GPT-6.2 Astra at Max reasoning developed mathematical arguments and guided research strategy for the earlier checkpoints. GPT-6.3 Astra Pro developed the expansion, transport, near-extremal, price-schedule and conflict-tolerant arguments, independently formalized and audited by Codex (GPT-6.3 Astra Medium). Codex formalized the proofs in Lean and ran the deterministic replays. The pinned Lean builds and transitive axiom audits are the formal verification. This repository does not claim human peer review, priority, or a solution to the full conjecture.

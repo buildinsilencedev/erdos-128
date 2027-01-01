@@ -1,0 +1,35 @@
+Running pool.py
+C5 split corner. Raw optimum 2. One-origin gain ceiling 12. Unguarded pooled gain 15.
+C5 ordered prices and origins: 100. Signed column checks 7000 including independent 3600
+Walsh upper fraction for m = 16 : 238/325
+Walsh upper fraction for m = 4096 : 32878/61525
+Walsh upper fraction for m = 16777216 : 134217838/251658325
+C5 subweight walk reversal and restricted natural-price inequalities passed.
+Running thresholds.py
+C5 raw price distribution [(0, 10), (1, 8), (2, 4)] gain 12 ceiling 12
+Petersen raw price distribution [(0, 10), (1, 5), (2, 2)] gain 7 ceiling 7
+Clebsch raw price distribution [(0, 16), (3, 8)] gain 24 ceiling 24
+Irregular200 raw price distribution [(0, 200), (29, 128), (36, 86), (43, 58)] gain 3992 ceiling 4720
+Irregular18 raw price distribution [(0, 18), (1, 12), (2, 10), (3, 7), (4, 2)] gain 31 ceiling 31
+Eight-label family, 240 corners. Cleared polynomial inequalities for 498 feasible exchange patterns including duplicate endpoints. Two other origins by reflection.
+At r>=16: exact histogram gain P+r-1 versus original P=3(2r+1)^2+4(2r+1)+1 and natural ceiling P+r.
+Running cr24_walsh.py
+Walsh graph, m=8. Exact alpha 9 of 32 d game 0 E checked on 22944 nonempty independent sets. T coefficient bound 9/184
+Raw minimum 8 budget 512/25 packing gain 72 target 1552/25
+Necessary fraction of available mass on over-budget exchanges exceeds 93157/400000
+Optimized selector value 1/64
+Running du24_shift.py
+OK: diagonal convexification scalar identities, exact interpolation.
+Running du24_quant.py
+Bidegree (4, 2) minimum transformed coefficient 799/204800
+Bidegree (8, 5) minimum transformed coefficient 8518933053/1310720000000000
+OK: strict uniform spectral separation by 1/200.
+Running j24_selector.py
+Uniform Clebsch, 10 minimizing corners, 40 independent 4-sets and 16 neighborhoods.
+Upper d = 0, variable-selector d* = 1/160 via price 1/8 at every corner.
+Exact 56-label perturbation, total 3240, minimum 164800/3240^2 = 103/6561 > 1/64.
+Running j24_hs.py
+100 neighborhoods and 7700 further maximal independent sets of size >=16.
+Every independent set has smaller shore intersection <=7 at every optimum.
+Thus d-star = 0 for all valid selectors.
+All seven scoped checks passed. No Lean rebuild, universal bound or unrestricted separator claimed.

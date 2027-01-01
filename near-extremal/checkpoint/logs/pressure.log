@@ -1,0 +1,65 @@
+Running audit_fields
+C5 30 corners 10 minima 1/50 median tests 60
+upper law 10 independent sets 11 cut tests 30
+Petersen 252 corners 60 minima 1/50 median tests 200
+upper law 30 independent sets 76 cut tests 360
+Clebsch 12870 corners 10 minima 1/64 median tests 200
+upper law 10 independent sets 393 cut tests 2432
+Irregular200 76180 corners 1 minima 147/20000 median tests 200
+Irregular18 2440 corners 28 minima 1/54 median tests 200
+Running scalar_barrier
+Base Clebsch: saturation, E, T, alpha, d=0, all 10 minima. 65536 Hall tests, min strict slack 3 /128
+relaxed h 3/40 deficit 1/800 per-minimum, illegal for two actual columns, full gain 3/32
+Running thresholds
+C5 raw price distribution [(0, 10), (1, 8), (2, 4)] gain 12 ceiling 12
+Petersen raw price distribution [(0, 10), (1, 5), (2, 2)] gain 7 ceiling 7
+Clebsch raw price distribution [(0, 16), (3, 8)] gain 24 ceiling 24
+Irregular200 raw price distribution [(0, 200), (29, 128), (36, 86), (43, 58)] gain 3992 ceiling 4720
+Irregular18 raw price distribution [(0, 18), (1, 12), (2, 10), (3, 7), (4, 2)] gain 31 ceiling 31
+Eight-label family, 240 corners. Cleared polynomial inequalities for 498 feasible exchange patterns including duplicate endpoints. Two other origins by reflection.
+At r>=16: exact histogram gain P+r-1 versus original P=3(2r+1)^2+4(2r+1)+1 and natural ceiling P+r.
+Running stationarity
+family, r 16 corners 240 minima 4 upper-price ascent 883/14112
+family, r 17 corners 240 minima 4 upper-price ascent 989/15842
+family, r 18 corners 240 minima 4 upper-price ascent 1101/17672
+Fixed pairing: minimum combined cost 13, legal orientation 6 vs 7
+irregular 2440 corners 28 minima, upper-price ascent 5/2052
+C5 upper-price law uniform over 10 corners, kappa 3/50
+C5 maximum insertion bracket for uniform law 0 and for law on 10 corners: 0. Exact insertion game value 0.
+Petersen upper-price law uniform over 60 corners, kappa 7/200
+Petersen maximum insertion bracket for uniform law 1/200 and for law on 30 corners: 0. Exact insertion game value 0.
+Clebsch upper-price law uniform over 10 corners, kappa 3/32
+Clebsch maximum insertion bracket for uniform law 0 and for law on 10 corners: 0. Exact insertion game value 0.
+Running quota_check
+C5 all four old-quota correction tests passed
+Petersen all four old-quota correction tests passed
+Clebsch all four old-quota correction tests passed
+Irregular200 all four old-quota correction tests passed
+Irregular18 all four old-quota correction tests passed
+signs of old mass imbalance [-1, 0, 1]
+Running j25_joint
+Walsh control 37/5 80000/10609 gap 7467/53045
+uniform coloring control 15/62 165/31 765/1922
+weighted Mycielski recurrences passed
+L 2 upper bound 27/16
+L 5 upper bound 378/625
+L 10 upper bound 3993/10000
+L 100 upper bound 52545351/200000000
+L 1000 upper bound 502504503501/2000000000000
+Running cr25_threshold
+k, rows, columns, density, raw price, normalized ratio 4095 12287 3 4/105 5067/20000 5067/5000
+Running du25_pstar
+patterns 47880 attaining Counter({(2, (1, 1, 2, 2, 4)): 30, (2, (0, 2, 2, 3, 3)): 30}) histogram Counter({(3, 2, 1, (1, 1, 2, 3, 3)): 60, (4, 3, 1, (1, 2, 2, 2, 3)): 60, (4, 2, 0, (1, 2, 2, 2, 3)): 60, (2, 2, 2, (1, 1, 2, 2, 4)): 30, (2, 1, 1, (0, 2, 2, 3, 3)): 30, (5, 2, 1, (2, 2, 2, 2, 2)): 12})
+t 1/100 z 7/8 m_mu 3283/24750 D2 43787200/13205829 25m-D2 1802869/4357923570
+v-quota trial 78743/594750 D2-25 trial 769607/132058290
+matched quota entropy fails exactly at t=1/101, power two passes
+Running du25_vol
+[1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, -4, -4, -4, 0, -3, 0, -3, 0, -3, 0, -3, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1] 4
+patterns 47880 minima 12 best 16414799/123750000
+[0, 0, 0, 0, 3, 99, 99, 99, 99, 99, 2, 0, 0, 0, 0]
+v [Fraction(32947, 332000), Fraction(32947, 332000), Fraction(32947, 332000), Fraction(32947, 332000), Fraction(65769, 664000), Fraction(65769, 664000), Fraction(65769, 664000), Fraction(65769, 664000), Fraction(65769, 664000), Fraction(65769, 664000), Fraction(7, 4000), Fraction(7, 4000), Fraction(7, 4000), Fraction(7, 4000), Fraction(7, 4000)] gap 6907416669398880391/18704997958613793750000 0.0003692818724002032
+non-minimizing mu trial v-mass 2659/5312 uncut cost 65660201/495000000 scaled cost 7237329995024/54684204609375 margin 116687767321752056467554313/16531198958978236536067968750
+unrestricted v-quota corners 47880 unit mask beta 1096772683/55112000000 directed P minimum 32623319867/246633750000
+Running du25_tangent
+Petersen tangent matrix rank 29 of 30, unique normalized ray and weighted row identity checked
+All ten scoped replays passed. No Lean rebuild, gate exclusion, or solution asserted.
