@@ -1,0 +1,934 @@
+structure AstraA.Graph.{u_2} (V : Type u_2) : Type u_2
+number of parameters: 1
+fields:
+  AstraA.Graph.adj : V → V → Prop
+  AstraA.Graph.symm : ∀ {i j : V}, self.adj i j → self.adj j i
+  AstraA.Graph.free : ∀ {i j k : V}, self.adj i j → self.adj i k → self.adj j k → False
+constructor:
+  AstraA.Graph.mk.{u_2} {V : Type u_2} (adj : V → V → Prop) (symm : ∀ {i j : V}, adj i j → adj j i)
+    (free : ∀ {i j k : V}, adj i j → adj i k → adj j k → False) : AstraA.Graph V
+'AstraA.Graph' does not depend on any axioms
+def AstraA.M.{u_1} : {V : Type u_1} → [Fintype V] → (V → ℝ) → ℝ :=
+fun {V} [Fintype V] x => ∑ i, x i
+'AstraA.M' depends on axioms: [propext, Classical.choice, Quot.sound]
+def AstraA.cut.{u_1} : {V : Type u_1} → (V → Prop) → (V → ℝ) → V → ℝ :=
+fun {V} p x i => if p i then x i else 0
+'AstraA.cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+def AstraA.D.{u_1} : {V : Type u_1} → [Fintype V] → AstraA.Graph V → (V → ℝ) → V → ℝ :=
+fun {V} [Fintype V] G x i => AstraA.M (AstraA.cut (G.adj i) x)
+'AstraA.D' depends on axioms: [propext, Classical.choice, Quot.sound]
+def AstraA.E.{u_1} : {V : Type u_1} → [Fintype V] → AstraA.Graph V → (V → ℝ) → (V → ℝ) → ℝ :=
+fun {V} [Fintype V] G x y => ∑ i, x i * AstraA.D G y i
+'AstraA.E' depends on axioms: [propext, Classical.choice, Quot.sound]
+def AstraA.Q.{u_1} : {V : Type u_1} → [Fintype V] → AstraA.Graph V → (V → ℝ) → ℝ :=
+fun {V} [Fintype V] G x => AstraA.E G x x / 2
+'AstraA.Q' depends on axioms: [propext, Classical.choice, Quot.sound]
+def AstraA.Ind.{u_1} : {V : Type u_1} → AstraA.Graph V → (V → ℝ) → Prop :=
+fun {V} G x => ∀ (i j : V), 0 < x i → 0 < x j → ¬G.adj i j
+'AstraA.Ind' depends on axioms: [propext, Classical.choice, Quot.sound]
+def AstraA.MaxI.{u_1} : {V : Type u_1} → [Fintype V] → AstraA.Graph V → (V → ℝ) → ℝ → Prop :=
+fun {V} [Fintype V] G w a =>
+  (∃ x, 0 ≤ x ∧ x ≤ w ∧ AstraA.Ind G x ∧ AstraA.M x = a) ∧
+    ∀ (x : V → ℝ), 0 ≤ x → x ≤ w → AstraA.Ind G x → AstraA.M x ≤ a
+'AstraA.MaxI' depends on axioms: [propext, Classical.choice, Quot.sound]
+def AstraA.Has.{u_1} : {V : Type u_1} → [Fintype V] → AstraA.Graph V → (V → ℝ) → ℝ → ℝ → Prop :=
+fun {V} [Fintype V] G w h b => ∃ x, 0 ≤ x ∧ x ≤ w ∧ AstraA.M x = h ∧ AstraA.Q G x ≤ b
+'AstraA.Has' depends on axioms: [propext, Classical.choice, Quot.sound]
+def AstraA.Hered.{u_1} : {V : Type u_1} → [Fintype V] → AstraA.Graph V → (V → ℝ) → Prop :=
+fun {V} [Fintype V] G w =>
+  ∀ (x : V → ℝ), 0 ≤ x → x ≤ w → (∃ i, x i = 0 ∧ 0 < w i) → AstraA.Has G x (AstraA.M x / 2) (AstraA.M x ^ 2 / 50)
+'AstraA.Hered' depends on axioms: [propext, Classical.choice, Quot.sound]
+def AstraA.Fail.{u_1} : {V : Type u_1} → [Fintype V] → AstraA.Graph V → (V → ℝ) → Prop :=
+fun {V} [Fintype V] G w => ¬AstraA.Has G w (1 / 2) (1 / 50)
+'AstraA.Fail' depends on axioms: [propext, Classical.choice, Quot.sound]
+@AstraA.cut0 : ∀ {V : Type u_1} {x : V → ℝ} (p : V → Prop), 0 ≤ x → 0 ≤ AstraA.cut p x
+'AstraA.cut0' depends on axioms: [propext, Classical.choice, Quot.sound]
+@AstraA.cutle : ∀ {V : Type u_1} {x : V → ℝ} (p : V → Prop), 0 ≤ x → AstraA.cut p x ≤ x
+'AstraA.cutle' depends on axioms: [propext, Classical.choice, Quot.sound]
+@AstraA.Mmono : ∀ {V : Type u_1} [inst : Fintype V] {x y : V → ℝ}, x ≤ y → AstraA.M x ≤ AstraA.M y
+'AstraA.Mmono' depends on axioms: [propext, Classical.choice, Quot.sound]
+@AstraA.M0 : ∀ {V : Type u_1} [inst : Fintype V] {x : V → ℝ}, 0 ≤ x → 0 ≤ AstraA.M x
+'AstraA.M0' depends on axioms: [propext, Classical.choice, Quot.sound]
+@AstraA.Madd : ∀ {V : Type u_1} [inst : Fintype V] (x y : V → ℝ), AstraA.M (x + y) = AstraA.M x + AstraA.M y
+'AstraA.Madd' depends on axioms: [propext, Classical.choice, Quot.sound]
+@AstraA.Msub : ∀ {V : Type u_1} [inst : Fintype V] (x y : V → ℝ), AstraA.M (x - y) = AstraA.M x - AstraA.M y
+'AstraA.Msub' depends on axioms: [propext, Classical.choice, Quot.sound]
+@AstraA.Mscale : ∀ {V : Type u_1} [inst : Fintype V] (t : ℝ) (x : V → ℝ), AstraA.M (t • x) = t * AstraA.M x
+'AstraA.Mscale' depends on axioms: [propext, Classical.choice, Quot.sound]
+@AstraA.D0 : ∀ {V : Type u_1} [inst : Fintype V] {x : V → ℝ} (G : AstraA.Graph V), 0 ≤ x → ∀ (i : V), 0 ≤ AstraA.D G x i
+'AstraA.D0' depends on axioms: [propext, Classical.choice, Quot.sound]
+@AstraA.Dle : ∀ {V : Type u_1} [inst : Fintype V] {x : V → ℝ} (G : AstraA.Graph V),
+  0 ≤ x → ∀ (i : V), AstraA.D G x i ≤ AstraA.M x
+'AstraA.Dle' depends on axioms: [propext, Classical.choice, Quot.sound]
+@AstraA.Dmono : ∀ {V : Type u_1} [inst : Fintype V] {x y : V → ℝ} (G : AstraA.Graph V),
+  x ≤ y → ∀ (i : V), AstraA.D G x i ≤ AstraA.D G y i
+'AstraA.Dmono' depends on axioms: [propext, Classical.choice, Quot.sound]
+@AstraA.Esymm : ∀ {V : Type u_1} [inst : Fintype V] (G : AstraA.Graph V) (x y : V → ℝ), AstraA.E G x y = AstraA.E G y x
+'AstraA.Esymm' depends on axioms: [propext, Classical.choice, Quot.sound]
+@AstraA.Eadd : ∀ {V : Type u_1} [inst : Fintype V] (G : AstraA.Graph V) (x y z : V → ℝ),
+  AstraA.E G (x + y) z = AstraA.E G x z + AstraA.E G y z
+'AstraA.Eadd' depends on axioms: [propext, Classical.choice, Quot.sound]
+@AstraA.Esub : ∀ {V : Type u_1} [inst : Fintype V] (G : AstraA.Graph V) (x y z : V → ℝ),
+  AstraA.E G (x - y) z = AstraA.E G x z - AstraA.E G y z
+'AstraA.Esub' depends on axioms: [propext, Classical.choice, Quot.sound]
+@AstraA.Escale : ∀ {V : Type u_1} [inst : Fintype V] (G : AstraA.Graph V) (t : ℝ) (x y : V → ℝ),
+  AstraA.E G (t • x) y = t * AstraA.E G x y
+'AstraA.Escale' depends on axioms: [propext, Classical.choice, Quot.sound]
+@AstraA.Qadd : ∀ {V : Type u_1} [inst : Fintype V] (G : AstraA.Graph V) (x y : V → ℝ),
+  AstraA.Q G (x + y) = AstraA.Q G x + AstraA.E G x y + AstraA.Q G y
+'AstraA.Qadd' depends on axioms: [propext, Classical.choice, Quot.sound]
+@AstraA.Qsub : ∀ {V : Type u_1} [inst : Fintype V] (G : AstraA.Graph V) (x y : V → ℝ),
+  AstraA.Q G (x - y) = AstraA.Q G x - AstraA.E G x y + AstraA.Q G y
+'AstraA.Qsub' depends on axioms: [propext, Classical.choice, Quot.sound]
+@AstraA.Qscale : ∀ {V : Type u_1} [inst : Fintype V] (G : AstraA.Graph V) (t : ℝ) (x : V → ℝ),
+  AstraA.Q G (t • x) = t ^ 2 * AstraA.Q G x
+'AstraA.Qscale' depends on axioms: [propext, Classical.choice, Quot.sound]
+@AstraA.Ebound : ∀ {V : Type u_1} [inst : Fintype V] {x y : V → ℝ} {G : AstraA.Graph V} {a : ℝ},
+  0 ≤ x → (∀ (i : V), 0 < x i → AstraA.D G y i ≤ a) → AstraA.E G x y ≤ AstraA.M x * a
+'AstraA.Ebound' depends on axioms: [propext, Classical.choice, Quot.sound]
+@AstraA.Qind : ∀ {V : Type u_1} [inst : Fintype V] {x : V → ℝ} {G : AstraA.Graph V},
+  0 ≤ x → AstraA.Ind G x → AstraA.Q G x = 0
+'AstraA.Qind' depends on axioms: [propext, Classical.choice, Quot.sound]
+@AstraA.Nind : ∀ {V : Type u_1} (G : AstraA.Graph V) (x : V → ℝ) (i : V), AstraA.Ind G (AstraA.cut (G.adj i) x)
+'AstraA.Nind' depends on axioms: [propext, Classical.choice, Quot.sound]
+@AstraA.degree : ∀ {V : Type u_1} [inst : Fintype V] {w : V → ℝ} {G : AstraA.Graph V} {a : ℝ},
+  AstraA.MaxI G w a → 0 ≤ w → ∀ (i : V), AstraA.D G w i ≤ a
+'AstraA.degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+@AstraA.scale01 : ∀ {V : Type u_1} {x : V → ℝ} {a : ℝ}, 0 ≤ x → 0 ≤ a → a ≤ 1 → 0 ≤ a • x ∧ a • x ≤ x
+'AstraA.scale01' depends on axioms: [propext, Classical.choice, Quot.sound]
+@AstraA.thin : ∀ {V : Type u_1} [inst : Fintype V] {x : V → ℝ} {h : ℝ},
+  0 ≤ x → 0 ≤ h → h ≤ AstraA.M x → ∃ y, 0 ≤ y ∧ y ≤ x ∧ AstraA.M y = h
+'AstraA.thin' depends on axioms: [propext, Classical.choice, Quot.sound]
+@AstraA.Has.weaken : ∀ {V : Type u_1} [inst : Fintype V] {w : V → ℝ} {G : AstraA.Graph V} {a b h : ℝ},
+  AstraA.Has G w h a → a ≤ b → AstraA.Has G w h b
+'AstraA.Has.weaken' depends on axioms: [propext, Classical.choice, Quot.sound]
+@AstraA.quota : ∀ {V : Type u_1} [inst : Fintype V] {w : V → ℝ} {G : AstraA.Graph V} {a v : ℝ},
+  0 ≤ w →
+    AstraA.Has G w (AstraA.M w / 2) (AstraA.M w ^ 2 / 50) →
+      AstraA.E G w w ≤ AstraA.M w * a →
+        0 ≤ v → v ≤ AstraA.M w / 2 → AstraA.Has G w (AstraA.M w / 2 + v) ((AstraA.M w - 2 * v) ^ 2 / 50 + v * a)
+'AstraA.quota' depends on axioms: [propext, Classical.choice, Quot.sound]
+@AstraA.middle : ∀ {a b α : ℝ},
+  4 / 25 < α → a < b → 0 < b → b * α ≤ 3 / 5 * a → a ≤ α → (1 - 2 * b) ^ 2 / 50 + (b - a) * (α - a) / 2 ≤ 1 / 50
+'AstraA.middle' depends on axioms: [propext, Classical.choice, Quot.sound]
+@AstraA.upper : ∀ {a b α : ℝ},
+  0 < α →
+    1 / 2 ≤ b →
+      b * α ≤ 3 / 5 * a → a ≤ α → 0 ≤ 1 - a - b → (1 - b) * (1 / 2 - (1 - b)) / 2 + (1 - a - b) * (α - a) / 2 ≤ 1 / 50
+'AstraA.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+@AstraA.Ind.sub : ∀ {V : Type u_1} {x y : V → ℝ} {G : AstraA.Graph V}, AstraA.Ind G x → y ≤ x → AstraA.Ind G y
+'AstraA.Ind.sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+@AstraA.Dpair : ∀ {V : Type u_1} [inst : Fintype V] {x : V → ℝ} {G : AstraA.Graph V},
+  0 ≤ x → ∀ {i j : V}, G.adj i j → AstraA.D G x i + AstraA.D G x j ≤ AstraA.M x
+'AstraA.Dpair' depends on axioms: [propext, Classical.choice, Quot.sound]
+@AstraA.pairSelect : ∀ {V : Type u_1} [inst : Fintype V] {x w : V → ℝ} {G : AstraA.Graph V} {a : ℝ},
+  AstraA.MaxI G w a →
+    0 ≤ x →
+      x ≤ w →
+        a ≤ AstraA.M x →
+          AstraA.M x ≤ AstraA.M w / 2 →
+            ∃ d,
+              0 ≤ d ∧
+                d ≤ w - x ∧
+                  AstraA.M d = AstraA.M w - a - AstraA.M x ∧ ∀ (i : V), 0 < d i → AstraA.D G x i ≤ AstraA.M x / 2
+'AstraA.pairSelect' depends on axioms: [propext, Classical.choice, Quot.sound]
+@AstraA.nonempty : ∀ {V : Type u_1} [inst : Fintype V] {x : V → ℝ}, 0 < AstraA.M x → ∃ i, 0 < x i
+'AstraA.nonempty' depends on axioms: [propext, Classical.choice, Quot.sound]
+@AstraA.good : ∀ {V : Type u_1} [inst : Fintype V] {x : V → ℝ} (G : AstraA.Graph V) {d : V → ℝ} {t : ℝ},
+  0 ≤ x →
+    0 < AstraA.M x →
+      0 ≤ d →
+        (∀ (i : V), 0 < d i → t ≤ AstraA.D G x i) →
+          (∀ (i : V), 0 < d i → AstraA.D G x i ≤ AstraA.M x / 2) →
+            ∃ i, AstraA.E G (AstraA.cut (G.adj i) d) x - (t + AstraA.M x / 2) * AstraA.D G d i ≤ -t * AstraA.M d / 2
+'AstraA.good' depends on axioms: [propext, Classical.choice, Quot.sound]
+@AstraA.extend : ∀ {V : Type u_1} {x w z : V → ℝ}, 0 ≤ x → 0 ≤ z → z ≤ w - x → 0 ≤ z + x ∧ z + x ≤ w
+'AstraA.extend' depends on axioms: [propext, Classical.choice, Quot.sound]
+@AstraA.greedy : ∀ {V : Type u_1} [inst : Fintype V] {x w : V → ℝ} (G : AstraA.Graph V),
+  0 ≤ x →
+    x ≤ w →
+      AstraA.M x ≤ 1 / 2 →
+        ∀ (t : ℝ),
+          ∃ y,
+            0 ≤ y ∧
+              y ≤ w ∧
+                AstraA.M x ≤ AstraA.M y ∧
+                  AstraA.M y ≤ 1 / 2 ∧
+                    AstraA.Q G y ≤ AstraA.Q G x + t * (AstraA.M y - AstraA.M x) ∧
+                      (AstraA.M y = 1 / 2 ∨ ∀ (i : V), y i < w i → t ≤ AstraA.D G y i)
+'AstraA.greedy' depends on axioms: [propext, Classical.choice, Quot.sound]
+@AstraA.large : ∀ {V : Type u_1} [inst : Fintype V] {x w : V → ℝ} {G : AstraA.Graph V} {a : ℝ},
+  AstraA.MaxI G w a →
+    AstraA.M w = 1 →
+      0 ≤ x →
+        x ≤ w →
+          a ≤ AstraA.M x →
+            AstraA.M x ≤ 1 / 2 →
+              3 / 8 ≤ AstraA.M x → AstraA.Has G w (1 / 2) (AstraA.Q G x + AstraA.M x * (1 / 2 - AstraA.M x) / 2)
+'AstraA.large' depends on axioms: [propext, Classical.choice, Quot.sound]
+@AstraA.razborov : ∀ {V : Type u_1} [inst : Fintype V] {w : V → ℝ} {G : AstraA.Graph V} {a b : ℝ},
+  AstraA.MaxI G w a → AstraA.M w = 1 → 3 / 8 ≤ b → b ≤ 1 / 2 → b ≤ a → AstraA.Has G w (1 / 2) (b * (1 / 2 - b) / 2)
+'AstraA.razborov' depends on axioms: [propext, Classical.choice, Quot.sound]
+@AstraA.bounds : ∀ {V : Type u_1} [inst : Fintype V] {w : V → ℝ} {G : AstraA.Graph V} {a : ℝ},
+  AstraA.MaxI G w a → AstraA.M w = 1 → 0 ≤ w → AstraA.Fail G w → 4 / 25 < a ∧ a < 2 / 5
+'AstraA.bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+def AstraA.Near.{u_1} : {V : Type u_1} → AstraA.Graph V → (V → ℝ) → V → Prop :=
+fun {V} G x j => ∃ i, 0 < x i ∧ G.adj i j
+'AstraA.Near' depends on axioms: [propext, Classical.choice, Quot.sound]
+@AstraA.disjoint_cost : ∀ {V : Type u_1} [inst : Fintype V] {x y : V → ℝ} {G : AstraA.Graph V} {r : V → ℝ},
+  AstraA.Ind G x → y ≤ x → 0 ≤ y → 0 ≤ r → (∀ (j : V), 0 < r j → ¬AstraA.Near G x j) → AstraA.Q G (r + y) ≤ AstraA.Q G r
+'AstraA.disjoint_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+@AstraA.expansion : ∀ {V : Type u_1} [inst : Fintype V] {x w : V → ℝ} {G : AstraA.Graph V} {α : ℝ},
+  AstraA.MaxI G w α →
+    AstraA.M w = 1 →
+      0 ≤ w →
+        AstraA.Fail G w →
+          AstraA.Hered G w →
+            0 ≤ x →
+              x ≤ w →
+                AstraA.Ind G x →
+                  0 < AstraA.M x →
+                    (∀ (i : V), 0 < x i → x i = w i) →
+                      3 / (5 * α) * AstraA.M x < AstraA.M (AstraA.cut (AstraA.Near G x) w)
+'AstraA.expansion' depends on axioms: [propext, Classical.choice, Quot.sound]
+@AstraA.mantel : ∀ {V : Type u_1} [inst : Fintype V] {w : V → ℝ} (G : AstraA.Graph V),
+  0 ≤ w → AstraA.E G w w ≤ AstraA.M w * (AstraA.M w / 2)
+'AstraA.mantel' depends on axioms: [propext, Classical.choice, Quot.sound]
+@AstraA.quota4 : ∀ {V : Type u_1} [inst : Fintype V] {w : V → ℝ} {G : AstraA.Graph V} {a v : ℝ},
+  0 ≤ w →
+    AstraA.Has G w (AstraA.M w / 2) (AstraA.M w ^ 2 / 50) →
+      AstraA.MaxI G w a →
+        0 ≤ v →
+          v ≤ AstraA.M w / 2 →
+            AstraA.Has G w (AstraA.M w / 2 + v) ((AstraA.M w - 2 * v) ^ 2 / 50 + v * Min.min a (AstraA.M w / 2))
+'AstraA.quota4' depends on axioms: [propext, Classical.choice, Quot.sound]
+@AstraA.existsMaxI : ∀ {V : Type u_1} [inst : Fintype V] {w : V → ℝ} (G : AstraA.Graph V),
+  0 ≤ w → ∃ a, AstraA.MaxI G w a
+'AstraA.existsMaxI' depends on axioms: [propext, Classical.choice, Quot.sound]
+@AstraA.cutSum : ∀ {V : Type u_1} [inst : Fintype V] (S : Finset V) (w : V → ℝ),
+  AstraA.M (AstraA.cut (fun x => x ∈ S) w) = ∑ i ∈ S, w i
+'AstraA.cutSum' depends on axioms: [propext, Classical.choice, Quot.sound]
+@AstraA.residualHall : ∀ {V : Type u_1} [inst : Fintype V] {G : AstraA.Graph V} {w : V → ℝ} {α : ℝ},
+  AstraA.MaxI G w α →
+    AstraA.M w = 1 →
+      (∀ (i : V), 0 < w i) →
+        AstraA.Fail G w →
+          AstraA.Hered G w →
+            ∀ (z : V → ℝ),
+              0 ≤ z →
+                ∀ (l u : ℝ),
+                  0 ≤ l →
+                    u ≤ 3 / (5 * α) * l →
+                      (∀ (i : V), l * w i ≤ z i ∧ z i ≤ u * w i) →
+                        ∀ (X Y : Finset V), (∀ i ∈ X, ∀ j ∈ Y, ¬G.adj i j) → ∑ i ∈ X, z i + ∑ j ∈ Y, z j ≤ ∑ i, z i
+'AstraA.residualHall' depends on axioms: [propext, Classical.choice, Quot.sound]
+@AstraA.route : ∀ {V : Type u_1} [inst : Fintype V] {G : AstraA.Graph V} (z : V → ℝ),
+  0 ≤ z →
+    (∀ (X Y : Finset V), (∀ i ∈ X, ∀ j ∈ Y, ¬G.adj i j) → ∑ i ∈ X, z i + ∑ j ∈ Y, z j ≤ ∑ i, z i) →
+      ∃ P,
+        (∀ (i j : V), 0 ≤ P i j ∧ (¬G.adj i j → P i j = 0)) ∧
+          (∀ (i : V), ∑ j, P i j = z i) ∧ ∀ (j : V), ∑ i, P i j = z j
+'AstraA.route' depends on axioms: [propext, Classical.choice, Quot.sound]
+def AstraA.floorEntry.{u_1} : {V : Type u_1} → AstraA.Graph V → (V → ℝ) → ℝ → V → V → ℝ :=
+fun {V} G w k i j => k * w i * AstraA.cut (G.adj i) w j
+'AstraA.floorEntry' depends on axioms: [propext, Classical.choice, Quot.sound]
+def AstraA.reserve : ℝ → ℝ → ℝ :=
+fun α δ => (3 / 5 - α) / (α * (3 / 5 - δ))
+'AstraA.reserve' depends on axioms: [propext, Classical.choice, Quot.sound]
+@AstraA.symmetricReserve : ∀ {V : Type u_1} [inst : Fintype V] {G : AstraA.Graph V} {w : V → ℝ} {α δ : ℝ},
+  AstraA.MaxI G w α →
+    AstraA.M w = 1 →
+      (∀ (i : V), 0 < w i) →
+        AstraA.Fail G w →
+          AstraA.Hered G w →
+            (∀ (i : V), δ ≤ AstraA.D G w i) →
+              ∃ P,
+                (∀ (i j : V), P i j = P j i) ∧
+                  (∀ (i j : V), AstraA.floorEntry G w (AstraA.reserve α δ) i j ≤ P i j) ∧
+                    (∀ (i j : V), ¬G.adj i j → P i j = 0) ∧ ∀ (i : V), ∑ j, P i j = w i
+'AstraA.symmetricReserve' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Astra.mass.{u_1} : {V : Type u_1} → (V → ℝ) → Finset V → ℝ :=
+fun {V} w X => ∑ i ∈ X, w i
+'Astra.mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Astra.budget.{u_1} : {V : Type u_1} → [Fintype V] → [DecidableEq V] → ℝ → (V → ℝ) → Finset V → Finset V → ℝ :=
+fun {V} [Fintype V] [DecidableEq V] θ w X Y =>
+  -(Astra.mass w (X ∪ Y)ᶜ - Astra.mass w (X ∩ Y)) / 2 +
+    θ *
+        Min.min (Astra.mass w (X \ Y) + Astra.mass w (Y \ X))
+          (2 * Min.min (Astra.mass w (X \ Y)) (Astra.mass w (Y \ X)) + Astra.mass w (X ∩ Y) + Astra.mass w (X ∪ Y)ᶜ) /
+      8
+'Astra.budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Astra.cuts.{u_1} : {V : Type u_1} → [Fintype V] → [DecidableEq V] → ℝ → (V → ℝ) → (V → V → ℝ) → Prop :=
+fun {V} [Fintype V] [DecidableEq V] θ w M =>
+  ∀ (X Y : Finset V), Astra.budget θ w X Y + (1 - θ) * Astra.rect M Xᶜ Yᶜ / 8 ≤ 50 * Astra.rect M X Y
+'Astra.cuts' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Astra.mass_split : ∀ {V : Type u_1} [inst : DecidableEq V] (w : V → ℝ) (X Y : Finset V),
+  Astra.mass w (X ∩ Y) + Astra.mass w (X \ Y) = Astra.mass w X
+'Astra.mass_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Astra.partition_mass : ∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V] (w : V → ℝ) (X Y : Finset V),
+  Astra.mass w (X \ Y) + Astra.mass w (Y \ X) + Astra.mass w (X ∩ Y) + Astra.mass w (X ∪ Y)ᶜ = ∑ i, w i
+'Astra.partition_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Astra.profileTransport : ∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V] (θ : ℝ) (w f : V → ℝ)
+  (M : V → V → ℝ),
+  0 ≤ θ →
+    ∑ i, w i = 1 →
+      ∑ i, f i = 1 / 2 →
+        (∀ (i : V), |f i - w i / 2| ≤ θ * w i / 8) →
+          (∀ (i j : V), 0 ≤ M i j) →
+            Astra.cuts θ w M →
+              ∃ P,
+                (∀ (i j : V), (1 - θ) * M i j / 8 ≤ P i j ∧ P i j ≤ 50 * M i j) ∧
+                  (∀ (i : V), ∑ j, P i j = f i) ∧ ∀ (j : V), ∑ i, P i j = w j - f j
+'Astra.profileTransport' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Astra.rect.{u_1} : {V : Type u_1} → (V → V → ℝ) → Finset V → Finset V → ℝ :=
+fun {V} U X Y => ∑ i ∈ X, ∑ j ∈ Y, U i j
+'Astra.rect' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Astra.transport : ∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V] (r c : V → ℝ) (L U : V → V → ℝ),
+  ∑ i, r i = ∑ i, c i →
+    (∀ (i j : V), L i j ≤ U i j) →
+      (∀ (X Y : Finset V), ∑ i ∈ X, r i + ∑ j ∈ Y, c j - ∑ i, r i ≤ Astra.rect U X Y - Astra.rect L Xᶜ Yᶜ) →
+        ∃ P, (∀ (i j : V), L i j ≤ P i j ∧ P i j ≤ U i j) ∧ (∀ (i : V), ∑ j, P i j = r i) ∧ ∀ (j : V), ∑ i, P i j = c j
+'Astra.transport' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Astra.edge.{u_1} : {V : Type u_1} → AstraA.Graph V → (V → ℝ) → V → V → ℝ :=
+fun {V} G w i j => if G.adj i j then w i * w j else 0
+'Astra.edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Astra.piece.{u_1} : {V : Type u_1} → (V → ℝ) → Finset V → V → ℝ :=
+fun {V} w X => AstraA.cut (fun x => x ∈ X) w
+'Astra.piece' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Astra.del.{u_1} : {V : Type u_1} → [DecidableEq V] → AstraA.Graph V → Finset V → Finset V → AstraA.Graph V :=
+fun {V} [DecidableEq V] G X Y =>
+  { adj := fun i j => G.adj i j ∧ ¬(i ∈ X ∧ j ∈ Y ∨ i ∈ Y ∧ j ∈ X), symm := ⋯, free := ⋯ }
+'Astra.del' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Astra.edge_nonneg : ∀ {V : Type u_1} {w : V → ℝ} (G : AstraA.Graph V), 0 ≤ w → ∀ (i j : V), 0 ≤ Astra.edge G w i j
+'Astra.edge_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Astra.edge_symm : ∀ {V : Type u_1} (G : AstraA.Graph V) (w : V → ℝ) (i j : V), Astra.edge G w i j = Astra.edge G w j i
+'Astra.edge_symm' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Astra.edge_row : ∀ {V : Type u_1} [inst : Fintype V] (G : AstraA.Graph V) (w : V → ℝ) (i : V),
+  ∑ j, Astra.edge G w i j = w i * AstraA.D G w i
+'Astra.edge_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Astra.cost_eq : ∀ {V : Type u_1} [inst : Fintype V] (G : AstraA.Graph V) (w s : V → ℝ),
+  Astra.cost (Astra.edge G w) s = AstraA.Q G fun i => s i * w i
+'Astra.cost_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Astra.strict_half : ∀ {V : Type u_1} [inst : Fintype V] {G : AstraA.Graph V} {w : V → ℝ},
+  0 ≤ w → AstraA.Fail G w → Astra.noHalf w (Astra.edge G w)
+'Astra.strict_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Astra.piece_mass : ∀ {V : Type u_1} [inst : Fintype V] (w : V → ℝ) (X : Finset V),
+  AstraA.M (Astra.piece w X) = Astra.mass w X
+'Astra.piece_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Astra.as_fraction : ∀ {V : Type u_1} [inst : Fintype V] {G : AstraA.Graph V} {w : V → ℝ},
+  (∀ (i : V), 0 < w i) →
+    ∀ {h E : ℝ} {X : Finset V},
+      AstraA.Has G (Astra.piece w X) h E → ∃ s, Astra.box X s ∧ Astra.wt w s = h ∧ Astra.cost (Astra.edge G w) s ≤ E
+'Astra.as_fraction' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Astra.proper_half : ∀ {V : Type u_1} [inst : Fintype V] {G : AstraA.Graph V} {w : V → ℝ},
+  (∀ (i : V), 0 < w i) →
+    AstraA.M w = 1 →
+      AstraA.Hered G w →
+        ∀ {X : Finset V},
+          Astra.mass w X < 1 →
+            AstraA.Has G (Astra.piece w X) (AstraA.M (Astra.piece w X) / 2) (AstraA.M (Astra.piece w X) ^ 2 / 50)
+'Astra.proper_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Astra.priceWitness : ∀ {V : Type u_1} [inst : Fintype V] {G : AstraA.Graph V} {w : V → ℝ} {a v B : ℝ},
+  0 ≤ w →
+    AstraA.MaxI G w a →
+      AstraA.Has G w (AstraA.M w / 2) (AstraA.M w ^ 2 / 50) →
+        Astra.Price (AstraA.M w) a v B → AstraA.Has G w (AstraA.M w / 2 + v) B
+'Astra.priceWitness' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Astra.deletion_bound : ∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V] {G : AstraA.Graph V} {w : V → ℝ},
+  (∀ (i : V), 0 < w i) →
+    AstraA.M w = 1 →
+      AstraA.Fail G w →
+        ∀ (X Y : Finset V) {b : ℝ},
+          AstraA.MaxI G (Astra.piece w (Y \ X)) b →
+            1 < 50 * Astra.rect (Astra.edge G w) X Y ∨
+              3 * (b + Astra.mass w (X ∩ Y) - 2 / 5) ≤ 20 * Astra.rect (Astra.edge G w) X Y
+'Astra.deletion_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Astra.rectangle : ∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V] {G : AstraA.Graph V} {w : V → ℝ}
+  {θ : ℝ},
+  (∀ (i : V), 0 < w i) →
+    AstraA.M w = 1 →
+      AstraA.Hered G w →
+        AstraA.Fail G w →
+          0 ≤ θ →
+            θ ≤ 1 →
+              ∀ (X Y : Finset V),
+                Astra.budget θ w X Y + (1 - θ) * Astra.rect (Astra.edge G w) Xᶜ Yᶜ / 8 ≤
+                    50 * Astra.rect (Astra.edge G w) X Y ∧
+                  (0 < Astra.budget 1 w X Y ∨ Astra.mass w (X ∩ Y) < Astra.mass w (X ∪ Y)ᶜ ∧ 0 ≤ Astra.budget 1 w X Y →
+                    Astra.budget 1 w X Y < 50 * Astra.rect (Astra.edge G w) X Y)
+'Astra.rectangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Astra.boundedTransport : ∀ {V : Type u_1} [inst : Fintype V] [DecidableEq V] {G : AstraA.Graph V} {w : V → ℝ} {θ : ℝ},
+  (∀ (i : V), 0 < w i) →
+    AstraA.M w = 1 →
+      AstraA.Hered G w →
+        AstraA.Fail G w →
+          0 ≤ θ →
+            θ ≤ 1 →
+              ∀ (f : V → ℝ),
+                (∀ (i : V), |f i - w i / 2| ≤ θ * w i / 8) →
+                  ∑ i, f i = 1 / 2 →
+                    ∃ P,
+                      (∀ (i j : V), (1 - θ) * Astra.edge G w i j / 8 ≤ P i j ∧ P i j ≤ 50 * Astra.edge G w i j) ∧
+                        (∀ (i : V), ∑ j, P i j = f i) ∧ ∀ (j : V), ∑ i, P i j = w j - f j
+'Astra.boundedTransport' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Astra.box.{u_1} : {V : Type u_1} → Finset V → (V → ℝ) → Prop :=
+fun {V} S s => ∀ (i : V), 0 ≤ s i ∧ s i ≤ 1 ∧ (i ∉ S → s i = 0)
+'Astra.box' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Astra.wt.{u_1} : {V : Type u_1} → [Fintype V] → (V → ℝ) → (V → ℝ) → ℝ :=
+fun {V} [Fintype V] w s => ∑ i, s i * w i
+'Astra.wt' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Astra.cost.{u_1} : {V : Type u_1} → [Fintype V] → (V → V → ℝ) → (V → ℝ) → ℝ :=
+fun {V} [Fintype V] M s => (∑ i, ∑ j, s i * s j * M i j) / 2
+'Astra.cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Astra.deleted.{u_1} : {V : Type u_1} → [DecidableEq V] → (V → V → ℝ) → Finset V → Finset V → V → V → ℝ :=
+fun {V} [DecidableEq V] M X Y i j => if i ∈ X ∧ j ∈ Y ∨ i ∈ Y ∧ j ∈ X then 0 else M i j
+'Astra.deleted' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Astra.noHalf.{u_1} : {V : Type u_1} → [Fintype V] → (V → ℝ) → (V → V → ℝ) → Prop :=
+fun {V} [Fintype V] w M => ∀ (s : V → ℝ), Astra.box Finset.univ s → Astra.wt w s = 1 / 2 → 1 / 50 < Astra.cost M s
+'Astra.noHalf' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Astra.rect_swap : ∀ {V : Type u_1} {M : V → V → ℝ},
+  (∀ (i j : V), M i j = M j i) → ∀ (X Y : Finset V), Astra.rect M X Y = Astra.rect M Y X
+'Astra.rect_swap' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Astra.rect_mask : ∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V] (M : V → V → ℝ) (X Y : Finset V),
+  (∑ i, ∑ j, if i ∈ X ∧ j ∈ Y then M i j else 0) = Astra.rect M X Y
+'Astra.rect_mask' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Astra.restore : ∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V] {M : V → V → ℝ},
+  (∀ (i j : V), 0 ≤ M i j) →
+    (∀ (i j : V), M i j = M j i) →
+      ∀ (X Y : Finset V) {s : V → ℝ},
+        Astra.box Finset.univ s → Astra.cost M s ≤ Astra.cost (Astra.deleted M X Y) s + Astra.rect M X Y
+'Astra.restore' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Astra.fill : ∀ {V : Type u_1} [inst : Fintype V] {M : V → V → ℝ} {w : V → ℝ},
+  (∀ (i j : V), 0 ≤ M i j) →
+    (∀ (i j : V), M i j = M j i) →
+      (∀ (i : V), ∑ j, M i j ≤ 2 * w i / 5) →
+        ∀ {s t : V → ℝ},
+          (Astra.box Finset.univ fun i => s i + t i) →
+            (∀ (i : V), 0 ≤ t i) → (Astra.cost M fun i => s i + t i) ≤ Astra.cost M s + 2 * Astra.wt w t / 5
+'Astra.fill' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Astra.portion : ∀ {V : Type u_1} [inst : Fintype V] {w : V → ℝ} {S : Finset V} {r : ℝ},
+  0 ≤ r → r ≤ Astra.mass w S → ∃ s, Astra.box S s ∧ Astra.wt w s = r
+'Astra.portion' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Astra.combine : ∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V] {w : V → ℝ} {M : V → V → ℝ},
+  (∀ (i j : V), 0 ≤ M i j) →
+    (∀ (i j : V), M i j = M j i) →
+      (∀ (i : V), ∑ j, M i j ≤ 2 * w i / 5) →
+        Astra.noHalf w M →
+          ∀ {X Y : Finset V} {u v : V → ℝ},
+            Astra.box (X \ Y) u →
+              Astra.box (Y \ X) v →
+                ∀ {p c : ℝ},
+                  0 ≤ p →
+                    p ≤ Astra.mass w (X ∩ Y) →
+                      0 ≤ c →
+                        c ≤ Astra.mass w (X ∪ Y)ᶜ →
+                          Astra.wt w u + Astra.wt w v + p + c = 1 / 2 →
+                            1 / 50 < Astra.cost M u + Astra.cost M v + Astra.rect M X Y + 2 * c / 5
+'Astra.combine' depends on axioms: [propext, Classical.choice, Quot.sound]
+inductive Astra.Price : ℝ → ℝ → ℝ → ℝ → Prop
+number of parameters: 2
+constructors:
+Astra.Price.half : ∀ {m a : ℝ}, Astra.Price m a 0 (m ^ 2 / 50)
+Astra.Price.full : ∀ {m a : ℝ}, Astra.Price m a (m / 2) (m ^ 2 / 4)
+Astra.Price.deg : ∀ {m a : ℝ} (v : ℝ), 0 ≤ v → v ≤ m / 2 → Astra.Price m a v ((m - 2 * v) ^ 2 / 50 + a * v)
+Astra.Price.mantel : ∀ {m a : ℝ} (v : ℝ), 0 ≤ v → v ≤ m / 2 → Astra.Price m a v ((m - 2 * v) ^ 2 / 50 + m * v / 2)
+Astra.Price.large : ∀ {m a : ℝ} (v : ℝ), m / 10 ≤ v → v ≤ m / 2 → Astra.Price m a v (m * v / 2)
+Astra.Price.thin : ∀ {m a : ℝ} (v : ℝ), 0 ≤ v → v ≤ m / 10 → Astra.Price m a v (5 * (m + 2 * v) ^ 2 / 144)
+'Astra.Price' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Astra.fiveCases : ∀ {x y p q T D e a b : ℝ},
+  0 ≤ x →
+    x ≤ y →
+      0 ≤ p →
+        0 < q →
+          T = x + y + 2 * q + 2 * p →
+            4 * D ≤ x + p - 3 * q →
+              0 ≤ D →
+                8 * D ≤ x + y - 8 * q →
+                  0 ≤ e →
+                    T ^ 2 < 50 * e ∨ 3 * T * (b + p - 2 * T / 5) ≤ 20 * e →
+                      (∀ (v w E F : ℝ),
+                          v + w = q → Astra.Price x a v E → Astra.Price y b w F → T ^ 2 < 50 * (E + F + e)) →
+                        T * D < 50 * e
+'Astra.fiveCases' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Astra.scalarCut : ∀ {x y p c e ec a b θ : ℝ},
+  0 ≤ x →
+    x ≤ y →
+      0 ≤ p →
+        0 ≤ c →
+          x + y + p + c = 1 →
+            0 ≤ e →
+              ec ≤ 2 * (x + c) / 5 →
+                (y < 1 → 1 < x ^ 2 + y ^ 2 + 20 * Max.max 0 ((c - p) / 2) + 50 * e) →
+                  1 < 50 * e ∨ 3 * (b + p - 2 / 5) ≤ 20 * e →
+                    (y < 1 →
+                        ∀ (v w E F : ℝ),
+                          v + w = (c - p) / 2 → Astra.Price x a v E → Astra.Price y b w F → 1 < 50 * (E + F + e)) →
+                      0 ≤ θ →
+                        θ ≤ 1 →
+                          -(c - p) / 2 + θ * Min.min (x + y) (2 * x + p + c) / 8 + (1 - θ) * ec / 8 ≤ 50 * e ∧
+                            (0 < -(c - p) / 2 + Min.min (x + y) (2 * x + p + c) / 8 ∨
+                                p < c ∧ 0 ≤ -(c - p) / 2 + Min.min (x + y) (2 * x + p + c) / 8 →
+                              -(c - p) / 2 + Min.min (x + y) (2 * x + p + c) / 8 < 50 * e)
+'Astra.scalarCut' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Checkpoint.matrix.{u_1} : {V : Type u_1} → AstraA.Graph V → V → V → ℝ :=
+fun {V} G i j => if G.adj i j then 1 else 0
+'Checkpoint.matrix' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Checkpoint.ms : ∀ {V : Type u_1} (G : AstraA.Graph V) (i j : V), Checkpoint.matrix G i j = Checkpoint.matrix G j i
+'Checkpoint.ms' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Checkpoint.md : ∀ {V : Type u_1} (G : AstraA.Graph V) (i : V), Checkpoint.matrix G i i = 0
+'Checkpoint.md' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Checkpoint.mn : ∀ {V : Type u_1} (G : AstraA.Graph V) (i j : V), 0 ≤ Checkpoint.matrix G i j
+'Checkpoint.mn' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Checkpoint.eqCost : ∀ {V : Type u_1} [inst : Fintype V] (G : AstraA.Graph V) (s : V → ℝ),
+  Exchange.Q (Checkpoint.matrix G) s = AstraA.Q G s
+'Checkpoint.eqCost' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Checkpoint.Saturated.{u_1} : {V : Type u_1} → AstraA.Graph V → Prop :=
+fun {V} G => ∀ (i j : V), i ≠ j → ¬G.adj i j → ∃ k, G.adj i k ∧ G.adj j k
+'Checkpoint.Saturated' does not depend on any axioms
+def Checkpoint.Proper.{u_1} : {V : Type u_1} → [Fintype V] → AstraA.Graph V → Prop :=
+fun {V} [Fintype V] G => ∀ (u : V → ℝ), 0 ≤ u → (∃ i, u i = 0) → AstraA.Has G u (AstraA.M u / 2) (AstraA.M u ^ 2 / 50)
+'Checkpoint.Proper' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Checkpoint.subweights : ∀ {V : Type u_1} [inst : Fintype V] {G : AstraA.Graph V},
+  Checkpoint.Proper G → ∀ (w : V → ℝ), AstraA.Hered G w
+'Checkpoint.subweights' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Checkpoint.Profiles.{u_1} : {V : Type u_1} → [Fintype V] → AstraA.Graph V → (V → ℝ) → Prop :=
+fun {V} [Fintype V] G w =>
+  ∀ (θ : ℝ),
+    0 ≤ θ →
+      θ ≤ 1 →
+        ∀ (f : V → ℝ),
+          (∀ (i : V), |f i - w i / 2| ≤ θ * w i / 8) →
+            ∑ i, f i = 1 / 2 →
+              ∃ P,
+                (∀ (i j : V), (1 - θ) * Astra.edge G w i j / 8 ≤ P i j ∧ P i j ≤ 50 * Astra.edge G w i j) ∧
+                  (∀ (i : V), ∑ j, P i j = f i) ∧ ∀ (j : V), ∑ i, P i j = w j - f j
+'Checkpoint.Profiles' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Checkpoint.Expands.{u_1} : {V : Type u_1} → [Fintype V] → AstraA.Graph V → (V → ℝ) → ℝ → Prop :=
+fun {V} [Fintype V] G w α =>
+  ∀ (x : V → ℝ),
+    0 ≤ x →
+      x ≤ w →
+        AstraA.Ind G x →
+          0 < AstraA.M x →
+            (∀ (i : V), 0 < x i → x i = w i) → 3 / (5 * α) * AstraA.M x < AstraA.M (AstraA.cut (AstraA.Near G x) w)
+'Checkpoint.Expands' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Checkpoint.Gate.{u_1} : {V : Type u_1} → [Fintype V] → AstraA.Graph V → (V → ℝ) → Prop :=
+fun {V} [Fintype V] G w =>
+  ∃ s,
+    Exchange.Half w s ∧
+      (Exchange.free w s).card ≤ 1 ∧
+        (∀ (u : Exchange.Vec V), Exchange.Half w u → AstraA.Q G s ≤ AstraA.Q G u) ∧
+          ∃ z,
+            Exchange.Pack (Checkpoint.matrix G) s (w - s) z Exchange.ca Exchange.cb ∧
+              Exchange.B (Checkpoint.matrix G) s w - 2 / 25 ≤
+                Exchange.gain (Checkpoint.matrix G) z Exchange.ca Exchange.cb
+'Checkpoint.Gate' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Checkpoint.sound : ∀ {V : Type u_1} [inst : Fintype V] {G : AstraA.Graph V} {w : V → ℝ},
+  AstraA.M w = 1 → Checkpoint.Gate G w → AstraA.Has G w (1 / 2) (1 / 50)
+'Checkpoint.sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Checkpoint.ConjecturedStep.{u_1} : {V : Type u_1} → [Fintype V] → AstraA.Graph V → Prop :=
+fun {V} [Fintype V] G =>
+  Checkpoint.Saturated G →
+    Checkpoint.Proper G →
+      ∀ (w : V → ℝ),
+        (∀ (i : V), 0 < w i) →
+          AstraA.M w = 1 →
+            ∀ (α : ℝ),
+              AstraA.MaxI G w α →
+                4 / 25 < α → α < 2 / 5 → Checkpoint.Profiles G w → Checkpoint.Expands G w α → Checkpoint.Gate G w
+'Checkpoint.ConjecturedStep' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Checkpoint.obstruction : ∀ {V : Type u_1} [inst : Fintype V] {G : AstraA.Graph V} {w : V → ℝ} {α : ℝ},
+  (∀ (i : V), 0 < w i) →
+    AstraA.M w = 1 →
+      AstraA.Hered G w →
+        AstraA.Fail G w →
+          AstraA.MaxI G w α →
+            4 / 25 < α ∧ α < 2 / 5 ∧ Checkpoint.Profiles G w ∧ Checkpoint.Expands G w α ∧ ¬Checkpoint.Gate G w
+'Checkpoint.obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Checkpoint.conditional : ∀ {V : Type u_1} [inst : Fintype V] {G : AstraA.Graph V} {w : V → ℝ},
+  Checkpoint.ConjecturedStep G →
+    Checkpoint.Saturated G →
+      Checkpoint.Proper G → (∀ (i : V), 0 < w i) → AstraA.M w = 1 → AstraA.Has G w (1 / 2) (1 / 50)
+'Checkpoint.conditional' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Exchange.free.{u_1} : {V : Type u_1} → [Fintype V] → Exchange.Vec V → Exchange.Vec V → Finset V :=
+fun {V} [Fintype V] c x => {i | 0 < x i ∧ x i < c i}
+'Exchange.free' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Exchange.move.{u_1} : {V : Type u_1} → Exchange.Vec V → V → V → ℝ → Exchange.Vec V :=
+fun {V} x i j u k => x k + u * ((if k = i then 1 else 0) - if k = j then 1 else 0)
+'Exchange.move' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Exchange.dist.{u_1} : {V : Type u_1} → Exchange.Vec V → Exchange.Vec V → V → V → ℝ :=
+fun {V} c x i j => Min.min (c i - x i) (x j)
+'Exchange.dist' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Exchange.face.{u_1} : {V : Type u_1} → [Fintype V] → Exchange.Vec V → Exchange.Vec V → Exchange.Vec V → Prop :=
+fun {V} [Fintype V] c x y => Exchange.Box c y ∧ ∑ k, y k = ∑ k, x k ∧ ∀ k ∉ Exchange.free c x, y k = x k
+'Exchange.face' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Exchange.endpoint : ∀ {V : Type u_1} [inst : Fintype V] {c x : Exchange.Vec V} {i j : V},
+  Exchange.Box c x →
+    i ∈ Exchange.free c x →
+      j ∈ Exchange.free c x →
+        i ≠ j →
+          0 < Exchange.dist c x i j ∧
+            Exchange.face c x (Exchange.move x i j (Exchange.dist c x i j)) ∧
+              (Exchange.free c (Exchange.move x i j (Exchange.dist c x i j))).card < (Exchange.free c x).card
+'Exchange.endpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Exchange.L.{u_1} : {V : Type u_1} → Exchange.Vec (V ⊕ V) → Exchange.Vec V :=
+fun {V} v i => v (Sum.inl i)
+'Exchange.L' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Exchange.R.{u_1} : {V : Type u_1} → Exchange.Vec (V ⊕ V) → Exchange.Vec (V ⊕ V) → Exchange.Vec V :=
+fun {V} c v i => c (Sum.inr i) - v (Sum.inr i)
+'Exchange.R' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Exchange.score.{u_1} : {V : Type u_1} →
+  [Fintype V] → (V → V → ℝ) → Exchange.Vec (V ⊕ V) → Exchange.Vec (V ⊕ V) → ℝ :=
+fun {V} [Fintype V] A c v => Exchange.B A (Exchange.L v) (Exchange.R c v)
+'Exchange.score' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Exchange.bend : ∀ {V : Type u_1} [inst : Fintype V] {A : V → V → ℝ},
+  (∀ (i j : V), 0 ≤ A i j) →
+    ∀ (c v : Exchange.Vec (V ⊕ V)) (i j : V ⊕ V) {u t : ℝ},
+      0 < u →
+        0 < t →
+          (u + t) * Exchange.score A c v ≤
+            t * Exchange.score A c (Exchange.move v i j u) + u * Exchange.score A c (Exchange.move v j i t)
+'Exchange.bend' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Exchange.vertices.{u_1} : {V : Type u_1} → [Fintype V] → Exchange.Vec V → ℝ → Type (max 0 u_1) :=
+fun {V} [Fintype V] c m => { v // Exchange.Box c v ∧ ∑ i, v i = m ∧ (Exchange.free c v).card ≤ 1 }
+'Exchange.vertices' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Exchange.finite_vertices : ∀ {V : Type u_1} [inst : Fintype V] (c : Exchange.Vec V) (m : ℝ),
+  Finite (Exchange.vertices c m)
+'Exchange.finite_vertices' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Exchange.encode.{u_1} : {V : Type u_1} → Exchange.Vec V → Exchange.Vec V → V ⊕ V → ℝ :=
+fun {V} a b => Sum.elim a b
+'Exchange.encode' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Exchange.inside : ∀ {V : Type u_1} [inst : Fintype V] {s t : Exchange.Vec V} {A : V → V → ℝ}
+  {v : Exchange.Vec (V ⊕ V)},
+  Exchange.Legal A s t (Exchange.L v) (Exchange.R (Exchange.encode s t) v) → Exchange.Box (Exchange.encode s t) v
+'Exchange.inside' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Exchange.face_legal : ∀ {V : Type u_1} [inst : Fintype V] {s t : Exchange.Vec V} {A : V → V → ℝ}
+  {v y : Exchange.Vec (V ⊕ V)},
+  Exchange.Legal A s t (Exchange.L v) (Exchange.R (Exchange.encode s t) v) →
+    Exchange.face (Exchange.encode s t) v y → Exchange.Legal A s t (Exchange.L y) (Exchange.R (Exchange.encode s t) y)
+'Exchange.face_legal' depends on axioms: [propext, Classical.choice, Quot.sound]
+inductive Exchange.Mix.{u_1} : {V : Type u_1} →
+  [Fintype V] → (V → V → ℝ) → Exchange.Vec V → Exchange.Vec V → Exchange.Vec V → Exchange.Vec V → Prop
+number of parameters: 5
+constructors:
+Exchange.Mix.leaf : ∀ {V : Type u_1} [inst : Fintype V] {A : V → V → ℝ} {s t : Exchange.Vec V} (a b : Exchange.Vec V),
+  Exchange.Legal A s t a b →
+    (Exchange.free (Exchange.encode s t) (Exchange.encode a (t - b))).card ≤ 1 → Exchange.Mix A s t a b
+Exchange.Mix.split : ∀ {V : Type u_1} [inst : Fintype V] {A : V → V → ℝ} {s t : Exchange.Vec V}
+  (a b a₁ b₁ a₂ b₂ : Exchange.Vec V) (u d : ℝ),
+  0 < u →
+    0 < d →
+      (∀ (i : V), (u + d) * a i = d * a₁ i + u * a₂ i) →
+        (∀ (i : V), (u + d) * b i = d * b₁ i + u * b₂ i) →
+          (u + d) * Exchange.B A a b ≤ d * Exchange.B A a₁ b₁ + u * Exchange.B A a₂ b₂ →
+            Exchange.Mix A s t a₁ b₁ → Exchange.Mix A s t a₂ b₂ → Exchange.Mix A s t a b
+'Exchange.Mix' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Exchange.split_all : ∀ {V : Type u_1} [inst : Fintype V] {s t : Exchange.Vec V} {A : V → V → ℝ}
+  {v : Exchange.Vec (V ⊕ V)},
+  (∀ (i j : V), 0 ≤ A i j) →
+    Exchange.Legal A s t (Exchange.L v) (Exchange.R (Exchange.encode s t) v) →
+      Exchange.Mix A s t (Exchange.L v) (Exchange.R (Exchange.encode s t) v)
+'Exchange.split_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Exchange.reduce_column : ∀ {V : Type u_1} [inst : Fintype V] {s t a b : Exchange.Vec V} {A : V → V → ℝ},
+  (∀ (i j : V), 0 ≤ A i j) → Exchange.Legal A s t a b → Exchange.Mix A s t a b
+'Exchange.reduce_column' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Exchange.Column.{u_1} : {V : Type u_1} →
+  [Fintype V] → (V → V → ℝ) → Exchange.Vec V → Exchange.Vec V → Type (max 0 u_1) :=
+fun {V} [Fintype V] A s t =>
+  { ab //
+    Exchange.Legal A s t ab.1 ab.2 ∧ (Exchange.free (Exchange.encode s t) (Exchange.encode ab.1 (t - ab.2))).card ≤ 1 }
+'Exchange.Column' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Exchange.finite_columns : ∀ {V : Type u_1} [inst : Fintype V] (A : V → V → ℝ) (s t : Exchange.Vec V),
+  Finite (Exchange.Column A s t)
+'Exchange.finite_columns' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Exchange.lift_dual : ∀ {V : Type u_1} [inst : Fintype V] {s t a b : Exchange.Vec V} {A : V → V → ℝ},
+  (∀ (i j : V), 0 ≤ A i j) →
+    Exchange.Legal A s t a b →
+      ∀ (u v : Exchange.Vec V) (q : ℝ),
+        (∀ (ab : Exchange.Column A s t),
+            Exchange.B A (↑ab).1 (↑ab).2 ≤ Exchange.dot (↑ab).1 u + Exchange.dot (↑ab).2 v + q) →
+          Exchange.B A a b ≤ Exchange.dot a u + Exchange.dot b v + q
+'Exchange.lift_dual' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Exchange.transfer : ∀ {V : Type u_1} [inst : Fintype V] {A : V → V → ℝ},
+  (∀ (i j : V), A i j = A j i) →
+    (∀ (i : V), A i i = 0) →
+      ∀ (s : Exchange.Vec V) (i j : V) (u : ℝ),
+        Exchange.Q A (Exchange.move s i j u) - Exchange.Q A s =
+          u * (Exchange.deg A s i - Exchange.deg A s j) - u ^ 2 * A i j
+'Exchange.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Exchange.cheaper : ∀ {V : Type u_1} [inst : Fintype V] {A : V → V → ℝ} {w s : Exchange.Vec V},
+  (∀ (i j : V), A i j = A j i) →
+    (∀ (i : V), A i i = 0) →
+      (∀ (i j : V), 0 ≤ A i j) →
+        Exchange.Half w s → ∃ z, Exchange.Half w z ∧ (Exchange.free w z).card ≤ 1 ∧ Exchange.Q A z ≤ Exchange.Q A s
+'Exchange.cheaper' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Exchange.attained : ∀ {V : Type u_1} [inst : Fintype V] {A : V → V → ℝ} {w : Exchange.Vec V},
+  (∀ (i j : V), A i j = A j i) →
+    (∀ (i : V), A i i = 0) →
+      (∀ (i j : V), 0 ≤ A i j) →
+        (∀ (i : V), 0 ≤ w i) →
+          ∑ i, w i = 1 →
+            ∃ s,
+              Exchange.Half w s ∧
+                (Exchange.free w s).card ≤ 1 ∧
+                  ∀ (z : Exchange.Vec V), Exchange.Half w z → Exchange.Q A s ≤ Exchange.Q A z
+'Exchange.attained' depends on axioms: [propext, Classical.choice, Quot.sound]
+@[reducible] def Exchange.Vec.{u_3} : Type u_3 → Type u_3 :=
+fun V => V → ℝ
+'Exchange.Vec' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Exchange.dot.{u_1} : {V : Type u_1} → [Fintype V] → Exchange.Vec V → Exchange.Vec V → ℝ :=
+fun {V} [Fintype V] x y => ∑ i, x i * y i
+'Exchange.dot' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Exchange.deg.{u_1} : {V : Type u_1} → [Fintype V] → (V → V → ℝ) → Exchange.Vec V → Exchange.Vec V :=
+fun {V} [Fintype V] A x i => ∑ j, A i j * x j
+'Exchange.deg' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Exchange.B.{u_1} : {V : Type u_1} → [Fintype V] → (V → V → ℝ) → Exchange.Vec V → Exchange.Vec V → ℝ :=
+fun {V} [Fintype V] A x y => Exchange.dot x (Exchange.deg A y)
+'Exchange.B' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Exchange.Q.{u_1} : {V : Type u_1} → [Fintype V] → (V → V → ℝ) → Exchange.Vec V → ℝ :=
+fun {V} [Fintype V] A x => Exchange.B A x x / 2
+'Exchange.Q' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Exchange.Half.{u_1} : {V : Type u_1} → [Fintype V] → Exchange.Vec V → Exchange.Vec V → Prop :=
+fun {V} [Fintype V] w s => (∀ (i : V), 0 ≤ s i ∧ s i ≤ w i) ∧ ∑ i, s i = 1 / 2
+'Exchange.Half' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Exchange.Box.{u_1} : {V : Type u_1} → Exchange.Vec V → Exchange.Vec V → Prop :=
+fun {V} s a => ∀ (i : V), 0 ≤ a i ∧ a i ≤ s i
+'Exchange.Box' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Exchange.Ind.{u_1} : {V : Type u_1} → (V → V → ℝ) → Exchange.Vec V → Prop :=
+fun {V} A a => ∀ (i j : V), a i ≠ 0 → a j ≠ 0 → A i j = 0
+'Exchange.Ind' depends on axioms: [propext, Classical.choice, Quot.sound]
+structure Exchange.Legal.{u_1} {V : Type u_1} [Fintype V] (A : V → V → ℝ) (s t a b : Exchange.Vec V) : Prop
+number of parameters: 7
+fields:
+  Exchange.Legal.left : Exchange.Box s a
+  Exchange.Legal.right : Exchange.Box t b
+  Exchange.Legal.eq : ∑ i, a i = ∑ i, b i
+  Exchange.Legal.ia : Exchange.Ind A a
+  Exchange.Legal.ib : Exchange.Ind A b
+constructor:
+  Exchange.Legal.mk.{u_1} {V : Type u_1} [Fintype V] {A : V → V → ℝ} {s t a b : Exchange.Vec V}
+    (left : Exchange.Box s a) (right : Exchange.Box t b) (eq : ∑ i, a i = ∑ i, b i) (ia : Exchange.Ind A a)
+    (ib : Exchange.Ind A b) : Exchange.Legal A s t a b
+'Exchange.Legal' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Exchange.OrderedAt.{u_1} : {V : Type u_1} →
+  [Fintype V] → (V → V → ℝ) → Exchange.Vec V → Exchange.Vec V → ℝ → Prop :=
+fun {V} [Fintype V] A s t l =>
+  (∀ (i : V), 0 < s i → Exchange.deg A s i ≤ l) ∧ ∀ (i : V), 0 < t i → l ≤ Exchange.deg A s i
+'Exchange.OrderedAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Exchange.p.{u_1} : {V : Type u_1} → [Fintype V] → (V → V → ℝ) → Exchange.Vec V → ℝ → Exchange.Vec V :=
+fun {V} [Fintype V] A s l i => Max.max (l - Exchange.deg A s i) 0
+'Exchange.p' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Exchange.r.{u_1} : {V : Type u_1} → [Fintype V] → (V → V → ℝ) → Exchange.Vec V → ℝ → Exchange.Vec V :=
+fun {V} [Fintype V] A s l i => Max.max (Exchange.deg A s i - l) 0
+'Exchange.r' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Exchange.symm : ∀ {V : Type u_1} [inst : Fintype V] {A : V → V → ℝ},
+  (∀ (i j : V), A i j = A j i) → ∀ (x y : Exchange.Vec V), Exchange.B A x y = Exchange.B A y x
+'Exchange.symm' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Exchange.zero : ∀ {V : Type u_1} [inst : Fintype V] {A : V → V → ℝ} {a : Exchange.Vec V},
+  Exchange.Ind A a → Exchange.B A a a = 0
+'Exchange.zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Exchange.subadd : ∀ {V : Type u_1} [inst : Fintype V] (A : V → V → ℝ) (s a b y : Exchange.Vec V),
+  Exchange.B A (s - a + b) y = Exchange.B A s y - Exchange.B A a y + Exchange.B A b y
+'Exchange.subadd' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Exchange.raw : ∀ {V : Type u_1} [inst : Fintype V] {A : V → V → ℝ} {a b : Exchange.Vec V},
+  (∀ (i j : V), A i j = A j i) →
+    Exchange.Ind A a →
+      Exchange.Ind A b →
+        ∀ (s : Exchange.Vec V),
+          Exchange.Q A (s - a + b) - Exchange.Q A s = Exchange.B A b s - Exchange.B A a s - Exchange.B A a b
+'Exchange.raw' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Exchange.prices : ∀ {V : Type u_1} [inst : Fintype V] {A : V → V → ℝ} {s t a b : Exchange.Vec V} {l : ℝ},
+  Exchange.OrderedAt A s t l →
+    Exchange.Box s a →
+      Exchange.Box t b →
+        ∑ i, a i = ∑ i, b i →
+          Exchange.dot a (Exchange.p A s l) + Exchange.dot b (Exchange.r A s l) = Exchange.B A b s - Exchange.B A a s
+'Exchange.prices' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Exchange.identity : ∀ {V : Type u_1} [inst : Fintype V] {A : V → V → ℝ} {s t a b : Exchange.Vec V} {l : ℝ},
+  (∀ (i j : V), A i j = A j i) →
+    Exchange.OrderedAt A s t l →
+      Exchange.Legal A s t a b →
+        Exchange.Q A (s - a + b) - Exchange.Q A s =
+          Exchange.dot a (Exchange.p A s l) + Exchange.dot b (Exchange.r A s l) - Exchange.B A a b
+'Exchange.identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Exchange.feasible : ∀ {V : Type u_1} [inst : Fintype V] {A : V → V → ℝ} {w s a b : Exchange.Vec V},
+  Exchange.Half w s → Exchange.Legal A s (w - s) a b → Exchange.Half w (s - a + b)
+'Exchange.feasible' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Exchange.Fits.{u_1, u_2} : {V : Type u_1} →
+  {K : Type u_2} → [Fintype K] → Exchange.Vec V → Exchange.Vec K → (K → Exchange.Vec V) → Prop :=
+fun {V} {K} [Fintype K] s z a => ∀ (i : V), ∑ k, z k * a k i ≤ s i
+'Exchange.Fits' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Exchange.budget : ∀ {V : Type u_1} {K : Type u_2} [inst : Fintype V] [inst_1 : Fintype K] {s : Exchange.Vec V}
+  {z : Exchange.Vec K} {x : K → Exchange.Vec V},
+  Exchange.Fits s z x →
+    ∀ {u : Exchange.Vec V}, (∀ (i : V), 0 ≤ u i) → ∑ k, z k * Exchange.dot (x k) u ≤ Exchange.dot s u
+'Exchange.budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+structure Exchange.Pack.{u_1, u_2} {V : Type u_1} {K : Type u_2} [Fintype V] [Fintype K] (A : V → V → ℝ)
+  (s t : Exchange.Vec V) (z : Exchange.Vec K) (x y : K → Exchange.Vec V) : Prop
+number of parameters: 10
+fields:
+  Exchange.Pack.pos : ∀ (k : K), 0 ≤ z k
+  Exchange.Pack.legal : ∀ (k : K), Exchange.Legal A s t (x k) (y k)
+  Exchange.Pack.left : Exchange.Fits s z x
+  Exchange.Pack.right : Exchange.Fits t z y
+constructor:
+  Exchange.Pack.mk.{u_1, u_2} {V : Type u_1} {K : Type u_2} [Fintype V] [Fintype K] {A : V → V → ℝ}
+    {s t : Exchange.Vec V} {z : Exchange.Vec K} {x y : K → Exchange.Vec V} (pos : ∀ (k : K), 0 ≤ z k)
+    (legal : ∀ (k : K), Exchange.Legal A s t (x k) (y k)) (left : Exchange.Fits s z x) (right : Exchange.Fits t z y) :
+    Exchange.Pack A s t z x y
+'Exchange.Pack' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Exchange.gain.{u_1, u_2} : {V : Type u_1} →
+  {K : Type u_2} →
+    [Fintype V] → [Fintype K] → (V → V → ℝ) → Exchange.Vec K → (K → Exchange.Vec V) → (K → Exchange.Vec V) → ℝ :=
+fun {V} {K} [Fintype V] [Fintype K] A z x y => ∑ k, z k * Exchange.B A (x k) (y k)
+'Exchange.gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Exchange.dual : ∀ {V : Type u_1} {K : Type u_2} [inst : Fintype V] [inst_1 : Fintype K] {A : V → V → ℝ}
+  {s t : Exchange.Vec V} {z : Exchange.Vec K} {x y : K → Exchange.Vec V},
+  Exchange.Pack A s t z x y →
+    ∀ {u v : Exchange.Vec V},
+      (∀ (i : V), 0 ≤ u i) →
+        (∀ (i : V), 0 ≤ v i) →
+          (∀ (k : K), Exchange.B A (x k) (y k) ≤ Exchange.dot (x k) u + Exchange.dot (y k) v) →
+            Exchange.gain A z x y ≤ Exchange.dot s u + Exchange.dot t v
+'Exchange.dual' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Exchange.total : ∀ {V : Type u_1} [inst : Fintype V] {A : V → V → ℝ} {w s : Exchange.Vec V} {l : ℝ},
+  (∀ (i j : V), A i j = A j i) →
+    ∑ i, w i = 1 →
+      Exchange.Half w s →
+        Exchange.OrderedAt A s (w - s) l →
+          Exchange.dot s (Exchange.p A s l) + Exchange.dot (w - s) (Exchange.r A s l) =
+            Exchange.B A s w - 4 * Exchange.Q A s
+'Exchange.total' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Exchange.packing : ∀ {V : Type u_1} {K : Type u_2} [inst : Fintype V] [inst_1 : Fintype K] {A : V → V → ℝ}
+  {w s : Exchange.Vec V} {l : ℝ} {z : Exchange.Vec K} {x y : K → Exchange.Vec V},
+  (∀ (i j : V), A i j = A j i) →
+    ∑ i, w i = 1 →
+      Exchange.Half w s →
+        Exchange.OrderedAt A s (w - s) l →
+          Exchange.Pack A s (w - s) z x y →
+            ∑ k, z k * (Exchange.Q A (s - x k + y k) - Exchange.Q A s) ≤
+              Exchange.B A s w - 4 * Exchange.Q A s - Exchange.gain A z x y
+'Exchange.packing' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Exchange.spike.{u_1} : {V : Type u_1} → V → ℝ → Exchange.Vec V :=
+fun {V} i m j => if j = i then m else 0
+'Exchange.spike' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Exchange.spike_ind : ∀ {V : Type u_1} {A : V → V → ℝ},
+  (∀ (i : V), A i i = 0) → ∀ (i : V) (m : ℝ), Exchange.Ind A (Exchange.spike i m)
+'Exchange.spike_ind' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Exchange.spike_box : ∀ {V : Type u_1} {s : Exchange.Vec V},
+  (∀ (i : V), 0 ≤ s i) → ∀ {i : V} {m : ℝ}, 0 ≤ m → m ≤ s i → Exchange.Box s (Exchange.spike i m)
+'Exchange.spike_box' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Exchange.order : ∀ {V : Type u_1} [inst : Fintype V] {A : V → V → ℝ} {w s : Exchange.Vec V},
+  (∀ (i j : V), A i j = A j i) →
+    (∀ (i : V), A i i = 0) →
+      (∀ (i j : V), 0 ≤ A i j) →
+        ∑ i, w i = 1 →
+          Exchange.Half w s →
+            (∀ (u : Exchange.Vec V), Exchange.Half w u → Exchange.Q A s ≤ Exchange.Q A u) →
+              ∃ l, Exchange.OrderedAt A s (w - s) l
+'Exchange.order' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Exchange.optimum_bound : ∀ {V : Type u_1} {K : Type u_2} [inst : Fintype V] [inst_1 : Fintype K] {A : V → V → ℝ}
+  {w s : Exchange.Vec V} {z : Exchange.Vec K} {x y : K → Exchange.Vec V},
+  (∀ (i j : V), A i j = A j i) →
+    (∀ (i : V), A i i = 0) →
+      (∀ (i j : V), 0 ≤ A i j) →
+        ∑ i, w i = 1 →
+          Exchange.Half w s →
+            (∀ (u : Exchange.Vec V), Exchange.Half w u → Exchange.Q A s ≤ Exchange.Q A u) →
+              Exchange.Pack A s (w - s) z x y → Exchange.gain A z x y ≤ Exchange.B A s w - 4 * Exchange.Q A s
+'Exchange.optimum_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Exchange.gate_min : ∀ {V : Type u_1} {K : Type u_2} [inst : Fintype V] [inst_1 : Fintype K] {A : V → V → ℝ}
+  {w s : Exchange.Vec V} {z : Exchange.Vec K} {x y : K → Exchange.Vec V},
+  (∀ (i j : V), A i j = A j i) →
+    (∀ (i : V), A i i = 0) →
+      (∀ (i j : V), 0 ≤ A i j) →
+        ∑ i, w i = 1 →
+          Exchange.Half w s →
+            (∀ (u : Exchange.Vec V), Exchange.Half w u → Exchange.Q A s ≤ Exchange.Q A u) →
+              Exchange.Pack A s (w - s) z x y →
+                Exchange.B A s w - 2 / 25 ≤ Exchange.gain A z x y → Exchange.Q A s ≤ 1 / 50
+'Exchange.gate_min' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Exchange.gate_four : ∀ {V : Type u_1} {K : Type u_2} [inst : Fintype V] [inst_1 : Fintype K] {A : V → V → ℝ}
+  {w s : Exchange.Vec V} {l : ℝ} {z : Exchange.Vec K} {x y : K → Exchange.Vec V},
+  (∀ (i j : V), A i j = A j i) →
+    ∑ i, w i = 1 →
+      Exchange.Half w s →
+        Exchange.OrderedAt A s (w - s) l →
+          Exchange.Pack A s (w - s) z x y →
+            Exchange.B A s w - 2 / 25 ≤ Exchange.gain A z x y →
+              ∑ k, z k ≤ 4 → ∃ u, Exchange.Half w u ∧ Exchange.Q A u ≤ 1 / 50
+'Exchange.gate_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+@[instance_reducible] def Exchange.colType.{u_1} : {V : Type u_1} →
+  [inst : Fintype V] → (A : V → V → ℝ) → (s t : Exchange.Vec V) → Fintype (Exchange.Column A s t) :=
+fun {V} [Fintype V] A s t => Fintype.ofFinite (Exchange.Column A s t)
+'Exchange.colType' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Exchange.ca.{u_1} : {V : Type u_1} →
+  [inst : Fintype V] → {A : V → V → ℝ} → {s t : Exchange.Vec V} → Exchange.Column A s t → Exchange.Vec V :=
+fun {V} [Fintype V] {A} {s t} c => (↑c).1
+'Exchange.ca' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Exchange.cb.{u_1} : {V : Type u_1} →
+  [inst : Fintype V] → {A : V → V → ℝ} → {s t : Exchange.Vec V} → Exchange.Column A s t → Exchange.Vec V :=
+fun {V} [Fintype V] {A} {s t} c => (↑c).2
+'Exchange.cb' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Exchange.val.{u_1} : {V : Type u_1} →
+  [inst : Fintype V] →
+    {A : V → V → ℝ} → {s t : Exchange.Vec V} → Exchange.Vec (Exchange.Column A s t) → (Exchange.Column A s t → ℝ) → ℝ :=
+fun {V} [Fintype V] {A} {s t} u f => ∑ c, u c * f c
+'Exchange.val' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Exchange.combine_val : ∀ {V : Type u_1} [inst : Fintype V] {A : V → V → ℝ} {s t : Exchange.Vec V}
+  (u v : Exchange.Vec (Exchange.Column A s t)) {x y : ℝ},
+  0 < x →
+    0 < y →
+      ∀ (f : Exchange.Column A s t → ℝ),
+        (x + y) * Exchange.val (fun c => (y * u c + x * v c) / (x + y)) f = y * Exchange.val u f + x * Exchange.val v f
+'Exchange.combine_val' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Exchange.decompose : ∀ {V : Type u_1} [inst : Fintype V] {A : V → V → ℝ} {s t a b : Exchange.Vec V},
+  Exchange.Mix A s t a b →
+    ∃ u,
+      (∀ (c : Exchange.Column A s t), 0 ≤ u c) ∧
+        (Exchange.val u fun x => 1) = 1 ∧
+          (∀ (i : V), (Exchange.val u fun c => Exchange.ca c i) = a i) ∧
+            (∀ (i : V), (Exchange.val u fun c => Exchange.cb c i) = b i) ∧
+              Exchange.B A a b ≤ Exchange.val u fun c => Exchange.B A (Exchange.ca c) (Exchange.cb c)
+'Exchange.decompose' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Exchange.finite_reduction : ∀ {V : Type u_1} {K : Type u_2} [inst : Fintype V] [inst_1 : Fintype K] {A : V → V → ℝ}
+  {s t : Exchange.Vec V} {z : Exchange.Vec K} {x y : K → Exchange.Vec V},
+  (∀ (i j : V), 0 ≤ A i j) →
+    Exchange.Pack A s t z x y →
+      ∃ u,
+        Exchange.Pack A s t u Exchange.ca Exchange.cb ∧
+          ∑ c, u c = ∑ k, z k ∧ Exchange.gain A z x y ≤ Exchange.gain A u Exchange.ca Exchange.cb
+'Exchange.finite_reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+@AstraA.edge_bound : ∀ {V : Type u_1} [inst : Fintype V] {w : V → ℝ} {G : AstraA.Graph V} {b : ℝ},
+  0 ≤ w → 0 ≤ b → (∀ (i j : V), G.adj i j → AstraA.D G w i + AstraA.D G w j ≤ b) → AstraA.Q G w ≤ AstraA.M w * b / 4
+'AstraA.edge_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+@AstraA.negQ : ∀ {V : Type u_1} [inst : Fintype V] {w : V → ℝ} (G : AstraA.Graph V), 0 ≤ w → 0 ≤ AstraA.Q G w
+'AstraA.negQ' depends on axioms: [propext, Classical.choice, Quot.sound]
+@AstraA.forced_cost : ∀ {V : Type u_1} [inst : Fintype V] {w x : V → ℝ} {G : AstraA.Graph V} {r : V → ℝ},
+  0 ≤ x →
+    0 ≤ r →
+      x + r ≤ w →
+        AstraA.Ind G x →
+          AstraA.M x ≤ 2 * AstraA.M w / 5 →
+            3 * AstraA.M w / 5 ≤ AstraA.M x + AstraA.M r →
+              0 < AstraA.M w →
+                ¬AstraA.Has G w (3 * AstraA.M w / 5) (AstraA.M w ^ 2 / 20) →
+                  AstraA.M r * (4 * AstraA.M x / 5 - 2 * AstraA.M w / 25) < AstraA.E G x r + AstraA.Q G r
+'AstraA.forced_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+@AstraA.small : ∀ {V : Type u_1} [inst : Fintype V] {w : V → ℝ} {G : AstraA.Graph V} {a : ℝ},
+  AstraA.MaxI G w a →
+    0 ≤ w →
+      0 < AstraA.M w →
+        a ≤ 2 * AstraA.M w / 5 →
+          AstraA.Has G w (AstraA.M w / 2) (AstraA.M w ^ 2 / 50) →
+            AstraA.Has G w (3 * AstraA.M w / 5) (AstraA.M w ^ 2 / 20)
+'AstraA.small' depends on axioms: [propext, Classical.choice, Quot.sound]
+@AstraA.raiseQuota : ∀ {V : Type u_1} [inst : Fintype V] {w x : V → ℝ} {G : AstraA.Graph V} {h a : ℝ},
+  AstraA.MaxI G w a →
+    0 ≤ w → 0 ≤ x → x ≤ w → AstraA.M x ≤ h → h ≤ AstraA.M w → AstraA.Has G w h (AstraA.Q G x + (h - AstraA.M x) * a)
+'AstraA.raiseQuota' depends on axioms: [propext, Classical.choice, Quot.sound]
+@AstraA.quota5 : ∀ {V : Type u_1} [inst : Fintype V] {w : V → ℝ} {G : AstraA.Graph V} {h : ℝ},
+  0 ≤ w →
+    AstraA.Has G w (AstraA.M w / 2) (AstraA.M w ^ 2 / 50) →
+      3 * AstraA.M w / 5 ≤ h → h ≤ AstraA.M w → AstraA.Has G w h (AstraA.M w * (h - AstraA.M w / 2) / 2)
+'AstraA.quota5' depends on axioms: [propext, Classical.choice, Quot.sound]

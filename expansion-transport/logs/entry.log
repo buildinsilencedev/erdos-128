@@ -1,0 +1,197 @@
+Clean stage /tmp/tmp.8KDGVJlXOy
+Lean (version 4.35.0-rc2, x86_64-unknown-linux-gnu, commit 11acb17ec6b07a8f9e9173e6845197929540936b, Release)
+mathlib 065356127b1dc0016f66b7283ce0ce2c4055aa55 8f17380c0c5237547f376eb25b73ea6f547cbbf0 8f17380c0c5237547f376eb25b73ea6f547cbbf0 True
+plausible e50948299c4dc4a4c21b1c34b6a6a4fddc19f912 e73ed9356de9be8261640ac37ec5c14350d3159f e73ed9356de9be8261640ac37ec5c14350d3159f True
+LeanSearchClient 95e037bfdc31d3916ac615446847fb01960e2719 a1e9d7704717d847ace3abfc3bb6e984b0532259 a1e9d7704717d847ace3abfc3bb6e984b0532259 True
+importGraph 10930f8138f0462dbd744a91fc03a16fae0e046f 4042a53873c2a95112084eac8770783fe9b27a81 4042a53873c2a95112084eac8770783fe9b27a81 True
+proofwidgets 4c70ac059693669e5756e32a7a94b57ee1e99dc5 af8045b5822bcdbc44d1bb58dd5f5824e3420e83 af8045b5822bcdbc44d1bb58dd5f5824e3420e83 True
+aesop 75d936c7af167cc93fac0d31237682fc2204591d cb4860b2896351f52c7a73380e6e5fe57a5222ed cb4860b2896351f52c7a73380e6e5fe57a5222ed True
+Qq 786b7acdca7eb4e9c76c5d1d5bd810e7e5c56334 d2e99db2e71399c784208ddc420a379f13a0dc16 d2e99db2e71399c784208ddc420a379f13a0dc16 True
+batteries ed9b316aabe389fec1ef43c3326ab48c7e59be42 4c2660a0ef2d2011e450f4fee136282925c41092 4c2660a0ef2d2011e450f4fee136282925c41092 True
+Cli 2842b9871b04862f944c032e34052cb9448ccb71 43850f62942e53e01fbfbbebf83c57432b18ac34 43850f62942e53e01fbfbbebf83c57432b18ac34 True
+ℹ [1049/1063] Built B.Flow (5.0s)
+info: B/Flow.lean:168:0: 'Astra.transport' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: B/Flow.lean:169:0: @transport : ∀ {V : Type u_2} [inst : Fintype V] [inst_1 : DecidableEq V] (r c : V → ℝ) (L U : V → V → ℝ),
+  ∑ i, r i = ∑ i, c i →
+    (∀ (i j : V), L i j ≤ U i j) →
+      (∀ (X Y : Finset V), ∑ i ∈ X, r i + ∑ j ∈ Y, c j - ∑ i, r i ≤ rect U X Y - rect L Xᶜ Yᶜ) →
+        ∃ P, (∀ (i j : V), L i j ≤ P i j ∧ P i j ≤ U i j) ∧ (∀ (i : V), ∑ j, P i j = r i) ∧ ∀ (j : V), ∑ i, P i j = c j
+✔ [1050/1063] Built Exchange (5.8s)
+ℹ [1051/1063] Built B.Common (4.8s)
+info: B/Common.lean:86:0: def Astra.budget.{u_1} : {V : Type u_1} → [Fintype V] → [DecidableEq V] → ℝ → (V → ℝ) → Finset V → Finset V → ℝ :=
+fun {V} [Fintype V] [DecidableEq V] θ w X Y =>
+  -(mass w (X ∪ Y)ᶜ - mass w (X ∩ Y)) / 2 +
+    θ *
+        min (mass w (X \ Y) + mass w (Y \ X))
+          (2 * min (mass w (X \ Y)) (mass w (Y \ X)) + mass w (X ∩ Y) + mass w (X ∪ Y)ᶜ) /
+      8
+info: B/Common.lean:87:0: def Astra.cuts.{u_1} : {V : Type u_1} → [Fintype V] → [DecidableEq V] → ℝ → (V → ℝ) → (V → V → ℝ) → Prop :=
+fun {V} [Fintype V] [DecidableEq V] θ w M =>
+  ∀ (X Y : Finset V), budget θ w X Y + (1 - θ) * rect M Xᶜ Yᶜ / 8 ≤ 50 * rect M X Y
+info: B/Common.lean:88:0: @profileTransport : ∀ {V : Type u_2} [inst : Fintype V] [inst_1 : DecidableEq V] (θ : ℝ) (w f : V → ℝ) (M : V → V → ℝ),
+  0 ≤ θ →
+    ∑ i, w i = 1 →
+      ∑ i, f i = 1 / 2 →
+        (∀ (i : V), |f i - w i / 2| ≤ θ * w i / 8) →
+          (∀ (i j : V), 0 ≤ M i j) →
+            cuts θ w M →
+              ∃ P,
+                (∀ (i j : V), (1 - θ) * M i j / 8 ≤ P i j ∧ P i j ≤ 50 * M i j) ∧
+                  (∀ (i : V), ∑ j, P i j = f i) ∧ ∀ (j : V), ∑ i, P i j = w j - f j
+info: B/Common.lean:89:0: 'Astra.profileTransport' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [1052/1063] Built Columns (4.5s)
+✔ [1053/1063] Built A.Expansion (11s)
+ℹ [1054/1063] Built B.Scalar (11s)
+info: B/Scalar.lean:200:0: inductive Astra.Price : ℝ → ℝ → ℝ → ℝ → Prop
+number of parameters: 2
+constructors:
+Astra.Price.half : ∀ {m a : ℝ}, Price m a 0 (m ^ 2 / 50)
+Astra.Price.full : ∀ {m a : ℝ}, Price m a (m / 2) (m ^ 2 / 4)
+Astra.Price.deg : ∀ {m a : ℝ} (v : ℝ), 0 ≤ v → v ≤ m / 2 → Price m a v ((m - 2 * v) ^ 2 / 50 + a * v)
+Astra.Price.mantel : ∀ {m a : ℝ} (v : ℝ), 0 ≤ v → v ≤ m / 2 → Price m a v ((m - 2 * v) ^ 2 / 50 + m * v / 2)
+Astra.Price.large : ∀ {m a : ℝ} (v : ℝ), m / 10 ≤ v → v ≤ m / 2 → Price m a v (m * v / 2)
+Astra.Price.thin : ∀ {m a : ℝ} (v : ℝ), 0 ≤ v → v ≤ m / 10 → Price m a v (5 * (m + 2 * v) ^ 2 / 144)
+info: B/Scalar.lean:201:0: @fiveCases : ∀ {x y p q T D e a b : ℝ},
+  0 ≤ x →
+    x ≤ y →
+      0 ≤ p →
+        0 < q →
+          T = x + y + 2 * q + 2 * p →
+            4 * D ≤ x + p - 3 * q →
+              0 ≤ D →
+                8 * D ≤ x + y - 8 * q →
+                  0 ≤ e →
+                    T ^ 2 < 50 * e ∨ 3 * T * (b + p - 2 * T / 5) ≤ 20 * e →
+                      (∀ (v w E F : ℝ), v + w = q → Price x a v E → Price y b w F → T ^ 2 < 50 * (E + F + e)) →
+                        T * D < 50 * e
+info: B/Scalar.lean:202:0: 'Astra.fiveCases' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: B/Scalar.lean:203:0: @scalarCut : ∀ {x y p c e ec a b θ : ℝ},
+  0 ≤ x →
+    x ≤ y →
+      0 ≤ p →
+        0 ≤ c →
+          x + y + p + c = 1 →
+            0 ≤ e →
+              ec ≤ 2 * (x + c) / 5 →
+                (y < 1 → 1 < x ^ 2 + y ^ 2 + 20 * max 0 ((c - p) / 2) + 50 * e) →
+                  1 < 50 * e ∨ 3 * (b + p - 2 / 5) ≤ 20 * e →
+                    (y < 1 →
+                        ∀ (v w E F : ℝ), v + w = (c - p) / 2 → Price x a v E → Price y b w F → 1 < 50 * (E + F + e)) →
+                      0 ≤ θ →
+                        θ ≤ 1 →
+                          -(c - p) / 2 + θ * min (x + y) (2 * x + p + c) / 8 + (1 - θ) * ec / 8 ≤ 50 * e ∧
+                            (0 < -(c - p) / 2 + min (x + y) (2 * x + p + c) / 8 ∨
+                                p < c ∧ 0 ≤ -(c - p) / 2 + min (x + y) (2 * x + p + c) / 8 →
+                              -(c - p) / 2 + min (x + y) (2 * x + p + c) / 8 < 50 * e)
+info: B/Scalar.lean:204:0: 'Astra.scalarCut' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [1055/1063] Built FiniteLP (1.7s)
+✔ [1056/1063] Built Corners (1.9s)
+ℹ [1057/1063] Built A.Reserve (2.9s)
+info: A/Reserve.lean:156:0: 'AstraA.existsMaxI' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: A/Reserve.lean:157:0: 'AstraA.quota4' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: A/Reserve.lean:158:0: 'AstraA.mantel' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: A/Reserve.lean:159:0: 'AstraA.quota' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: A/Reserve.lean:160:0: 'AstraA.large' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: A/Reserve.lean:161:0: 'AstraA.razborov' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: A/Reserve.lean:162:0: 'AstraA.bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: A/Reserve.lean:163:0: 'AstraA.expansion' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: A/Reserve.lean:164:0: 'AstraA.symmetricReserve' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [1058/1063] Built B.Restore (3.3s)
+info: B/Restore.lean:153:0: @restore : ∀ {V : Type u_2} [inst : Fintype V] [inst_1 : DecidableEq V] {M : V → V → ℝ},
+  (∀ (i j : V), 0 ≤ M i j) →
+    (∀ (i j : V), M i j = M j i) →
+      ∀ (X Y : Finset V) {s : V → ℝ}, box univ s → cost M s ≤ cost (deleted M X Y) s + rect M X Y
+info: B/Restore.lean:154:0: 'Astra.restore' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: B/Restore.lean:155:0: @combine : ∀ {V : Type u_2} [inst : Fintype V] [inst_1 : DecidableEq V] {w : V → ℝ} {M : V → V → ℝ},
+  (∀ (i j : V), 0 ≤ M i j) →
+    (∀ (i j : V), M i j = M j i) →
+      (∀ (i : V), ∑ j, M i j ≤ 2 * w i / 5) →
+        noHalf w M →
+          ∀ {X Y : Finset V} {u v : V → ℝ},
+            box (X \ Y) u →
+              box (Y \ X) v →
+                ∀ {p c : ℝ},
+                  0 ≤ p →
+                    p ≤ mass w (X ∩ Y) →
+                      0 ≤ c →
+                        c ≤ mass w (X ∪ Y)ᶜ →
+                          wt w u + wt w v + p + c = 1 / 2 → 1 / 50 < cost M u + cost M v + rect M X Y + 2 * c / 5
+info: B/Restore.lean:156:0: 'Astra.combine' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [1059/1063] Built Quota (4.3s)
+ℹ [1060/1063] Built B.Graph (2.6s)
+info: B/Graph.lean:191:0: def Astra.edge.{u_1} : {V : Type u_1} → Graph V → (V → ℝ) → V → V → ℝ :=
+fun {V} G w i j => if G.adj i j then w i * w j else 0
+info: B/Graph.lean:192:0: def Astra.del.{u_1} : {V : Type u_1} → [DecidableEq V] → Graph V → Finset V → Finset V → Graph V :=
+fun {V} [DecidableEq V] G X Y =>
+  { adj := fun i j => G.adj i j ∧ ¬(i ∈ X ∧ j ∈ Y ∨ i ∈ Y ∧ j ∈ X), symm := ⋯, free := ⋯ }
+info: B/Graph.lean:193:0: 'Astra.priceWitness' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: B/Graph.lean:194:0: 'Astra.deletion_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [1061/1063] Built B.Rectangle (2.9s)
+info: B/Rectangle.lean:110:0: structure AstraA.Graph.{u_2} (V : Type u_2) : Type u_2
+number of parameters: 1
+fields:
+  AstraA.Graph.adj : V → V → Prop
+  AstraA.Graph.symm : ∀ {i j : V}, self.adj i j → self.adj j i
+  AstraA.Graph.free : ∀ {i j k : V}, self.adj i j → self.adj i k → self.adj j k → False
+constructor:
+  AstraA.Graph.mk.{u_2} {V : Type u_2} (adj : V → V → Prop) (symm : ∀ {i j : V}, adj i j → adj j i)
+    (free : ∀ {i j k : V}, adj i j → adj i k → adj j k → False) : Graph V
+info: B/Rectangle.lean:111:0: def AstraA.M.{u_1} : {V : Type u_1} → [Fintype V] → (V → ℝ) → ℝ :=
+fun {V} [Fintype V] x => ∑ i, x i
+info: B/Rectangle.lean:112:0: def AstraA.Has.{u_1} : {V : Type u_1} → [Fintype V] → Graph V → (V → ℝ) → ℝ → ℝ → Prop :=
+fun {V} [Fintype V] G w h b => ∃ x, 0 ≤ x ∧ x ≤ w ∧ M x = h ∧ Q G x ≤ b
+info: B/Rectangle.lean:113:0: def AstraA.Hered.{u_1} : {V : Type u_1} → [Fintype V] → Graph V → (V → ℝ) → Prop :=
+fun {V} [Fintype V] G w => ∀ (x : V → ℝ), 0 ≤ x → x ≤ w → (∃ i, x i = 0 ∧ 0 < w i) → Has G x (M x / 2) (M x ^ 2 / 50)
+info: B/Rectangle.lean:114:0: def AstraA.Fail.{u_1} : {V : Type u_1} → [Fintype V] → Graph V → (V → ℝ) → Prop :=
+fun {V} [Fintype V] G w => ¬Has G w (1 / 2) (1 / 50)
+info: B/Rectangle.lean:115:0: def AstraA.Q.{u_1} : {V : Type u_1} → [Fintype V] → Graph V → (V → ℝ) → ℝ :=
+fun {V} [Fintype V] G x => E G x x / 2
+info: B/Rectangle.lean:116:0: def AstraA.E.{u_1} : {V : Type u_1} → [Fintype V] → Graph V → (V → ℝ) → (V → ℝ) → ℝ :=
+fun {V} [Fintype V] G x y => ∑ i, x i * D G y i
+info: B/Rectangle.lean:117:0: def AstraA.D.{u_1} : {V : Type u_1} → [Fintype V] → Graph V → (V → ℝ) → V → ℝ :=
+fun {V} [Fintype V] G x i => M (cut (G.adj i) x)
+info: B/Rectangle.lean:118:0: def AstraA.cut.{u_1} : {V : Type u_1} → (V → Prop) → (V → ℝ) → V → ℝ :=
+fun {V} p x i => if p i then x i else 0
+info: B/Rectangle.lean:119:0: def Astra.rect.{u_1} : {V : Type u_1} → (V → V → ℝ) → Finset V → Finset V → ℝ :=
+fun {V} U X Y => ∑ i ∈ X, ∑ j ∈ Y, U i j
+info: B/Rectangle.lean:120:0: def Astra.edge.{u_1} : {V : Type u_1} → Graph V → (V → ℝ) → V → V → ℝ :=
+fun {V} G w i j => if G.adj i j then w i * w j else 0
+info: B/Rectangle.lean:121:0: def Astra.mass.{u_1} : {V : Type u_1} → (V → ℝ) → Finset V → ℝ :=
+fun {V} w X => ∑ i ∈ X, w i
+info: B/Rectangle.lean:122:0: def Astra.budget.{u_1} : {V : Type u_1} → [Fintype V] → [DecidableEq V] → ℝ → (V → ℝ) → Finset V → Finset V → ℝ :=
+fun {V} [Fintype V] [DecidableEq V] θ w X Y =>
+  -(mass w (X ∪ Y)ᶜ - mass w (X ∩ Y)) / 2 +
+    θ *
+        min (mass w (X \ Y) + mass w (Y \ X))
+          (2 * min (mass w (X \ Y)) (mass w (Y \ X)) + mass w (X ∩ Y) + mass w (X ∪ Y)ᶜ) /
+      8
+info: B/Rectangle.lean:123:0: @rectangle : ∀ {V : Type u_2} [inst : Fintype V] [inst_1 : DecidableEq V] {G : Graph V} {w : V → ℝ} {θ : ℝ},
+  (∀ (i : V), 0 < w i) →
+    M w = 1 →
+      Hered G w →
+        Fail G w →
+          0 ≤ θ →
+            θ ≤ 1 →
+              ∀ (X Y : Finset V),
+                budget θ w X Y + (1 - θ) * rect (edge G w) Xᶜ Yᶜ / 8 ≤ 50 * rect (edge G w) X Y ∧
+                  (0 < budget 1 w X Y ∨ mass w (X ∩ Y) < mass w (X ∪ Y)ᶜ ∧ 0 ≤ budget 1 w X Y →
+                    budget 1 w X Y < 50 * rect (edge G w) X Y)
+info: B/Rectangle.lean:124:0: 'Astra.rectangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: B/Rectangle.lean:125:0: @boundedTransport : ∀ {V : Type u_2} [inst : Fintype V] [DecidableEq V] {G : Graph V} {w : V → ℝ} {θ : ℝ},
+  (∀ (i : V), 0 < w i) →
+    M w = 1 →
+      Hered G w →
+        Fail G w →
+          0 ≤ θ →
+            θ ≤ 1 →
+              ∀ (f : V → ℝ),
+                (∀ (i : V), |f i - w i / 2| ≤ θ * w i / 8) →
+                  ∑ i, f i = 1 / 2 →
+                    ∃ P,
+                      (∀ (i j : V), (1 - θ) * edge G w i j / 8 ≤ P i j ∧ P i j ≤ 50 * edge G w i j) ∧
+                        (∀ (i : V), ∑ j, P i j = f i) ∧ ∀ (j : V), ∑ i, P i j = w j - f j
+info: B/Rectangle.lean:126:0: 'Astra.boundedTransport' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [1062/1063] Built Bridge (1.6s)
+Build completed successfully (1063 jobs).
+Clean transitive audits: 181 public declarations in 14 files
+Exact entry point and archived certificates reproduced byte for byte.
