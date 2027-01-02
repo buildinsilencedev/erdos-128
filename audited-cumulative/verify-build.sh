@@ -8,5 +8,5 @@ lake exe cache get
 lake build
 audit=$(mktemp)
 lake env lean Audit.lean > "$audit" 2>&1
-python3 -B audit17.py "$audit"
+python3 -B auditXXV.py "$audit"
 if grep -E 'warning:|error:' "$audit"; then exit 1; fi

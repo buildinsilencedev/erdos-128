@@ -1,3 +1,49 @@
+import Flow25
+import Assembly25
+import Overflow25
+import Matching25
+import Payment25
+import Lift25
+import Pivot25
+import Saddle24
+import Reserve24
+import Cover24
+import Assembly23
+import Quota23
+import Grow23
+import Product23
+import Joint23
+import Fill23
+import Charge22
+import Dual22
+import Jet22
+import Restore22
+import Hered22
+import Pack22
+import Window21
+import Tie21
+import Cut21
+import Joint21
+import Pressure21
+import Premium21
+import Expose20
+import Sync20
+import Path20
+import Cover20
+import Cone19
+import Path19
+import Joint19
+import Tangent19
+import Root19
+import Motion18
+import Seam18
+import Directed18
+import Law18
+import Core17
+import Withdrawal17
+import Interior17
+import Variation17
+import Envelope17
 import Ball16
 import Contact16
 import Boundary16
@@ -238,6 +284,22 @@ set_option pp.proofs false
 #print axioms AuditXII.corr
 #check @AuditXII.full48
 #print axioms AuditXII.full48
+#check @AuditXXIII.twoPartial
+#print axioms AuditXXIII.twoPartial
+#check @AuditXXIII.twoStage
+#print axioms AuditXXIII.twoStage
+#check @AuditXXIII.X4
+#print axioms AuditXXIII.X4
+#check @AuditXXIII.X17reverse
+#print axioms AuditXXIII.X17reverse
+#check @AuditXXIII.correctionPrice
+#print axioms AuditXXIII.correctionPrice
+#check @AuditXXIII.D4
+#print axioms AuditXXIII.D4
+#check @AuditXXV.bothSigns
+#print axioms AuditXXV.bothSigns
+#check @AuditXXV.aggregate
+#print axioms AuditXXV.aggregate
 #check @Pressure.sequence
 #print axioms Pressure.sequence
 #print PivotIX.avg
@@ -478,6 +540,30 @@ set_option pp.proofs false
 #print axioms Pooling.strictLoss
 #check @Pooling.clebsch
 #print axioms Pooling.clebsch
+#check @AuditXXII.B2
+#print axioms AuditXXII.B2
+#check @AuditXXII.B3
+#print axioms AuditXXII.B3
+#check @AuditXXII.B5
+#print axioms AuditXXII.B5
+#check @AuditXXII.B6
+#print axioms AuditXXII.B6
+#check @AuditXXII.B7
+#print axioms AuditXXII.B7
+#check @AuditXXII.B1
+#print axioms AuditXXII.B1
+#check @AuditXXII.wholeCut
+#print axioms AuditXXII.wholeCut
+#check @AuditXXII.singleDisagreement
+#print axioms AuditXXII.singleDisagreement
+#check @AuditXXII.ratio100
+#print axioms AuditXXII.ratio100
+#check @AuditXXII.B8
+#print axioms AuditXXII.B8
+#check @AuditXXII.selected
+#print axioms AuditXXII.selected
+#check @AuditXXII.localProduct
+#print axioms AuditXXII.localProduct
 #print AuditXV.charge
 #print axioms AuditXV.charge
 #check @AuditXV.allocation
@@ -678,6 +764,10 @@ set_option pp.proofs false
 #print axioms ExactLaw.averageBox
 #check @ExactLaw.compression
 #print axioms ExactLaw.compression
+#check @AuditXIX.arcLimit
+#print axioms AuditXIX.arcLimit
+#check @AuditXIX.smallerLaw
+#print axioms AuditXIX.smallerLaw
 #print ExactLaw.Law
 #print axioms ExactLaw.Law
 #print ExactLaw.mean
@@ -732,6 +822,40 @@ set_option pp.proofs false
 #print axioms Pressure.cost
 #check @Pressure.law
 #print axioms Pressure.law
+#check @AuditXVII.commonDonor
+#print axioms AuditXVII.commonDonor
+#check @AuditXVII.sameTime
+#print axioms AuditXVII.sameTime
+#check @AuditXVII.mixedEntries
+#print axioms AuditXVII.mixedEntries
+#check @AuditXVII.firstZero
+#print axioms AuditXVII.firstZero
+#check @AuditXVII.coreK2
+#print axioms AuditXVII.coreK2
+#check @AuditXVII.coreK5
+#print axioms AuditXVII.coreK5
+#check @AuditXVII.neighborK9
+#print axioms AuditXVII.neighborK9
+#check @AuditXVII.replacementK10
+#print axioms AuditXVII.replacementK10
+#check @AuditXVII.returnQuota
+#print axioms AuditXVII.returnQuota
+#check @AuditXVII.lowerJ1
+#print axioms AuditXVII.lowerJ1
+#check @AuditXVII.upperJ1
+#print axioms AuditXVII.upperJ1
+#check @AuditXVII.rowK3
+#print axioms AuditXVII.rowK3
+#check @AuditXVII.incidenceK4
+#print axioms AuditXVII.incidenceK4
+#check @AuditXVII.rewardK4
+#print axioms AuditXVII.rewardK4
+#check @AuditXVII.strictNeighborK6
+#print axioms AuditXVII.strictNeighborK6
+#check @AuditXVII.swapInterval
+#print axioms AuditXVII.swapInterval
+#check @AuditXVII.partnerSingleton
+#print axioms AuditXVII.partnerSingleton
 #check @Exchange.transfer
 #print axioms Exchange.transfer
 #check @Exchange.cheaper
@@ -750,6 +874,48 @@ set_option pp.proofs false
 #print axioms CenterXI.correction
 #check @CenterXI.clebsch
 #print axioms CenterXI.clebsch
+#check @AuditXX.firstContact
+#print axioms AuditXX.firstContact
+#check @AuditXX.M8
+#print axioms AuditXX.M8
+#check @AuditXX.capDual
+#print axioms AuditXX.capDual
+#check @AuditXX.exactDual
+#print axioms AuditXX.exactDual
+#check @AuditXX.M9
+#print axioms AuditXX.M9
+#check @AuditXX.M2
+#print axioms AuditXX.M2
+#check @AuditXX.M5
+#print axioms AuditXX.M5
+#check @AuditXX.edgeWindow
+#print axioms AuditXX.edgeWindow
+#check @AuditXXIV.G2
+#print axioms AuditXXIV.G2
+#check @AuditXXIV.G4
+#print axioms AuditXXIV.G4
+#check @AuditXXIV.G5
+#print axioms AuditXXIV.G5
+#check @AuditXXIV.G6
+#print axioms AuditXXIV.G6
+#check @AuditXXIV.G7
+#print axioms AuditXXIV.G7
+#check @AuditXXIV.G10
+#print axioms AuditXXIV.G10
+#check @AuditXXIV.N1
+#print axioms AuditXXIV.N1
+#check @AuditXXIV.N2
+#print axioms AuditXXIV.N2
+#check @AuditXXIV.N3
+#print axioms AuditXXIV.N3
+#check @AuditXXIV.recorded
+#print axioms AuditXXIV.recorded
+#check @AuditXXIV.cycle
+#print axioms AuditXXIV.cycle
+#check @AuditXXIV.Y7
+#print axioms AuditXXIV.Y7
+#check @AuditXXIV.Y9
+#print axioms AuditXXIV.Y9
 #check @AuditXIII.tangent
 #print axioms AuditXIII.tangent
 #check @AuditXIII.inner82
@@ -782,6 +948,32 @@ set_option pp.proofs false
 #print axioms ExactLaw.response
 #check @ExactLaw.pooling
 #print axioms ExactLaw.pooling
+#check @AuditXXI.splitProduct
+#print axioms AuditXXI.splitProduct
+#check @AuditXXI.twoSplit
+#print axioms AuditXXI.twoSplit
+#check @AuditXXI.C23
+#print axioms AuditXXI.C23
+#check @AuditXXI.C21
+#print axioms AuditXXI.C21
+#check @AuditXXI.C22
+#print axioms AuditXXI.C22
+#check @AuditXXI.quotaSide
+#print axioms AuditXXI.quotaSide
+#check @AuditXXI.C25
+#print axioms AuditXXI.C25
+#check @AuditXXI.retained
+#print axioms AuditXXI.retained
+#check @AuditXXI.E22
+#print axioms AuditXXI.E22
+#check @AuditXXI.E24
+#print axioms AuditXXI.E24
+#check @AuditXXI.E28
+#print axioms AuditXXI.E28
+#check @AuditXXI.edgeWitness
+#print axioms AuditXXI.edgeWitness
+#check @AuditXXI.simultaneous
+#print axioms AuditXXI.simultaneous
 #check @Pressure.cutBound
 #print axioms Pressure.cutBound
 #check @Pressure.pressure
@@ -818,6 +1010,26 @@ set_option pp.proofs false
 #print axioms AuditXIV.ball110
 #check @AuditXIV.ballMantel
 #print axioms AuditXIV.ballMantel
+#check @AuditXVIII.sweep18
+#print axioms AuditXVIII.sweep18
+#check @AuditXVIII.S26
+#print axioms AuditXVIII.S26
+#print AuditXVIII.pressure18
+#print axioms AuditXVIII.pressure18
+#check @AuditXVIII.atContact
+#print axioms AuditXVIII.atContact
+#check @AuditXVIII.S27
+#print axioms AuditXVIII.S27
+#check @AuditXVIII.S24
+#print axioms AuditXVIII.S24
+#check @AuditXVIII.S25ab
+#print axioms AuditXVIII.S25ab
+#check @AuditXVIII.S25bc
+#print axioms AuditXVIII.S25bc
+#check @AuditXVIII.S25ac
+#print axioms AuditXVIII.S25ac
+#check @AuditXVIII.priceVelocity
+#print axioms AuditXVIII.priceVelocity
 #print ExactLaw.score
 #print axioms ExactLaw.score
 #check @ExactLaw.concat
@@ -846,6 +1058,18 @@ set_option pp.proofs false
 #print axioms AuditXV.variation115
 #check @AuditXV.dual115
 #print axioms AuditXV.dual115
+#check @AuditXXII.alternative
+#print axioms AuditXXII.alternative
+#check @AuditXXII.affineDual
+#print axioms AuditXXII.affineDual
+#check @AuditXXII.normalize
+#print axioms AuditXXII.normalize
+#check @AuditXXII.B9
+#print axioms AuditXXII.B9
+#check @AuditXXII.separator
+#print axioms AuditXXII.separator
+#check @AuditXXII.P6separator
+#print axioms AuditXXII.P6separator
 #check @Joint.two
 #print axioms Joint.two
 #print CenterXI.edge
@@ -906,6 +1130,16 @@ set_option pp.proofs false
 #print axioms ExactLaw.mixed
 #check @ExactLaw.fixedSelector
 #print axioms ExactLaw.fixedSelector
+#print AuditXVII.contact17
+#print axioms AuditXVII.contact17
+#print AuditXVII.chord17
+#print axioms AuditXVII.chord17
+#check @AuditXVII.lowerEnvelope
+#print axioms AuditXVII.lowerEnvelope
+#check @AuditXVII.lawBound
+#print axioms AuditXVII.lawBound
+#check @AuditXVII.attainLaw
+#print axioms AuditXVII.attainLaw
 #print Pooling.touch
 #print axioms Pooling.touch
 #check @Pooling.area
@@ -1030,6 +1264,34 @@ set_option pp.proofs false
 #print axioms MomentX.centered
 #check @MomentX.quotaUnique
 #print axioms MomentX.quotaUnique
+#print AuditXX.disagree
+#print axioms AuditXX.disagree
+#check @AuditXX.edgeZero
+#print axioms AuditXX.edgeZero
+#check @AuditXX.edgeSync
+#print axioms AuditXX.edgeSync
+#check @AuditXX.penalty
+#print axioms AuditXX.penalty
+#print AuditXX.priced
+#print axioms AuditXX.priced
+#check @AuditXX.M1
+#print axioms AuditXX.M1
+#check @AuditXX.headroom
+#print axioms AuditXX.headroom
+#check @AuditXX.strictQuotaOpen
+#print axioms AuditXX.strictQuotaOpen
+#check @AuditXX.expose
+#print axioms AuditXX.expose
+#check @AuditXX.discount
+#print axioms AuditXX.discount
+#check @AuditXX.crossing
+#print axioms AuditXX.crossing
+#check @AuditXX.cheapScale
+#print axioms AuditXX.cheapScale
+#check @AuditXX.componentCrossing
+#print axioms AuditXX.componentCrossing
+#check @AuditXX.signedCut
+#print axioms AuditXX.signedCut
 #print AuditXV.psi
 #print axioms AuditXV.psi
 #check @AuditXV.drop
@@ -1108,6 +1370,48 @@ set_option pp.proofs false
 #print axioms Pressure.signed
 #check @Pressure.supplement
 #print axioms Pressure.supplement
+#print AuditXXIII.tot
+#print axioms AuditXXIII.tot
+#print AuditXXIII.part
+#print axioms AuditXXIII.part
+#print AuditXXIII.need
+#print axioms AuditXXIII.need
+#print AuditXXIII.allow
+#print axioms AuditXXIII.allow
+#print AuditXXIII.cheap
+#print axioms AuditXXIII.cheap
+#check @AuditXXIII.takeMass
+#print axioms AuditXXIII.takeMass
+#check @AuditXXIII.totAdd
+#print axioms AuditXXIII.totAdd
+#check @AuditXXIII.totSub
+#print axioms AuditXXIII.totSub
+#check @AuditXXIII.totLe
+#print axioms AuditXXIII.totLe
+#check @AuditXXIII.below
+#print axioms AuditXXIII.below
+#check @AuditXXIII.boxPlus
+#print axioms AuditXXIII.boxPlus
+#check @AuditXXIII.subInd
+#print axioms AuditXXIII.subInd
+#check @AuditXXIII.cheapFill
+#print axioms AuditXXIII.cheapFill
+#check @AuditXXIII.linLow
+#print axioms AuditXXIII.linLow
+#check @AuditXXIII.crude
+#print axioms AuditXXIII.crude
+#check @AuditXXIII.charge
+#print axioms AuditXXIII.charge
+#check @AuditXXIII.chooseN
+#print axioms AuditXXIII.chooseN
+#check @AuditXXIII.maxInd
+#print axioms AuditXXIII.maxInd
+#check @AuditXXIII.finalFill
+#print axioms AuditXXIII.finalFill
+#check @AuditXXIII.independentFill
+#print axioms AuditXXIII.independentFill
+#check @AuditXXIII.X1
+#print axioms AuditXXIII.X1
 #print Exchange.colType
 #print axioms Exchange.colType
 #print Exchange.ca
@@ -1128,6 +1432,12 @@ set_option pp.proofs false
 #print axioms AuditXV.onSet
 #check @AuditXV.orientedFlow
 #print axioms AuditXV.orientedFlow
+#print AuditXXV.nbr
+#print axioms AuditXXV.nbr
+#check @AuditXXV.positiveMatching
+#print axioms AuditXXV.positiveMatching
+#check @AuditXXV.robustFlow
+#print axioms AuditXXV.robustFlow
 #print BlockGate.mark
 #print axioms BlockGate.mark
 #print BlockGate.price
@@ -1210,6 +1520,44 @@ set_option pp.proofs false
 #print axioms Hist.weak
 #check @Hist.sound
 #print axioms Hist.sound
+#print AuditXXIII.spare
+#print axioms AuditXXIII.spare
+#check @AuditXXIII.addQ
+#print axioms AuditXXIII.addQ
+#check @AuditXXIII.greedy
+#print axioms AuditXXIII.greedy
+#check @AuditXXIII.mantel23
+#print axioms AuditXXIII.mantel23
+#check @AuditXXIII.extend
+#print axioms AuditXXIII.extend
+#check @AuditXXIII.relative
+#print axioms AuditXXIII.relative
+#check @AuditXXII.action
+#print axioms AuditXXII.action
+#check @AuditXXII.pullback
+#print axioms AuditXXII.pullback
+#check @AuditXXII.midpoint
+#print axioms AuditXXII.midpoint
+#check @AuditXXII.signed
+#print axioms AuditXXII.signed
+#check @AuditXXII.H1
+#print axioms AuditXXII.H1
+#check @AuditXXII.fixedPoint
+#print axioms AuditXXII.fixedPoint
+#check @AuditXXII.H2
+#print axioms AuditXXII.H2
+#check @AuditXXII.H3
+#print axioms AuditXXII.H3
+#check @AuditXXII.H7
+#print axioms AuditXXII.H7
+#check @AuditXXII.quota
+#print axioms AuditXXII.quota
+#check @AuditXXII.H1full
+#print axioms AuditXXII.H1full
+#check @AuditXXII.H5
+#print axioms AuditXXII.H5
+#check @AuditXXII.H6
+#print axioms AuditXXII.H6
 #print Joint.edge
 #print axioms Joint.edge
 #check @Joint.energy
@@ -1340,6 +1688,30 @@ set_option pp.proofs false
 #print axioms MomentX.sufficient
 #check @MomentX.equivalence
 #print axioms MomentX.equivalence
+#check @AuditXVII.gapG2
+#print axioms AuditXVII.gapG2
+#check @AuditXVII.smallProbability
+#print axioms AuditXVII.smallProbability
+#check @AuditXVII.pureDirection
+#print axioms AuditXVII.pureDirection
+#check @AuditXVII.masksUnchanged
+#print axioms AuditXVII.masksUnchanged
+#check @AuditXVII.strictBox
+#print axioms AuditXVII.strictBox
+#check @AuditXVII.bothSignsG
+#print axioms AuditXVII.bothSignsG
+#check @AuditXVII.interiorG
+#print axioms AuditXVII.interiorG
+#check @AuditXVII.outsideReweight
+#print axioms AuditXVII.outsideReweight
+#check @AuditXVII.perturbBound
+#print axioms AuditXVII.perturbBound
+#check @AuditXVII.smallReweight
+#print axioms AuditXVII.smallReweight
+#check @AuditXVII.fixedPair
+#print axioms AuditXVII.fixedPair
+#check @AuditXVII.threeTestsG
+#print axioms AuditXVII.threeTestsG
 #check @PivotIX.locate
 #print axioms PivotIX.locate
 #check @PivotIX.intervalEnergy
@@ -1358,6 +1730,20 @@ set_option pp.proofs false
 #print axioms CenterXI.inverseExpansion
 #check @CenterXI.scales
 #print axioms CenterXI.scales
+#check @AuditXXII.cap
+#print axioms AuditXXII.cap
+#check @AuditXXII.J4
+#print axioms AuditXXII.J4
+#check @AuditXXII.drift
+#print axioms AuditXXII.drift
+#check @AuditXXII.worst
+#print axioms AuditXXII.worst
+#check @AuditXXII.mixed
+#print axioms AuditXXII.mixed
+#check @AuditXXII.J10
+#print axioms AuditXXII.J10
+#check @AuditXXII.B10
+#print axioms AuditXXII.B10
 #print AuditXIII.blend
 #print axioms AuditXIII.blend
 #check @AuditXIII.lin
@@ -1374,6 +1760,94 @@ set_option pp.proofs false
 #print axioms AuditXIII.move86
 #check @AuditXIII.joint90
 #print axioms AuditXIII.joint90
+#check @AuditXIX.pricedDeletion
+#print axioms AuditXIX.pricedDeletion
+#check @AuditXIX.interval19
+#print axioms AuditXIX.interval19
+#check @AuditXIX.compensation
+#print axioms AuditXIX.compensation
+#check @AuditXIX.starRetains
+#print axioms AuditXIX.starRetains
+#check @AuditXIX.restoreLoss
+#print axioms AuditXIX.restoreLoss
+#check @AuditXIX.slideStrict
+#print axioms AuditXIX.slideStrict
+#check @AuditXIX.localTest
+#print axioms AuditXIX.localTest
+#check @AuditXIX.Q3
+#print axioms AuditXIX.Q3
+#check @AuditXIX.stationarity19
+#print axioms AuditXIX.stationarity19
+#check @AuditXIX.stationaryDerivative
+#print axioms AuditXIX.stationaryDerivative
+#check @AuditXIX.coefficient19
+#print axioms AuditXIX.coefficient19
+#check @AuditXIX.missingRow
+#print axioms AuditXIX.missingRow
+#check @AuditXIX.uniformExit
+#print axioms AuditXIX.uniformExit
+#check @AuditXIX.approximateExit
+#print axioms AuditXIX.approximateExit
+#check @AuditXIX.uniformPressure
+#print axioms AuditXIX.uniformPressure
+#check @AuditXIX.strictWithdrawal
+#print axioms AuditXIX.strictWithdrawal
+#check @AuditXXI.projected
+#print axioms AuditXXI.projected
+#check @AuditXXI.U3
+#print axioms AuditXXI.U3
+#check @AuditXXI.U4
+#print axioms AuditXXI.U4
+#check @AuditXXI.U5
+#print axioms AuditXXI.U5
+#check @AuditXXI.U2
+#print axioms AuditXXI.U2
+#check @AuditXXI.U8small
+#print axioms AuditXXI.U8small
+#check @AuditXXI.U8large
+#print axioms AuditXXI.U8large
+#check @AuditXXIII.tagMarginal
+#print axioms AuditXXIII.tagMarginal
+#check @AuditXXIII.preserve
+#print axioms AuditXXIII.preserve
+#check @AuditXXIII.markShift
+#print axioms AuditXXIII.markShift
+#check @AuditXXIII.pin
+#print axioms AuditXXIII.pin
+#check @AuditXXIII.X11
+#print axioms AuditXXIII.X11
+#check @AuditXXIII.variation
+#print axioms AuditXXIII.variation
+#check @AuditXXIII.X13
+#print axioms AuditXXIII.X13
+#check @AuditXXIII.trimReserve
+#print axioms AuditXXIII.trimReserve
+#check @AuditXXIII.X6
+#print axioms AuditXXIII.X6
+#check @AuditXXIII.X14
+#print axioms AuditXXIII.X14
+#check @AuditXXIII.pinBound
+#print axioms AuditXXIII.pinBound
+#check @AuditXXIII.jointMarginals
+#print axioms AuditXXIII.jointMarginals
+#check @AuditXXIII.D2quota
+#print axioms AuditXXIII.D2quota
+#check @AuditXXIII.mixedQ
+#print axioms AuditXXIII.mixedQ
+#check @AuditXXIII.D2
+#print axioms AuditXXIII.D2
+#check @AuditXXIII.D3edge
+#print axioms AuditXXIII.D3edge
+#check @AuditXXIII.D5
+#print axioms AuditXXIII.D5
+#check @AuditXXIII.X15
+#print axioms AuditXXIII.X15
+#check @AuditXXIII.D6
+#print axioms AuditXXIII.D6
+#check @AuditXXIII.typeOne
+#print axioms AuditXXIII.typeOne
+#check @AuditXXIII.typeTwo
+#print axioms AuditXXIII.typeTwo
 #check @AuditXII.bracketLaw
 #print axioms AuditXII.bracketLaw
 #print AuditXII.disc
@@ -1398,6 +1872,22 @@ set_option pp.proofs false
 #print axioms Pressure.minimix
 #check @Pressure.indicator
 #print axioms Pressure.indicator
+#check @AuditXVIII.common18
+#print axioms AuditXVIII.common18
+#check @AuditXVIII.positivePressure
+#print axioms AuditXVIII.positivePressure
+#check @AuditXVIII.flatLaw
+#print axioms AuditXVIII.flatLaw
+#check @AuditXVIII.contactLaw
+#print axioms AuditXVIII.contactLaw
+#check @AuditXVIII.cooccupancy
+#print axioms AuditXVIII.cooccupancy
+#check @AuditXVIII.D5
+#print axioms AuditXVIII.D5
+#check @AuditXVIII.quotaBoth
+#print axioms AuditXVIII.quotaBoth
+#check @AuditXVIII.boundaryLaw
+#print axioms AuditXVIII.boundaryLaw
 #check @AuditXII.cdf
 #print axioms AuditXII.cdf
 #print AuditXII.pick
@@ -1406,6 +1896,18 @@ set_option pp.proofs false
 #print axioms AuditXII.joint
 #check @AuditXII.layers
 #print axioms AuditXII.layers
+#check @AuditXXV.repair
+#print axioms AuditXXV.repair
+#check @AuditXXV.deficit
+#print axioms AuditXXV.deficit
+#print AuditXXV.grouped
+#print axioms AuditXXV.grouped
+#check @AuditXXV.groupSum
+#print axioms AuditXXV.groupSum
+#check @AuditXXV.liftEnergy
+#print axioms AuditXXV.liftEnergy
+#check @AuditXXV.liftQuota
+#print axioms AuditXXV.liftQuota
 #print AuditXII.push
 #print axioms AuditXII.push
 #print AuditXII.up
@@ -1556,6 +2058,30 @@ set_option pp.proofs false
 #print axioms Joint.average
 #check @Joint.game
 #print axioms Joint.game
+#check @AuditXXV.independence
+#print axioms AuditXXV.independence
+#check @AuditXXV.ratio
+#print axioms AuditXXV.ratio
+#check @AuditXXV.O8
+#print axioms AuditXXV.O8
+#check @AuditXXV.robust
+#print axioms AuditXXV.robust
+#check @AuditXXV.narrow
+#print axioms AuditXXV.narrow
+#check @AuditXXV.discount
+#print axioms AuditXXV.discount
+#check @AuditXXV.productWindow
+#print axioms AuditXXV.productWindow
+#check @AuditXXV.pentagon
+#print axioms AuditXXV.pentagon
+#check @AuditXXV.ratioCube
+#print axioms AuditXXV.ratioCube
+#check @AuditXXV.tv
+#print axioms AuditXXV.tv
+#check @AuditXXV.grid
+#print axioms AuditXXV.grid
+#check @AuditXXV.deletion
+#print axioms AuditXXV.deletion
 #print Pressure.Good
 #print axioms Pressure.Good
 #print Pressure.err
@@ -1628,6 +2154,18 @@ set_option pp.proofs false
 #print axioms AuditXV.combine125
 #check @AuditXV.petersen
 #print axioms AuditXV.petersen
+#check @AuditXVIII.osc18
+#print axioms AuditXVIII.osc18
+#check @AuditXVIII.R9
+#print axioms AuditXVIII.R9
+#check @AuditXVIII.R10
+#print axioms AuditXVIII.R10
+#check @AuditXVIII.meanE5
+#print axioms AuditXVIII.meanE5
+#check @AuditXVIII.R11
+#print axioms AuditXVIII.R11
+#check @AuditXVIII.farMember
+#print axioms AuditXVIII.farMember
 #print Pooling.avg
 #print axioms Pooling.avg
 #check @Pooling.holder
@@ -1640,6 +2178,52 @@ set_option pp.proofs false
 #print axioms Pooling.exceptional
 #check @Pooling.robust
 #print axioms Pooling.robust
+#print AuditXXV.G
+#print axioms AuditXXV.G
+#print AuditXXV.L
+#print axioms AuditXXV.L
+#check @AuditXXV.clip
+#print axioms AuditXXV.clip
+#check @AuditXXV.radial
+#print axioms AuditXXV.radial
+#check @AuditXXV.O1
+#print axioms AuditXXV.O1
+#check @AuditXXV.drop
+#print axioms AuditXXV.drop
+#check @AuditXXV.O2
+#print axioms AuditXXV.O2
+#check @AuditXXV.rebate
+#print axioms AuditXXV.rebate
+#check @AuditXXV.O4
+#print axioms AuditXXV.O4
+#check @AuditXXV.O5
+#print axioms AuditXXV.O5
+#check @AuditXXV.O7
+#print axioms AuditXXV.O7
+#check @AuditXXV.O3
+#print axioms AuditXXV.O3
+#check @AuditXXV.O6
+#print axioms AuditXXV.O6
+#check @AuditXXII.P1
+#print axioms AuditXXII.P1
+#check @AuditXXII.P2
+#print axioms AuditXXII.P2
+#check @AuditXXII.P3
+#print axioms AuditXXII.P3
+#check @AuditXXII.endPay
+#print axioms AuditXXII.endPay
+#check @AuditXXII.P6weak
+#print axioms AuditXXII.P6weak
+#check @AuditXXII.P6normalize
+#print axioms AuditXXII.P6normalize
+#check @AuditXXII.P7
+#print axioms AuditXXII.P7
+#check @AuditXXII.P8
+#print axioms AuditXXII.P8
+#check @AuditXXII.P9
+#print axioms AuditXXII.P9
+#check @AuditXXII.P10
+#print axioms AuditXXII.P10
 #print PackingGap.Corner
 #print axioms PackingGap.Corner
 #print PackingGap.Upper
@@ -1722,6 +2306,86 @@ set_option pp.proofs false
 #print axioms AuditXII.pairX
 #check @AuditXII.repairX
 #print axioms AuditXII.repairX
+#check @AuditXIX.pathEquation
+#print axioms AuditXIX.pathEquation
+#check @AuditXIX.pathDirection
+#print axioms AuditXIX.pathDirection
+#check @AuditXIX.activePrice
+#print axioms AuditXIX.activePrice
+#check @AuditXIX.activeZ
+#print axioms AuditXIX.activeZ
+#check @AuditXIX.rootGraph
+#print axioms AuditXIX.rootGraph
+#check @AuditXIX.debtBound
+#print axioms AuditXIX.debtBound
+#check @AuditXIX.stableOrder
+#print axioms AuditXIX.stableOrder
+#check @AuditXIX.switchRise
+#print axioms AuditXIX.switchRise
+#check @AuditXIX.persistence
+#print axioms AuditXIX.persistence
+#check @AuditXIX.reflectedStep
+#print axioms AuditXIX.reflectedStep
+#check @AuditXIX.twoSignatures
+#print axioms AuditXIX.twoSignatures
+#check @AuditXIX.knotExclusion
+#print axioms AuditXIX.knotExclusion
+#check @AuditXIX.alongTransfer
+#print axioms AuditXIX.alongTransfer
+#check @AuditXIX.finiteExceptions
+#print axioms AuditXIX.finiteExceptions
+#check @AuditXIX.noInfiniteRise
+#print axioms AuditXIX.noInfiniteRise
+#check @AuditXIX.regain
+#print axioms AuditXIX.regain
+#check @AuditXIX.projectionTrap
+#print axioms AuditXIX.projectionTrap
+#check @AuditXIX.projectionRepair
+#print axioms AuditXIX.projectionRepair
+#check @AuditXIX.fullSignature
+#print axioms AuditXIX.fullSignature
+#check @AuditXIX.P3excluded
+#print axioms AuditXIX.P3excluded
+#check @AuditXIX.P3switch
+#print axioms AuditXIX.P3switch
+#check @AuditXIX.partnerConflict
+#print axioms AuditXIX.partnerConflict
+#check @AuditXIX.quotaDerivative
+#print axioms AuditXIX.quotaDerivative
+#check @AuditXIX.continuation
+#print axioms AuditXIX.continuation
+#check @AuditXIX.monotoneExcess
+#print axioms AuditXIX.monotoneExcess
+#check @AuditXIX.shiftBound
+#print axioms AuditXIX.shiftBound
+#check @AuditXX.D2
+#print axioms AuditXX.D2
+#check @AuditXX.D3
+#print axioms AuditXX.D3
+#check @AuditXX.D4
+#print axioms AuditXX.D4
+#check @AuditXX.D5
+#print axioms AuditXX.D5
+#check @AuditXX.D6
+#print axioms AuditXX.D6
+#check @AuditXX.D7
+#print axioms AuditXX.D7
+#check @AuditXX.D8
+#print axioms AuditXX.D8
+#print AuditXX.phi
+#print axioms AuditXX.phi
+#print AuditXX.charge
+#print axioms AuditXX.charge
+#check @AuditXX.D9
+#print axioms AuditXX.D9
+#print AuditXX.score
+#print axioms AuditXX.score
+#check @AuditXX.D10
+#print axioms AuditXX.D10
+#check @AuditXX.D10mix
+#print axioms AuditXX.D10mix
+#check @AuditXX.D11
+#print axioms AuditXX.D11
 #print CenterXI.bit
 #print axioms CenterXI.bit
 #print CenterXI.walk2
@@ -1750,6 +2414,32 @@ set_option pp.proofs false
 #print axioms PivotIX.surcharge
 #check @PivotIX.budget
 #print axioms PivotIX.budget
+#check @AuditXXV.I1
+#print axioms AuditXXV.I1
+#check @AuditXXV.I2
+#print axioms AuditXXV.I2
+#check @AuditXXV.I3
+#print axioms AuditXXV.I3
+#check @AuditXXV.I4
+#print axioms AuditXXV.I4
+#check @AuditXXV.A4
+#print axioms AuditXXV.A4
+#check @AuditXXV.splitPay
+#print axioms AuditXXV.splitPay
+#check @AuditXXV.donorPay
+#print axioms AuditXXV.donorPay
+#check @AuditXXV.stationaryPay
+#print axioms AuditXXV.stationaryPay
+#check @AuditXXV.A5
+#print axioms AuditXXV.A5
+#check @AuditXXV.nine
+#print axioms AuditXXV.nine
+#check @AuditXXV.changedPenalty
+#print axioms AuditXXV.changedPenalty
+#check @AuditXXV.D8
+#print axioms AuditXXV.D8
+#check @AuditXXV.D10
+#print axioms AuditXXV.D10
 #print AuditXVI.restrict16
 #print axioms AuditXVI.restrict16
 #check @AuditXVI.denseCore
@@ -1760,6 +2450,8 @@ set_option pp.proofs false
 #print axioms AuditXVI.moment16
 #check @AuditXVI.goodPivot
 #print axioms AuditXVI.goodPivot
+#check @AuditXXV.smallSurplus
+#print axioms AuditXXV.smallSurplus
 #check @ExactLaw.variance
 #print axioms ExactLaw.variance
 #check @ExactLaw.targetLaw
@@ -1798,6 +2490,20 @@ set_option pp.proofs false
 #print axioms MomentX.telescope
 #check @MomentX.tangent
 #print axioms MomentX.tangent
+#check @AuditXXI.R22
+#print axioms AuditXXI.R22
+#check @AuditXXI.E27
+#print axioms AuditXXI.E27
+#check @AuditXXI.U6
+#print axioms AuditXXI.U6
+#check @AuditXXI.U7
+#print axioms AuditXXI.U7
+#check @AuditXXI.edgeContact
+#print axioms AuditXXI.edgeContact
+#check @AuditXXI.U9
+#print axioms AuditXXI.U9
+#check @AuditXXI.U9coeff
+#print axioms AuditXXI.U9coeff
 #check @AuditXIV.donorCap
 #print axioms AuditXIV.donorCap
 #check @AuditXIV.pressureScalar
@@ -1814,6 +2520,10 @@ set_option pp.proofs false
 #print axioms AuditXV.touched
 #check @AuditXV.pressure113
 #print axioms AuditXV.pressure113
+#check @AuditXXI.PATH1
+#print axioms AuditXXI.PATH1
+#check @AuditXXI.rowTotal
+#print axioms AuditXXI.rowTotal
 #print AuditXII.trial
 #print axioms AuditXII.trial
 #check @AuditXII.low12
@@ -1832,6 +2542,32 @@ set_option pp.proofs false
 #print axioms Hist.supply
 #check @Hist.payment
 #print axioms Hist.payment
+#check @AuditXXIII.range23
+#print axioms AuditXXIII.range23
+#check @AuditXXIII.X3
+#print axioms AuditXXIII.X3
+#check @AuditXXIII.upperSign
+#print axioms AuditXXIII.upperSign
+#check @AuditXXIII.normalization
+#print axioms AuditXXIII.normalization
+#check @AuditXXIII.endpointBudget
+#print axioms AuditXXIII.endpointBudget
+#check @AuditXXIII.tightEdge
+#print axioms AuditXXIII.tightEdge
+#check @AuditXXIII.sharpRow
+#print axioms AuditXXIII.sharpRow
+#check @AuditXXIII.sharp
+#print axioms AuditXXIII.sharp
+#check @AuditXXIII.equalityRow
+#print axioms AuditXXIII.equalityRow
+#check @AuditXXIII.edgeAM
+#print axioms AuditXXIII.edgeAM
+#check @AuditXXIII.obstruction
+#print axioms AuditXXIII.obstruction
+#check @AuditXXIII.trimFailure
+#print axioms AuditXXIII.trimFailure
+#check @AuditXXIII.X9
+#print axioms AuditXXIII.X9
 #print Pressure.test
 #print axioms Pressure.test
 #check @Pressure.flip
@@ -1920,6 +2656,32 @@ set_option pp.proofs false
 #print axioms AstraA.raiseQuota
 #check @AstraA.quota5
 #print axioms AstraA.quota5
+#print AuditXXIII.P
+#print axioms AuditXXIII.P
+#print AuditXXIII.paid
+#print axioms AuditXXIII.paid
+#print AuditXXIII.delta
+#print axioms AuditXXIII.delta
+#print AuditXXIII.disc
+#print axioms AuditXXIII.disc
+#check @AuditXXIII.square
+#print axioms AuditXXIII.square
+#check @AuditXXIII.complete
+#print axioms AuditXXIII.complete
+#check @AuditXXIII.disc1
+#print axioms AuditXXIII.disc1
+#check @AuditXXIII.disc2
+#print axioms AuditXXIII.disc2
+#check @AuditXXIII.dneg
+#print axioms AuditXXIII.dneg
+#check @AuditXXIII.X2
+#print axioms AuditXXIII.X2
+#check @AuditXXIII.finish
+#print axioms AuditXXIII.finish
+#check @AuditXXIII.big
+#print axioms AuditXXIII.big
+#check @AuditXXIII.step
+#print axioms AuditXXIII.step
 #check @Slots.sequence
 #print axioms Slots.sequence
 #check @Slots.reduction
@@ -1960,6 +2722,34 @@ set_option pp.proofs false
 #print axioms AuditXVI.reserveExcess
 #check @AuditXVI.twoSelectors
 #print axioms AuditXVI.twoSelectors
+#check @AuditXXIV.pivotRemoval
+#print axioms AuditXXIV.pivotRemoval
+#check @AuditXXIV.rescale
+#print axioms AuditXXIV.rescale
+#check @AuditXXIV.Z4
+#print axioms AuditXXIV.Z4
+#check @AuditXXIV.Z5
+#print axioms AuditXXIV.Z5
+#check @AuditXXIV.lowClip
+#print axioms AuditXXIV.lowClip
+#check @AuditXXIV.variancePay
+#print axioms AuditXXIV.variancePay
+#check @AuditXXIV.Z6
+#print axioms AuditXXIV.Z6
+#check @AuditXXIV.Z7
+#print axioms AuditXXIV.Z7
+#check @AuditXXIV.Z8
+#print axioms AuditXXIV.Z8
+#check @AuditXXIV.coupling
+#print axioms AuditXXIV.coupling
+#check @AuditXXIV.Z10
+#print axioms AuditXXIV.Z10
+#check @AuditXXIV.secondMoment
+#print axioms AuditXXIV.secondMoment
+#check @AuditXXIV.centered
+#print axioms AuditXXIV.centered
+#check @AuditXXIV.clipRule
+#print axioms AuditXXIV.clipRule
 #print AuditXII.diag
 #print axioms AuditXII.diag
 #print AuditXII.excess
@@ -1974,6 +2764,18 @@ set_option pp.proofs false
 #print axioms AuditXII.cellX
 #check @AuditXII.smallX
 #print axioms AuditXII.smallX
+#check @AuditXXII.R1
+#print axioms AuditXXII.R1
+#check @AuditXXII.restore
+#print axioms AuditXXII.restore
+#check @AuditXXII.binarySpare
+#print axioms AuditXXII.binarySpare
+#check @AuditXXII.uniqueCross
+#print axioms AuditXXII.uniqueCross
+#check @AuditXXII.R2
+#print axioms AuditXXII.R2
+#check @AuditXXII.sharpBudget
+#print axioms AuditXXII.sharpBudget
 #check @Joint.mono
 #print axioms Joint.mono
 #check @Joint.massBound
@@ -1986,6 +2788,32 @@ set_option pp.proofs false
 #print axioms Joint.tails
 #check @Joint.orient
 #print axioms Joint.orient
+#print AuditXVIII.at18
+#print axioms AuditXVIII.at18
+#print AuditXVIII.box18
+#print axioms AuditXVIII.box18
+#print AuditXVIII.cap18
+#print axioms AuditXVIII.cap18
+#print AuditXVIII.tau18
+#print axioms AuditXVIII.tau18
+#print AuditXVIII.supports18
+#print axioms AuditXVIII.supports18
+#print AuditXVIII.tv18
+#print axioms AuditXVIII.tv18
+#check @AuditXVIII.pointB
+#print axioms AuditXVIII.pointB
+#check @AuditXVIII.pointQ
+#print axioms AuditXVIII.pointQ
+#check @AuditXVIII.pointMass
+#print axioms AuditXVIII.pointMass
+#check @AuditXVIII.safe18
+#print axioms AuditXVIII.safe18
+#check @AuditXVIII.R8
+#print axioms AuditXVIII.R8
+#check @AuditXVIII.E5
+#print axioms AuditXVIII.E5
+#check @AuditXVIII.feasibleReturn
+#print axioms AuditXVIII.feasibleReturn
 #check @AuditXIII.reach
 #print axioms AuditXIII.reach
 #check @AuditXIII.uniformB
@@ -2008,6 +2836,34 @@ set_option pp.proofs false
 #print axioms AuditXIV.mixedRange
 #check @AuditXIV.noInducedMatching
 #print axioms AuditXIV.noInducedMatching
+#print AuditXIX.rootCost
+#print axioms AuditXIX.rootCost
+#print AuditXIX.peak
+#print axioms AuditXIX.peak
+#check @AuditXIX.attainment
+#print axioms AuditXIX.attainment
+#check @AuditXIX.capRow
+#print axioms AuditXIX.capRow
+#check @AuditXIX.Z3
+#print axioms AuditXIX.Z3
+#check @AuditXIX.rootAlternative
+#print axioms AuditXIX.rootAlternative
+#check @AuditXIX.commonPeak
+#print axioms AuditXIX.commonPeak
+#check @AuditXIX.Z1
+#print axioms AuditXIX.Z1
+#print AuditXIX.rootRaw
+#print axioms AuditXIX.rootRaw
+#check @AuditXIX.eliminate
+#print axioms AuditXIX.eliminate
+#check @AuditXIX.rootLift
+#print axioms AuditXIX.rootLift
+#check @AuditXIX.Z6
+#print axioms AuditXIX.Z6
+#check @AuditXIX.Z5
+#print axioms AuditXIX.Z5
+#check @AuditXIX.forcedRows
+#print axioms AuditXIX.forcedRows
 #check @Joint.roundLaw
 #print axioms Joint.roundLaw
 #check @Joint.integral
@@ -2044,6 +2900,34 @@ set_option pp.proofs false
 #print axioms AuditXIV.average101
 #check @AuditXIV.missingCore97
 #print axioms AuditXIV.missingCore97
+#print AuditXXIV.law
+#print axioms AuditXXIV.law
+#check @AuditXXIV.uniform
+#print axioms AuditXXIV.uniform
+#check @AuditXXIV.perturb
+#print axioms AuditXXIV.perturb
+#check @AuditXXIV.average
+#print axioms AuditXXIV.average
+#check @AuditXXIV.combined
+#print axioms AuditXXIV.combined
+#check @AuditXXIV.mixed
+#print axioms AuditXXIV.mixed
+#check @AuditXXIV.incidence
+#print axioms AuditXXIV.incidence
+#check @AuditXXIV.maximizeTags
+#print axioms AuditXXIV.maximizeTags
+#check @AuditXXIV.tagAttain
+#print axioms AuditXXIV.tagAttain
+#check @AuditXXIV.penalty
+#print axioms AuditXXIV.penalty
+#check @AuditXXIV.gapTransfer
+#print axioms AuditXXIV.gapTransfer
+#check @AuditXXIV.radius
+#print axioms AuditXXIV.radius
+#check @AuditXXIV.forced
+#print axioms AuditXXIV.forced
+#check @AuditXXIV.cell
+#print axioms AuditXXIV.cell
 #print Pressure.av
 #print axioms Pressure.av
 #check @Pressure.avg_le
@@ -2142,6 +3026,20 @@ set_option pp.proofs false
 #print axioms CenterXI.rowBound
 #check @CenterXI.schur
 #print axioms CenterXI.schur
+#check @AuditXVIII.interiorTie
+#print axioms AuditXVIII.interiorTie
+#check @AuditXVIII.seamEnd
+#print axioms AuditXVIII.seamEnd
+#print AuditXVIII.wall18
+#print axioms AuditXVIII.wall18
+#check @AuditXVIII.movingQuota
+#print axioms AuditXVIII.movingQuota
+#check @AuditXVIII.quotaSlope
+#print axioms AuditXVIII.quotaSlope
+#check @AuditXVIII.stationaryValue
+#print axioms AuditXVIII.stationaryValue
+#check @AuditXVIII.rewardArc
+#print axioms AuditXVIII.rewardArc
 #print BlockGate.cost
 #print axioms BlockGate.cost
 #check @BlockGate.moveCost
@@ -2254,6 +3152,34 @@ set_option pp.proofs false
 #print axioms AuditXIII.variance87
 #check @AuditXIII.charge89
 #print axioms AuditXIII.charge89
+#check @AuditXX.zeroEach
+#print axioms AuditXX.zeroEach
+#check @AuditXX.exactEdge
+#print axioms AuditXX.exactEdge
+#check @AuditXX.synchronize
+#print axioms AuditXX.synchronize
+#check @AuditXX.ratioImpossible
+#print axioms AuditXX.ratioImpossible
+#check @AuditXX.N2
+#print axioms AuditXX.N2
+#check @AuditXX.errorEdge
+#print axioms AuditXX.errorEdge
+#check @AuditXX.propagate
+#print axioms AuditXX.propagate
+#check @AuditXX.N3
+#print axioms AuditXX.N3
+#check @AuditXX.N4
+#print axioms AuditXX.N4
+#check @AuditXX.massFloor
+#print axioms AuditXX.massFloor
+#check @AuditXX.N5
+#print axioms AuditXX.N5
+#check @AuditXX.N1
+#print axioms AuditXX.N1
+#check @AuditXX.N1rate
+#print axioms AuditXX.N1rate
+#check @AuditXX.residual
+#print axioms AuditXX.residual
 #print Joint.Y
 #print axioms Joint.Y
 #check @Joint.side
@@ -2272,6 +3198,32 @@ set_option pp.proofs false
 #print axioms PivotIX.twoActive
 #check @PivotIX.oneActive
 #print axioms PivotIX.oneActive
+#print AuditXIX.pair19
+#print axioms AuditXIX.pair19
+#check @AuditXIX.pairStep
+#print axioms AuditXIX.pairStep
+#check @AuditXIX.A1
+#print axioms AuditXIX.A1
+#check @AuditXIX.A2
+#print axioms AuditXIX.A2
+#check @AuditXIX.lawCurve
+#print axioms AuditXIX.lawCurve
+#check @AuditXIX.A6
+#print axioms AuditXIX.A6
+#check @AuditXIX.determined
+#print axioms AuditXIX.determined
+#check @AuditXIX.auxiliary
+#print axioms AuditXIX.auxiliary
+#check @AuditXIX.A3
+#print axioms AuditXIX.A3
+#check @AuditXIX.ratioExpansion
+#print axioms AuditXIX.ratioExpansion
+#check @AuditXIX.A5
+#print axioms AuditXIX.A5
+#check @AuditXIX.rankControl
+#print axioms AuditXIX.rankControl
+#check @AuditXIX.extraDeletion
+#print axioms AuditXIX.extraDeletion
 #check @AuditXIV.pressureP1
 #print axioms AuditXIV.pressureP1
 #print AuditXIV.threshold
@@ -2284,6 +3236,20 @@ set_option pp.proofs false
 #print axioms AuditXII.full70
 #check @AuditXII.nontrivial67
 #print axioms AuditXII.nontrivial67
+#check @AuditXXI.firstTie
+#print axioms AuditXXI.firstTie
+#check @AuditXXI.directed
+#print axioms AuditXXI.directed
+#check @AuditXXI.noIndependentExterior
+#print axioms AuditXXI.noIndependentExterior
+#check @AuditXXI.firstConnected
+#print axioms AuditXXI.firstConnected
+#check @AuditXXI.connectedArrival
+#print axioms AuditXXI.connectedArrival
+#check @AuditXXI.bothLose
+#print axioms AuditXXI.bothLose
+#check @AuditXXI.seamChange
+#print axioms AuditXXI.seamChange
 #check @AuditXV.ties114
 #print axioms AuditXV.ties114
 #print MomentX.tilt
@@ -2348,6 +3314,16 @@ set_option pp.proofs false
 #print axioms AuditXIV.domination
 #check @AuditXIV.variation98
 #print axioms AuditXIV.variation98
+#check @AuditXVII.cutIdentity
+#print axioms AuditXVII.cutIdentity
+#check @AuditXVII.graphT2
+#print axioms AuditXVII.graphT2
+#check @AuditXVII.chordV
+#print axioms AuditXVII.chordV
+#check @AuditXVII.pressureV
+#print axioms AuditXVII.pressureV
+#check @AuditXVII.equalPressure
+#print axioms AuditXVII.equalPressure
 #check @AuditXVI.bsub16
 #print axioms AuditXVI.bsub16
 #check @AuditXVI.massAdd16
@@ -2374,6 +3350,64 @@ set_option pp.proofs false
 #print axioms AuditXVI.supportedW9
 #check @AuditXVI.fullSwitch16
 #print axioms AuditXVI.fullSwitch16
+#check @AuditXVII.directedAverage
+#print axioms AuditXVII.directedAverage
+#check @AuditXVII.widthT5
+#print axioms AuditXVII.widthT5
+#check @AuditXVII.widthQuota
+#print axioms AuditXVII.widthQuota
+#check @AuditXVII.signedT2
+#print axioms AuditXVII.signedT2
+#check @AuditXVII.reopenedT6
+#print axioms AuditXVII.reopenedT6
+#print AuditXXI.Indep
+#print axioms AuditXXI.Indep
+#print AuditXXI.jump
+#print axioms AuditXXI.jump
+#check @AuditXXI.propagate
+#print axioms AuditXXI.propagate
+#check @AuditXXI.emptyList
+#print axioms AuditXXI.emptyList
+#check @AuditXXI.PATH3
+#print axioms AuditXXI.PATH3
+#check @AuditXXI.pathExclusion
+#print axioms AuditXXI.pathExclusion
+#check @AuditXXI.isolation
+#print axioms AuditXXI.isolation
+#check @AuditXXI.orient
+#print axioms AuditXXI.orient
+#check @AuditXXI.twoQuota
+#print axioms AuditXXI.twoQuota
+#check @AuditXXI.nearScale
+#print axioms AuditXXI.nearScale
+#check @AuditXXI.restored
+#print axioms AuditXXI.restored
+#check @AuditXXI.opposite
+#print axioms AuditXXI.opposite
+#check @AuditXXI.toggle
+#print axioms AuditXXI.toggle
+#check @AuditXXI.maxContradiction
+#print axioms AuditXXI.maxContradiction
+#print AuditXVII.priced17
+#print axioms AuditXVII.priced17
+#check @AuditXVII.massBlend17
+#print axioms AuditXVII.massBlend17
+#check @AuditXVII.distributedK8
+#print axioms AuditXVII.distributedK8
+#check @AuditXVII.fullSimplex
+#print axioms AuditXVII.fullSimplex
+#check @AuditXVII.classifyK8
+#print axioms AuditXVII.classifyK8
+#check @AuditXVII.reserveK7
+#print axioms AuditXVII.reserveK7
+#check @AuditXVII.returnK11
+#print axioms AuditXVII.returnK11
+#check @AuditXVII.poolT7
+#print axioms AuditXVII.poolT7
+#check @AuditXVII.reflectedJ1
+#print axioms AuditXVII.reflectedJ1
+#check @AuditXVII.strictInterior
+#print axioms AuditXVII.strictInterior
 #check @AuditXIII.neighborhood
 #print axioms AuditXIII.neighborhood
 #check @AuditXIII.proportional

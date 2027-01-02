@@ -1,0 +1,2 @@
+Codex XXV frozen private audit checkpoint SHA-256: 4974930ac3952a205e11da34dfa99ccbe9a96c023ff8ec25999c14185f682483
+Verified 10 nested audit manifests from XXV through XVI; new source bytes extracted only for XVII–XXV. No private manuscript or replay archive included.
